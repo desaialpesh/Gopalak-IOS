@@ -1,0 +1,62 @@
+import Foundation
+
+/// User account model matching Firestore `users/{uid}` and Android `User.java`.
+struct User: Codable, Identifiable, Sendable, Equatable {
+    static let statusActive = "ACTIVE"
+    static let statusDeleted = "DELETED"
+
+    var uid: String
+    var email: String
+    var fullName: String
+    var mobileNumber: String
+    var whatsappNumber: String
+    var profilePhoto: String
+    var status: String
+    var createdAt: Int64
+    var updatedAt: Int64
+    var deletedAt: Int64
+
+    var id: String { uid }
+
+    var isDeleted: Bool {
+        status.caseInsensitiveCompare(Self.statusDeleted) == .orderedSame
+    }
+
+    init(
+        uid: String,
+        email: String,
+        fullName: String,
+        mobileNumber: String = "",
+        whatsappNumber: String = "",
+        profilePhoto: String = "",
+        status: String = User.statusActive,
+        createdAt: Int64 = Int64(Date().timeIntervalSince1970 * 1000),
+        updatedAt: Int64 = Int64(Date().timeIntervalSince1970 * 1000),
+        deletedAt: Int64 = 0
+    ) {
+        self.uid = uid
+        self.email = email
+        self.fullName = fullName
+        self.mobileNumber = mobileNumber
+        self.whatsappNumber = whatsappNumber
+        self.profilePhoto = profilePhoto
+        self.status = status
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+        self.deletedAt = deletedAt
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.uid = try container.decodeIfPresent(String.self, forKey: .uid) ?? ""
+        self.email = try container.decodeIfPresent(String.self, forKey: .email) ?? ""
+        self.fullName = try container.decodeIfPresent(String.self, forKey: .fullName) ?? ""
+        self.mobileNumber = try container.decodeIfPresent(String.self, forKey: .mobileNumber) ?? ""
+        self.whatsappNumber = try container.decodeIfPresent(String.self, forKey: .whatsappNumber) ?? ""
+        self.profilePhoto = try container.decodeIfPresent(String.self, forKey: .profilePhoto) ?? ""
+        self.status = try container.decodeIfPresent(String.self, forKey: .status) ?? Self.statusActive
+        self.createdAt = try container.decodeIfPresent(Int64.self, forKey: .createdAt) ?? 0
+        self.updatedAt = try container.decodeIfPresent(Int64.self, forKey: .updatedAt) ?? 0
+        self.deletedAt = try container.decodeIfPresent(Int64.self, forKey: .deletedAt) ?? 0
+    }
+}

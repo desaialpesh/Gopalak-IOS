@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "img_onboarding_grow.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

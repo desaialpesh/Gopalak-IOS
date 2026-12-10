@@ -1,0 +1,245 @@
+import Foundation
+
+#if canImport(FirebaseAuth)
+import FirebaseAuth
+#endif
+
+#if canImport(FirebaseFirestore)
+import FirebaseFirestore
+#endif
+
+/// Firebase-backed implementation of `AuthRepositoryProtocol` matching Android `AuthRepository.java`.
+final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable {
+    private static let usersCollection = "users"
+
+    var isUserLoggedIn: Bool {
+        #if canImport(FirebaseAuth)
+        return FirebaseManager.shared.isConfigured && Auth.auth().currentUser != nil
+        #else
+        return false
+        #endif
+    }
+
+    func currentUser() -> User? {
+        #if canImport(FirebaseAuth)
+        guard FirebaseManager.shared.isConfigured,
+              let fbUser = Auth.auth().currentUser else {
+            return nil
+        }
+        let email = fbUser.email ?? ""
+        let fallbackName = (fbUser.displayName?.isEmpty == false)
+            ? fbUser.displayName!
+            : (email.split(separator: "@").first.map(String.init) ?? "User")
+        return User(uid: fbUser.uid, email: email, fullName: fallbackName)
+        #else
+        return nil
+        #endif
+    }
+
+    func login(email: String, password: String) async throws -> User {
+        #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured else {
+            throw AuthError.serviceUnavailable
+        }
+
+        do {
+            let authResult = try await Auth.auth().signIn(withEmail: email, password: password)
+            let fbUser = authResult.user
+            await FirebaseManager.shared.setCrashlyticsUserId(fbUser.uid)
+
+            let fallbackName = (fbUser.displayName?.isEmpty == false)
+                ? fbUser.displayName!
+                : (email.split(separator: "@").first.map(String.init) ?? "User")
+
+            let docRef = Firestore.firestore()
+                .collection(Self.usersCollection)
+                .document(fbUser.uid)
+
+            let user: User
+            do {
+                let snapshot = try await docRef.getDocument()
+                if snapshot.exists, var fetched = try? snapshot.data(as: User.self) {
+                    if fetched.uid.isEmpty { fetched.uid = fbUser.uid }
+                    user = fetched
+                } else {
+                    let created = User(uid: fbUser.uid, email: email, fullName: fallbackName)
+                    try? docRef.setData(from: created)
+                    user = created
+                }
+            } catch {
+                // Offline fallback matching Android AuthRepository
+                user = User(uid: fbUser.uid, email: email, fullName: fallbackName)
+            }
+
+            if user.isDeleted {
+                logout()
+                throw AuthError.accountDeleted
+            }
+
+            await syncAuthDisplayName(user.fullName)
+            return user
+        } catch let authError as AuthError {
+            throw authError
+        } catch {
+            await FirebaseManager.shared.recordNonFatal(context: "FirebaseAuthRepository.login", error: error)
+            throw mapFirebaseError(error)
+        }
+        #else
+        throw AuthError.serviceUnavailable
+        #endif
+    }
+
+    func register(fullName: String, email: String, password: String) async throws -> User {
+        #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured else {
+            throw AuthError.serviceUnavailable
+        }
+
+        do {
+            let authResult = try await Auth.auth().createUser(withEmail: email, password: password)
+            let fbUser = authResult.user
+            await FirebaseManager.shared.setCrashlyticsUserId(fbUser.uid)
+            await syncAuthDisplayName(fullName)
+
+            let user = User(uid: fbUser.uid, email: email, fullName: fullName)
+            let docRef = Firestore.firestore()
+                .collection(Self.usersCollection)
+                .document(fbUser.uid)
+            try? docRef.setData(from: user)
+            return user
+        } catch {
+            await FirebaseManager.shared.recordNonFatal(context: "FirebaseAuthRepository.register", error: error)
+            throw mapFirebaseError(error)
+        }
+        #else
+        throw AuthError.serviceUnavailable
+        #endif
+    }
+
+    func sendPasswordReset(email: String) async throws {
+        #if canImport(FirebaseAuth)
+        guard FirebaseManager.shared.isConfigured else {
+            throw AuthError.serviceUnavailable
+        }
+        do {
+            try await Auth.auth().sendPasswordReset(withEmail: email)
+        } catch {
+            await FirebaseManager.shared.recordNonFatal(context: "FirebaseAuthRepository.sendPasswordReset", error: error)
+            throw mapFirebaseError(error)
+        }
+        #else
+        throw AuthError.serviceUnavailable
+        #endif
+    }
+
+    func updateUserProfile(_ user: User) async throws -> User {
+        #if canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured else {
+            throw AuthError.serviceUnavailable
+        }
+        var updated = user
+        updated.updatedAt = Int64(Date().timeIntervalSince1970 * 1000)
+        try Firestore.firestore()
+            .collection(AppConfig.FirestoreCollections.users)
+            .document(updated.uid)
+            .setData(from: updated)
+        await syncAuthDisplayName(updated.fullName)
+        return updated
+        #else
+        throw AuthError.serviceUnavailable
+        #endif
+    }
+
+    func deleteAccount(password: String) async throws {
+        #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured,
+              let fbUser = Auth.auth().currentUser,
+              let email = fbUser.email else {
+            throw AuthError.serviceUnavailable
+        }
+        let credential = EmailAuthProvider.credential(withEmail: email, password: password)
+        do {
+            try await fbUser.reauthenticate(with: credential)
+        } catch {
+            throw AuthError.invalidCredentials
+        }
+
+        let db = Firestore.firestore()
+        let uid = fbUser.uid
+        let now = Int64(Date().timeIntervalSince1970 * 1000)
+        let batch = db.batch()
+
+        if let bizSnap = try? await db.collection(AppConfig.FirestoreCollections.businesses)
+            .whereField("ownerId", isEqualTo: uid)
+            .getDocuments() {
+            for doc in bizSnap.documents {
+                batch.updateData(["status": Business.statusDeleted, "updatedAt": now], forDocument: doc.reference)
+            }
+        }
+
+        if let postSnap = try? await db.collection(AppConfig.FirestoreCollections.feedPosts)
+            .whereField("authorOwnerId", isEqualTo: uid)
+            .getDocuments() {
+            for doc in postSnap.documents {
+                batch.updateData(["status": User.statusDeleted], forDocument: doc.reference)
+            }
+        }
+
+        batch.setData([
+            "status": User.statusDeleted,
+            "deletedAt": now,
+            "updatedAt": now
+        ], forDocument: db.collection(AppConfig.FirestoreCollections.users).document(uid), merge: true)
+
+        try await batch.commit()
+        logout()
+        #else
+        throw AuthError.serviceUnavailable
+        #endif
+    }
+
+    func logout() {
+        #if canImport(FirebaseAuth)
+        Task { @MainActor in
+            FirebaseManager.shared.setCrashlyticsUserId("")
+        }
+        if FirebaseManager.shared.isConfigured {
+            try? Auth.auth().signOut()
+        }
+        #endif
+    }
+
+    // MARK: - Helpers
+
+    #if canImport(FirebaseAuth)
+    private func syncAuthDisplayName(_ fullName: String) async {
+        let trimmed = fullName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let fbUser = Auth.auth().currentUser,
+              fbUser.displayName != trimmed else {
+            return
+        }
+        let changeRequest = fbUser.createProfileChangeRequest()
+        changeRequest.displayName = trimmed
+        try? await changeRequest.commitChanges()
+    }
+
+    private func mapFirebaseError(_ error: Error) -> AuthError {
+        let nsError = error as NSError
+        guard nsError.domain == AuthErrorDomain,
+              let code = AuthErrorCode(rawValue: nsError.code) else {
+            return .unknown
+        }
+        switch code {
+        case .wrongPassword, .userNotFound, .invalidCredential, .invalidEmail:
+            return .invalidCredentials
+        case .emailAlreadyInUse:
+            return .emailAlreadyInUse
+        case .networkError:
+            return .networkUnavailable
+        default:
+            return .unknown
+        }
+    }
+    #endif
+}
