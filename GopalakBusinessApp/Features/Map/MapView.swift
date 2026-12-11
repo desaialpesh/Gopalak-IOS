@@ -3,8 +3,11 @@ import MapKit
 
 struct MapView: View {
     @Environment(LanguageManager.self) private var languageManager
+    @Environment(\.openURL) private var openURL
+
     @State private var viewModel = HomeViewModel()
     @State private var selectedBusiness: Business?
+    @State private var detailBusiness: Business?
     @State private var cameraPosition: MapCameraPosition = .region(
         MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: 24.2585, longitude: 72.1907),
@@ -47,6 +50,17 @@ struct MapView: View {
                     .padding(.vertical, 8)
                 }
                 .background(.ultraThinMaterial)
+
+                // Selected Business Bottom Preview Card (matching MapFragment.java)
+                if let business = selectedBusiness {
+                    VStack {
+                        Spacer()
+                        selectedPreviewCard(business)
+                            .padding(.horizontal, 14)
+                            .padding(.bottom, 12)
+                    }
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
             }
             .navigationTitle(L10n.Map.title(languageManager))
             .navigationBarTitleDisplayMode(.inline)
@@ -56,9 +70,88 @@ struct MapView: View {
                     await viewModel.loadBusinesses()
                 }
             }
-            .sheet(item: $selectedBusiness) { business in
-                NavigationStack {
-                    BusinessDetailView(business: business)
+            .navigationDestination(item: $detailBusiness) { business in
+                BusinessDetailView(business: business)
+            }
+        }
+    }
+
+    private func selectedPreviewCard(_ business: Business) -> some View {
+        AppCard {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(business.name)
+                            .font(AppTypography.sectionTitle)
+                            .foregroundStyle(AppColors.textPrimary)
+                            .lineLimit(1)
+                        if !business.category.isEmpty || !business.categoryId.isEmpty {
+                            let catTitle: String = {
+                                if let cat = CategoryRepository.shared.category(for: business.categoryId) {
+                                    return L10n.Home.categoryName(cat.nameKey, languageManager)
+                                }
+                                return business.category
+                            }()
+                            Text(catTitle)
+                                .font(AppTypography.badge)
+                                .foregroundStyle(AppColors.brandPrimary)
+                        }
+                    }
+                    Spacer()
+                    Button {
+                        withAnimation { selectedBusiness = nil }
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(AppColors.textMuted)
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                HStack(spacing: 8) {
+                    if !business.phone.isEmpty {
+                        Button {
+                            let digits = business.phone.filter(\.isNumber)
+                            if let url = URL(string: "tel://\(digits)") {
+                                openURL(url)
+                            }
+                        } label: {
+                            Label(L10n.Detail.callShop(languageManager), systemImage: "phone.fill")
+                                .font(AppTypography.badge)
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 8)
+                                .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.brandPrimary))
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    Button {
+                        if let url = URL(string: "https://maps.apple.com/?daddr=\(business.latitude),\(business.longitude)") {
+                            openURL(url)
+                        }
+                    } label: {
+                        Label(L10n.Detail.directions(languageManager), systemImage: "map.fill")
+                            .font(AppTypography.badge)
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 8)
+                            .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.brandAccent))
+                    }
+                    .buttonStyle(.plain)
+
+                    Spacer()
+
+                    Button {
+                        detailBusiness = business
+                    } label: {
+                        Text(L10n.Map.viewProfile(languageManager))
+                            .font(AppTypography.badge)
+                            .foregroundStyle(AppColors.brandPrimary)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 8)
+                            .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.purpleContainer))
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }

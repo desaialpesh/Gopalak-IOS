@@ -4,74 +4,6 @@ import SwiftUI
 import FirebaseFirestore
 #endif
 
-struct FeedPostItem: Codable, Identifiable, Sendable {
-    var id: String
-    var authorBusinessId: String
-    var authorBusinessName: String
-    var authorOwnerId: String
-    var htmlContent: String
-    var imageUrl: String
-    var imageIds: [String]
-    var likesCount: Int
-    var commentsCount: Int
-    var sharesCount: Int
-    var viewsCount: Int
-    var postCategory: String
-    var productTitle: String
-    var whatsappOrderEnabled: Bool
-    var status: String
-
-    var plainTextContent: String {
-        htmlContent
-            .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-    var primaryImageURL: URL? {
-        if let firstId = imageIds.first, !firstId.isEmpty {
-            return ImageUrlProvider.postImageURL(businessId: authorBusinessId, postId: id, imageId: firstId)
-        }
-        return ImageUrlProvider.postImageURL(businessId: authorBusinessId, postId: id, imageId: imageUrl)
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case id = "postId"
-        case authorBusinessId
-        case authorBusinessName
-        case authorOwnerId
-        case htmlContent
-        case imageUrl
-        case imageIds
-        case likesCount
-        case commentsCount
-        case sharesCount
-        case viewsCount
-        case postCategory
-        case productTitle
-        case whatsappOrderEnabled
-        case status
-    }
-
-    init(from decoder: Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
-        authorBusinessId = try c.decodeIfPresent(String.self, forKey: .authorBusinessId) ?? ""
-        authorBusinessName = try c.decodeIfPresent(String.self, forKey: .authorBusinessName) ?? ""
-        authorOwnerId = try c.decodeIfPresent(String.self, forKey: .authorOwnerId) ?? ""
-        htmlContent = try c.decodeIfPresent(String.self, forKey: .htmlContent) ?? ""
-        imageUrl = try c.decodeIfPresent(String.self, forKey: .imageUrl) ?? ""
-        imageIds = try c.decodeIfPresent([String].self, forKey: .imageIds) ?? []
-        likesCount = try c.decodeIfPresent(Int.self, forKey: .likesCount) ?? 0
-        commentsCount = try c.decodeIfPresent(Int.self, forKey: .commentsCount) ?? 0
-        sharesCount = try c.decodeIfPresent(Int.self, forKey: .sharesCount) ?? 0
-        viewsCount = try c.decodeIfPresent(Int.self, forKey: .viewsCount) ?? 1
-        postCategory = try c.decodeIfPresent(String.self, forKey: .postCategory) ?? ""
-        productTitle = try c.decodeIfPresent(String.self, forKey: .productTitle) ?? ""
-        whatsappOrderEnabled = try c.decodeIfPresent(Bool.self, forKey: .whatsappOrderEnabled) ?? true
-        status = try c.decodeIfPresent(String.self, forKey: .status) ?? "ACTIVE"
-    }
-}
-
 struct FeedView: View {
     @Environment(LanguageManager.self) private var languageManager
     @Environment(AppSessionStore.self) private var sessionStore
@@ -110,10 +42,27 @@ struct FeedView: View {
                             ForEach(posts) { post in
                                 AppCard {
                                     VStack(alignment: .leading, spacing: 10) {
-                                        HStack {
-                                            Text(post.authorBusinessName.isEmpty ? L10n.Common.appName(languageManager) : post.authorBusinessName)
-                                                .font(AppTypography.sectionTitle)
-                                                .foregroundStyle(AppColors.textPrimary)
+                                        HStack(spacing: 8) {
+                                            if let logoURL = ImageUrlProvider.businessImageURL(businessId: post.authorBusinessId, imageId: post.authorBusinessLogo) {
+                                                AsyncImage(url: logoURL) { phase in
+                                                    if case .success(let img) = phase {
+                                                        img.resizable().scaledToFill()
+                                                            .frame(width: 28, height: 28)
+                                                            .clipShape(Circle())
+                                                    }
+                                                }
+                                            }
+                                            VStack(alignment: .leading, spacing: 1) {
+                                                Text(post.authorBusinessName.isEmpty ? L10n.Common.appName(languageManager) : post.authorBusinessName)
+                                                    .font(AppTypography.sectionTitle)
+                                                    .foregroundStyle(AppColors.textPrimary)
+                                                let relTime = DateFormatting.relativeString(fromMillis: post.timestamp, locale: languageManager.locale)
+                                                if !relTime.isEmpty {
+                                                    Text(relTime)
+                                                        .font(AppTypography.caption)
+                                                        .foregroundStyle(AppColors.textMuted)
+                                                }
+                                            }
                                             Spacer()
                                             if !post.postCategory.isEmpty {
                                                 Text(post.postCategory.uppercased())
@@ -262,6 +211,7 @@ struct FeedView: View {
                 if item?.id.isEmpty == true { item?.id = doc.documentID }
                 return item?.status.uppercased() == "DELETED" ? nil : item
             }
+            await loadLikedStates()
         } catch {
             posts = []
         }
@@ -296,6 +246,34 @@ struct FeedView: View {
             try? await likeRef.setData(["uid": user.uid, "timestamp": Int64(Date().timeIntervalSince1970 * 1000)])
             try? await postRef.updateData(["likesCount": FieldValue.increment(Int64(1))])
         }
+        #endif
+    }
+
+    private func loadLikedStates() async {
+        guard case .authenticated(let user) = sessionStore.sessionState else {
+            likedPostIds = []
+            return
+        }
+        #if canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured else { return }
+        let db = Firestore.firestore().collection(AppConfig.FirestoreCollections.feedPosts)
+        let ids = posts.map(\.id)
+        var liked: Set<String> = []
+        await withTaskGroup(of: String?.self) { group in
+            for postId in ids {
+                group.addTask {
+                    let doc = try? await db.document(postId)
+                        .collection(AppConfig.FirestoreCollections.likes)
+                        .document(user.uid)
+                        .getDocument()
+                    return (doc?.exists == true) ? postId : nil
+                }
+            }
+            for await result in group {
+                if let result { liked.insert(result) }
+            }
+        }
+        likedPostIds = liked
         #endif
     }
 

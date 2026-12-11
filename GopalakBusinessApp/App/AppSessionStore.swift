@@ -21,6 +21,7 @@ final class AppSessionStore {
     var sessionState: SessionState
     var showAuthSheet: Bool = false
     var pendingDeepLinkBusinessId: String? = nil
+    var isBottomChromeHidden: Bool = false
 
     private let authRepository: AuthRepositoryProtocol
 
@@ -59,11 +60,8 @@ final class AppSessionStore {
     }
 
     func handleDeepLink(_ url: URL) {
-        let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-        if let id = components?.queryItems?.first(where: { $0.name == "id" })?.value, !id.isEmpty {
+        if let id = DeepLinkParser.businessId(from: url) {
             pendingDeepLinkBusinessId = id
-        } else if url.pathComponents.count >= 3, url.pathComponents[1] == "business" {
-            pendingDeepLinkBusinessId = url.pathComponents[2]
         }
     }
 }

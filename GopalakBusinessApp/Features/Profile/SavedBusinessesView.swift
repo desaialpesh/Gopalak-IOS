@@ -55,6 +55,7 @@ struct SavedBusinessesView: View {
         .background(AppColors.bgApp.ignoresSafeArea())
         .navigationTitle(L10n.Profile.savedBusinesses(languageManager))
         .navigationBarTitleDisplayMode(.inline)
+        .hideBottomChrome()
         .task {
             await loadSaved()
         }

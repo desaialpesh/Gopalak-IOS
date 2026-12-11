@@ -4,6 +4,10 @@ import Foundation
 import FirebaseCore
 #endif
 
+#if canImport(FirebaseFirestore)
+import FirebaseFirestore
+#endif
+
 #if canImport(FirebaseCrashlytics)
 import FirebaseCrashlytics
 #endif
@@ -23,10 +27,13 @@ final class FirebaseManager {
         guard Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil else {
             return
         }
-        if FirebaseApp.app() == nil {
-            FirebaseApp.configure()
-        }
-        isConfigured = FirebaseApp.app() != nil
+        FirebaseApp.configure()
+        isConfigured = true
+        #if canImport(FirebaseFirestore)
+        let settings = FirestoreSettings()
+        settings.cacheSettings = PersistentCacheSettings(sizeBytes: NSNumber(value: 100 * 1024 * 1024))
+        Firestore.firestore().settings = settings
+        #endif
         #endif
     }
 

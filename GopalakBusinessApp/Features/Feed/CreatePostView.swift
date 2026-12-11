@@ -15,6 +15,7 @@ struct CreatePostView: View {
     @State private var content: String = ""
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var selectedImage: UIImage? = nil
+    @State private var ownerBusiness: Business? = nil
     @State private var isPublishing = false
     let onPublished: () -> Void
 
@@ -26,9 +27,9 @@ struct CreatePostView: View {
                 AppCard {
                     VStack(alignment: .leading, spacing: 12) {
                         Picker("", selection: $postCategory) {
-                            Text("Offer").tag("offer")
-                            Text("Product").tag("product")
-                            Text("Update").tag("update")
+                            Text(L10n.Feed.catOffer(languageManager)).tag("offer")
+                            Text(L10n.Feed.catProduct(languageManager)).tag("product")
+                            Text(L10n.Feed.catUpdate(languageManager)).tag("update")
                         }
                         .pickerStyle(.segmented)
 
@@ -101,7 +102,27 @@ struct CreatePostView: View {
                     Button(L10n.Common.cancel(languageManager)) { dismiss() }
                 }
             }
+            .task {
+                await loadOwnerBusiness()
+            }
         }
+    }
+
+    private func loadOwnerBusiness() async {
+        guard case .authenticated(let user) = sessionStore.sessionState else { return }
+        #if canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured else { return }
+        if let snap = try? await Firestore.firestore()
+            .collection(AppConfig.FirestoreCollections.businesses)
+            .whereField("ownerId", isEqualTo: user.uid)
+            .limit(to: 1)
+            .getDocuments(),
+           let doc = snap.documents.first,
+           var biz = try? doc.data(as: Business.self) {
+            if biz.id.isEmpty { biz.id = doc.documentID }
+            ownerBusiness = biz
+        }
+        #endif
     }
 
     private func publish() async {
@@ -129,8 +150,8 @@ struct CreatePostView: View {
         let payload: [String: Any] = [
             "postId": postId,
             "authorOwnerId": user.uid,
-            "authorBusinessId": "",
-            "authorBusinessName": user.fullName.isEmpty ? user.email : user.fullName,
+            "authorBusinessId": ownerBusiness?.id ?? "",
+            "authorBusinessName": ownerBusiness?.name ?? (user.fullName.isEmpty ? user.email : user.fullName),
             "productTitle": productTitle.trimmingCharacters(in: .whitespacesAndNewlines),
             "htmlContent": content.trimmingCharacters(in: .whitespacesAndNewlines),
             "imageIds": uploadedIds,

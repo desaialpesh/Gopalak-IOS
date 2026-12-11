@@ -172,6 +172,7 @@ struct AddBusinessView: View {
         .background(AppColors.bgApp.ignoresSafeArea())
         .navigationTitle(existingBusiness == nil ? L10n.Owner.registerBusiness(languageManager) : L10n.Owner.editBusiness(languageManager))
         .navigationBarTitleDisplayMode(.inline)
+        .hideBottomChrome()
         .onAppear {
             if selectedSubcategoryId.isEmpty, let firstSub = subcategoriesForSelectedCategory.first {
                 selectedSubcategoryId = firstSub.id

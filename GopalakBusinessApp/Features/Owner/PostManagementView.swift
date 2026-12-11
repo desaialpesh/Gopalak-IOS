@@ -57,6 +57,7 @@ struct PostManagementView: View {
         .background(AppColors.bgApp.ignoresSafeArea())
         .navigationTitle(L10n.Feed.title(languageManager))
         .navigationBarTitleDisplayMode(.inline)
+        .hideBottomChrome()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

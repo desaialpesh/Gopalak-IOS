@@ -58,4 +58,18 @@ final class GujaratLocationRepository: Sendable {
     func district(for id: String) -> GujaratDistrict? {
         districts.first { $0.id.caseInsensitiveCompare(id) == .orderedSame }
     }
+
+    func cityNameKey(cityId: String, districtId: String = "") -> String? {
+        if !districtId.isEmpty,
+           let dist = district(for: districtId),
+           let city = dist.cities.first(where: { $0.id.caseInsensitiveCompare(cityId) == .orderedSame }) {
+            return city.nameKey
+        }
+        for dist in districts {
+            if let city = dist.cities.first(where: { $0.id.caseInsensitiveCompare(cityId) == .orderedSame }) {
+                return city.nameKey
+            }
+        }
+        return nil
+    }
 }

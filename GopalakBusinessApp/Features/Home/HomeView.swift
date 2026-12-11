@@ -1,11 +1,17 @@
 import SwiftUI
 
+#if canImport(FirebaseFirestore)
+import FirebaseFirestore
+#endif
+
 struct HomeView: View {
     @Environment(LanguageManager.self) private var languageManager
     @Environment(AppSessionStore.self) private var sessionStore
     @State private var viewModel = HomeViewModel()
     @State private var showLanguageSheet = false
+    @State private var showAllCategoriesSheet = false
     @State private var showQRScanner = false
+    @State private var pendingScannedCode: String? = nil
     @State private var scannedBusiness: Business? = nil
     @State private var notificationRepo = NotificationRepository()
     @State private var voiceSearch = VoiceSearchService()
@@ -25,12 +31,20 @@ struct HomeView: View {
                 .padding(.bottom, 20)
             }
             .background(AppColors.bgApp.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
             .refreshable {
                 await viewModel.loadBusinesses()
             }
             .task {
+                if sessionStore.hasCompletedOnboarding && !sessionStore.showAuthSheet {
+                    AppDelegate.setupNotificationsFromHome()
+                }
                 if viewModel.allBusinesses.isEmpty {
                     await viewModel.loadBusinesses()
+                }
+                if let pendingId = sessionStore.pendingDeepLinkBusinessId {
+                    sessionStore.pendingDeepLinkBusinessId = nil
+                    handleScannedQR(pendingId)
                 }
                 let uid: String? = {
                     if case .authenticated(let user) = sessionStore.sessionState { return user.uid }
@@ -68,9 +82,23 @@ struct HomeView: View {
                 }
                 Button(L10n.Common.cancel(languageManager), role: .cancel) {}
             }
-            .sheet(isPresented: $showQRScanner) {
-                QRScannerView { code in
+            .sheet(isPresented: $showAllCategoriesSheet) {
+                AllCategoriesSheet(
+                    categories: viewModel.categories,
+                    selectedCategoryId: viewModel.selectedCategoryId
+                ) { selectedId in
+                    viewModel.selectCategory(selectedId)
+                    showAllCategoriesSheet = false
+                }
+            }
+            .sheet(isPresented: $showQRScanner, onDismiss: {
+                if let code = pendingScannedCode {
+                    pendingScannedCode = nil
                     handleScannedQR(code)
+                }
+            }) {
+                QRScannerView { code in
+                    pendingScannedCode = code
                 }
             }
         }
@@ -197,52 +225,64 @@ struct HomeView: View {
 
     private var categoriesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(L10n.Home.browseCategories(languageManager))
-                .font(AppTypography.sectionTitle)
-                .foregroundStyle(AppColors.textPrimary)
+            HStack {
+                Text(L10n.Home.browseCategories(languageManager))
+                    .font(AppTypography.sectionTitle)
+                    .foregroundStyle(AppColors.textPrimary)
+                Spacer()
+                Button(L10n.Home.viewAll(languageManager)) {
+                    showAllCategoriesSheet = true
+                }
+                .font(AppTypography.fieldLabel)
+                .foregroundStyle(AppColors.brandPrimary)
+                .buttonStyle(.plain)
+            }
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    categoryChip(
-                        id: CategoryRepository.allCategoryId,
-                        title: L10n.Home.allCategories(languageManager),
-                        systemImage: "square.grid.2x2.fill"
+            let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 4)
+            LazyVGrid(columns: columns, spacing: 10) {
+                categoryGridTile(
+                    id: CategoryRepository.allCategoryId,
+                    title: L10n.Home.allCategories(languageManager),
+                    systemImage: "square.grid.2x2.fill"
+                )
+
+                ForEach(viewModel.categories.prefix(7)) { category in
+                    categoryGridTile(
+                        id: category.id,
+                        title: L10n.Home.categoryName(category.nameKey, languageManager),
+                        systemImage: category.systemImage
                     )
-
-                    ForEach(viewModel.categories) { category in
-                        categoryChip(
-                            id: category.id,
-                            title: L10n.Home.categoryName(category.nameKey, languageManager),
-                            systemImage: category.systemImage
-                        )
-                    }
                 }
             }
         }
     }
 
-    private func categoryChip(id: String, title: String, systemImage: String) -> some View {
+    private func categoryGridTile(id: String, title: String, systemImage: String) -> some View {
         let isSelected = viewModel.selectedCategoryId == id
         return Button {
             viewModel.selectCategory(id)
         } label: {
-            HStack(spacing: 6) {
-                Image(systemName: systemImage)
-                    .font(.system(size: 12, weight: .semibold))
+            VStack(spacing: 6) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(isSelected ? AppColors.brandPrimary : Color.white)
+                        .frame(width: 48, height: 48)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .stroke(isSelected ? AppColors.brandPrimary : AppColors.borderLight, lineWidth: 1)
+                        )
+                    Image(systemName: systemImage)
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(isSelected ? .white : AppColors.brandPrimary)
+                }
                 Text(title)
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 10.5, weight: isSelected ? .bold : .medium))
+                    .foregroundStyle(isSelected ? AppColors.brandPrimary : AppColors.textPrimary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .frame(height: 28, alignment: .top)
             }
-            .foregroundStyle(isSelected ? .white : AppColors.textPrimary)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .background(
-                Capsule()
-                    .fill(isSelected ? AppColors.brandPrimary : Color.white)
-            )
-            .overlay(
-                Capsule()
-                    .stroke(isSelected ? AppColors.brandPrimary : AppColors.borderLight, lineWidth: 1)
-            )
+            .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
     }
@@ -250,9 +290,14 @@ struct HomeView: View {
     private var businessesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(L10n.Home.businessesNearYou(languageManager))
-                    .font(AppTypography.sectionTitle)
-                    .foregroundStyle(AppColors.textPrimary)
+                Text(
+                    viewModel.userCoordinate != nil
+                    ? L10n.Home.businessesNearYou(languageManager)
+                    : L10n.Home.featuredDeesa(languageManager)
+                )
+                .font(AppTypography.sectionTitle)
+                .foregroundStyle(AppColors.textPrimary)
+                .lineLimit(1)
                 Spacer()
                 Menu {
                     Button(L10n.Home.allCities(languageManager)) {
@@ -268,9 +313,18 @@ struct HomeView: View {
                         }
                     }
                 } label: {
+                    let cityLabel: String = {
+                        if viewModel.selectedCityId.isEmpty {
+                            return L10n.Home.allCities(languageManager)
+                        }
+                        if let key = GujaratLocationRepository.shared.cityNameKey(cityId: viewModel.selectedCityId) {
+                            return L10n.Common.localized(key, languageManager)
+                        }
+                        return viewModel.selectedCityId.capitalized
+                    }()
                     HStack(spacing: 4) {
                         Image(systemName: "mappin.circle")
-                        Text(viewModel.selectedCityId.isEmpty ? L10n.Home.allCities(languageManager) : viewModel.selectedCityId.capitalized)
+                        Text(cityLabel)
                     }
                     .font(AppTypography.badge)
                     .foregroundStyle(AppColors.brandPrimary)
@@ -336,12 +390,24 @@ struct HomeView: View {
     }
 
     private func handleScannedQR(_ code: String) {
-        let components = URLComponents(string: code)
-        let idFromQuery = components?.queryItems?.first(where: { $0.name == "id" })?.value
-        let targetId = (idFromQuery ?? code).trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !targetId.isEmpty else { return }
+        guard let targetId = DeepLinkParser.businessId(from: code) else { return }
         if let match = viewModel.allBusinesses.first(where: { $0.id == targetId }) {
             scannedBusiness = match
+            return
+        }
+        Task {
+            #if canImport(FirebaseFirestore)
+            guard FirebaseManager.shared.isConfigured else { return }
+            if let doc = try? await Firestore.firestore()
+                .collection(AppConfig.FirestoreCollections.businesses)
+                .document(targetId)
+                .getDocument(),
+               doc.exists,
+               var fetched = try? doc.data(as: Business.self) {
+                if fetched.id.isEmpty { fetched.id = doc.documentID }
+                scannedBusiness = fetched
+            }
+            #endif
         }
     }
 }
@@ -387,9 +453,15 @@ private struct BusinessCardRow: View {
                         }
                     }
 
-                    if !business.category.isEmpty {
+                    if !business.category.isEmpty || !business.categoryId.isEmpty {
+                        let catTitle: String = {
+                            if let cat = CategoryRepository.shared.category(for: business.categoryId) {
+                                return L10n.Home.categoryName(cat.nameKey, languageManager)
+                            }
+                            return business.category
+                        }()
                         HStack {
-                            Text(business.subcategory.isEmpty ? business.category : "\(business.category) • \(business.subcategory)")
+                            Text(business.subcategory.isEmpty ? catTitle : "\(catTitle) • \(business.subcategory)")
                                 .font(AppTypography.badge)
                                 .foregroundStyle(AppColors.brandPrimary)
                             Spacer()
@@ -402,11 +474,17 @@ private struct BusinessCardRow: View {
                     }
 
                     if !business.address.isEmpty || !business.cityId.isEmpty {
+                        let cityDisplay: String = {
+                            if let key = GujaratLocationRepository.shared.cityNameKey(cityId: business.cityId, districtId: business.districtId) {
+                                return L10n.Common.localized(key, languageManager)
+                            }
+                            return business.cityId
+                        }()
                         HStack(spacing: 4) {
                             Image(systemName: "mappin.and.ellipse")
                                 .font(.system(size: 11))
                                 .foregroundStyle(AppColors.textMuted)
-                            Text([business.address, business.cityId].filter { !$0.isEmpty }.joined(separator: ", "))
+                            Text([business.address, cityDisplay].filter { !$0.isEmpty }.joined(separator: ", "))
                                 .font(AppTypography.subheader)
                                 .foregroundStyle(AppColors.textSecondary)
                                 .lineLimit(1)
@@ -425,6 +503,59 @@ private struct BusinessCardRow: View {
             Image(systemName: "storefront.fill")
                 .font(.system(size: 22))
                 .foregroundStyle(AppColors.brandPrimary)
+        }
+        .frame(width: 64, height: 64)
+    }
+}
+
+private struct AllCategoriesSheet: View {
+    @Environment(LanguageManager.self) private var languageManager
+    @Environment(\.dismiss) private var dismiss
+
+    let categories: [BusinessCategory]
+    let selectedCategoryId: String
+    let onSelect: (String) -> Void
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 3)
+                LazyVGrid(columns: columns, spacing: 14) {
+                    ForEach(categories) { category in
+                        let isSelected = selectedCategoryId == category.id
+                        Button {
+                            onSelect(category.id)
+                        } label: {
+                            VStack(spacing: 8) {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                        .fill(isSelected ? AppColors.brandPrimary : Color.white)
+                                        .frame(width: 56, height: 56)
+                                    Image(systemName: category.systemImage)
+                                        .font(.system(size: 22, weight: .semibold))
+                                        .foregroundStyle(isSelected ? .white : AppColors.brandPrimary)
+                                }
+                                Text(L10n.Home.categoryName(category.nameKey, languageManager))
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .foregroundStyle(AppColors.textPrimary)
+                                    .multilineTextAlignment(.center)
+                                    .lineLimit(2)
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(16)
+            }
+            .background(AppColors.bgApp.ignoresSafeArea())
+            .navigationTitle(L10n.Home.browseCategories(languageManager))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L10n.Common.ok(languageManager)) { dismiss() }
+                }
+            }
         }
     }
 }

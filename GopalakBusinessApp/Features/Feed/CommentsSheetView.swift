@@ -35,9 +35,26 @@ struct CommentsSheetView: View {
                             ForEach(comments) { comment in
                                 AppCard {
                                     VStack(alignment: .leading, spacing: 4) {
-                                        Text(comment.authorName)
-                                            .font(AppTypography.fieldLabel)
-                                            .foregroundStyle(AppColors.brandPrimary)
+                                        HStack(spacing: 6) {
+                                            Text(comment.authorName)
+                                                .font(AppTypography.fieldLabel)
+                                                .foregroundStyle(AppColors.brandPrimary)
+                                            if comment.isAuthorReply {
+                                                Text(L10n.Feed.authorBadge(languageManager))
+                                                    .font(.system(size: 10, weight: .bold))
+                                                    .foregroundStyle(.white)
+                                                    .padding(.horizontal, 6)
+                                                    .padding(.vertical, 2)
+                                                    .background(Capsule().fill(AppColors.brandPrimary))
+                                            }
+                                            Spacer()
+                                            let relTime = DateFormatting.relativeString(fromMillis: comment.timestamp, locale: languageManager.locale)
+                                            if !relTime.isEmpty {
+                                                Text(relTime)
+                                                    .font(AppTypography.caption)
+                                                    .foregroundStyle(AppColors.textMuted)
+                                            }
+                                        }
                                         Text(comment.text)
                                             .font(AppTypography.bodyInput)
                                             .foregroundStyle(AppColors.textPrimary)

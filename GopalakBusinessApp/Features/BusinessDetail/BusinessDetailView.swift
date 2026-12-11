@@ -10,7 +10,12 @@ struct BusinessDetailView: View {
     @Environment(\.openURL) private var openURL
     @State private var bookmarkStore = BookmarkStore()
     @State private var showEditBusiness = false
+    @State private var currentBusiness: Business? = nil
     let business: Business
+
+    private var activeBusiness: Business {
+        currentBusiness ?? business
+    }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -36,17 +41,29 @@ struct BusinessDetailView: View {
                 // Status + Header Card
                 AppCard {
                     VStack(alignment: .leading, spacing: 8) {
-                        statusBadge
+                        HStack {
+                            statusBadge
+                            Spacer()
+                            Label("\(activeBusiness.viewsCount)", systemImage: "eye")
+                                .font(AppTypography.badge)
+                                .foregroundStyle(AppColors.textMuted)
+                        }
 
                         Text(business.name)
                             .font(AppTypography.titleBrand)
                             .foregroundStyle(AppColors.textPrimary)
 
-                        if !business.category.isEmpty {
+                        if !activeBusiness.category.isEmpty || !activeBusiness.categoryId.isEmpty {
+                            let catTitle: String = {
+                                if let cat = CategoryRepository.shared.category(for: activeBusiness.categoryId) {
+                                    return L10n.Home.categoryName(cat.nameKey, languageManager)
+                                }
+                                return activeBusiness.category
+                            }()
                             Text(
-                                business.subcategory.isEmpty
-                                ? business.category
-                                : L10n.Detail.categorySub(business.category, business.subcategory, languageManager)
+                                activeBusiness.subcategory.isEmpty
+                                ? catTitle
+                                : L10n.Detail.categorySub(catTitle, activeBusiness.subcategory, languageManager)
                             )
                             .font(AppTypography.fieldLabel)
                             .foregroundStyle(AppColors.brandPrimary)
@@ -55,8 +72,14 @@ struct BusinessDetailView: View {
                         Divider()
                             .padding(.vertical, 4)
 
-                        if !business.address.isEmpty || !business.cityId.isEmpty {
-                            Text(L10n.Detail.address(business.address, business.cityId, languageManager))
+                        if !activeBusiness.address.isEmpty || !activeBusiness.cityId.isEmpty {
+                            let cityDisplay: String = {
+                                if let key = GujaratLocationRepository.shared.cityNameKey(cityId: activeBusiness.cityId, districtId: activeBusiness.districtId) {
+                                    return L10n.Common.localized(key, languageManager)
+                                }
+                                return activeBusiness.cityId
+                            }()
+                            Text(L10n.Detail.address(activeBusiness.address, cityDisplay, languageManager))
                                 .font(AppTypography.subheader)
                                 .foregroundStyle(AppColors.textSecondary)
                         }
@@ -81,6 +104,12 @@ struct BusinessDetailView: View {
                         )
                         .font(AppTypography.subheader)
                         .foregroundStyle(AppColors.textSecondary)
+
+                        if !business.priceRange.isEmpty {
+                            Text(L10n.Detail.priceRange(business.priceRange, languageManager))
+                                .font(AppTypography.subheader)
+                                .foregroundStyle(AppColors.textSecondary)
+                        }
                     }
                 }
 
@@ -116,6 +145,20 @@ struct BusinessDetailView: View {
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 44)
                                 .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.whatsappGreen))
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    if !activeBusiness.address.isEmpty || activeBusiness.hasValidCoordinates {
+                        Button {
+                            openDirections()
+                        } label: {
+                            Label(L10n.Detail.directions(languageManager), systemImage: "map.fill")
+                                .font(AppTypography.buttonSecondary)
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 44)
+                                .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.brandAccent))
                         }
                         .buttonStyle(.plain)
                     }
@@ -200,6 +243,17 @@ struct BusinessDetailView: View {
                                     .font(AppTypography.buttonSecondary)
                                     .foregroundStyle(AppColors.brandPrimary)
                             }
+
+                            if let posterImage = renderShopPoster(qrImage: qrImage) {
+                                ShareLink(
+                                    item: Image(uiImage: posterImage),
+                                    preview: SharePreview(business.name, image: Image(uiImage: posterImage))
+                                ) {
+                                    Label(L10n.QR.sharePoster(languageManager), systemImage: "photo.artframe")
+                                        .font(AppTypography.buttonSecondary)
+                                        .foregroundStyle(AppColors.brandAccent)
+                                }
+                            }
                         }
                         .frame(maxWidth: .infinity)
                     }
@@ -208,8 +262,9 @@ struct BusinessDetailView: View {
             .padding(16)
         }
         .background(AppColors.bgApp.ignoresSafeArea())
-        .navigationTitle(business.name)
+        .navigationTitle(activeBusiness.name)
         .navigationBarTitleDisplayMode(.inline)
+        .hideBottomChrome()
         .toolbar {
             if case .authenticated(let user) = sessionStore.sessionState,
                user.uid == business.ownerId {
@@ -222,12 +277,15 @@ struct BusinessDetailView: View {
                 }
             }
         }
-        .sheet(isPresented: $showEditBusiness) {
+        .sheet(isPresented: $showEditBusiness, onDismiss: {
+            Task { await refreshBusiness() }
+        }) {
             NavigationStack {
-                AddBusinessView(existingBusiness: business)
+                AddBusinessView(existingBusiness: activeBusiness)
             }
         }
         .task {
+            currentBusiness = business
             #if canImport(FirebaseFirestore)
             if FirebaseManager.shared.isConfigured && !business.id.isEmpty {
                 try? await Firestore.firestore()
@@ -237,6 +295,20 @@ struct BusinessDetailView: View {
             }
             #endif
         }
+    }
+
+    private func refreshBusiness() async {
+        #if canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured, !business.id.isEmpty else { return }
+        if let doc = try? await Firestore.firestore()
+            .collection(AppConfig.FirestoreCollections.businesses)
+            .document(business.id)
+            .getDocument(),
+           var updated = try? doc.data(as: Business.self) {
+            if updated.id.isEmpty { updated.id = doc.documentID }
+            currentBusiness = updated
+        }
+        #endif
     }
 
     private var statusBadge: some View {
@@ -271,5 +343,58 @@ struct BusinessDetailView: View {
             ids.insert(business.primaryImageId, at: 0)
         }
         return ids.compactMap { ImageUrlProvider.businessImageURL(businessId: business.id, imageId: $0) }
+    }
+
+    @MainActor
+    private func renderShopPoster(qrImage: UIImage) -> UIImage? {
+        let poster = VStack(spacing: 16) {
+            Text(L10n.Common.appName(languageManager))
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(AppColors.brandPrimary)
+            Text(business.name)
+                .font(.system(size: 24, weight: .bold))
+                .foregroundStyle(AppColors.textPrimary)
+                .multilineTextAlignment(.center)
+            if !business.category.isEmpty {
+                Text(business.category)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(AppColors.brandAccent)
+            }
+            Image(uiImage: qrImage)
+                .interpolation(.none)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 220, height: 220)
+                .padding(12)
+                .background(Color.white)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+            Text(L10n.QR.shopSubtitle(languageManager))
+                .font(.system(size: 12))
+                .foregroundStyle(AppColors.textSecondary)
+                .multilineTextAlignment(.center)
+        }
+        .padding(28)
+        .frame(width: 360)
+        .background(AppColors.bgApp)
+
+        let renderer = ImageRenderer(content: poster)
+        renderer.scale = 2.0
+        return renderer.uiImage
+    }
+
+    private func openDirections() {
+        let urlString: String
+        if activeBusiness.hasValidCoordinates {
+            urlString = "https://maps.apple.com/?daddr=\(activeBusiness.latitude),\(activeBusiness.longitude)"
+        } else {
+            let query = [activeBusiness.address, activeBusiness.cityId]
+                .filter { !$0.isEmpty }
+                .joined(separator: ", ")
+                .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+            urlString = "https://maps.apple.com/?daddr=\(query)"
+        }
+        if let url = URL(string: urlString) {
+            openURL(url)
+        }
     }
 }

@@ -4,21 +4,16 @@ import Foundation
 import FirebaseDatabase
 #endif
 
-/// Cache-first repository for promotional packages matching Android `PromotionalRepository.java`.
+/// Cache-first repository for live Firebase RTDB promotional packages (no hardcoded defaults).
 final class PromotionalRepository {
-    private static let cacheKey = "key_promo_packages_json"
+    private static let cacheKey = "key_promo_packages_live_json"
 
-    func loadLocalPackages() -> [PromotionalPackage] {
-        if let data = UserDefaults.standard.data(forKey: Self.cacheKey),
-           let decoded = try? JSONDecoder().decode([PromotionalPackage].self, from: data) {
-            let active = decoded.filter(\.isActive).sorted { $0.order < $1.order }
-            if !active.isEmpty {
-                return active
-            }
+    func loadCachedPackages() -> [PromotionalPackage] {
+        guard let data = UserDefaults.standard.data(forKey: Self.cacheKey),
+              let decoded = try? JSONDecoder().decode([PromotionalPackage].self, from: data) else {
+            return []
         }
-        let defaults = PromotionalPackage.defaultPackages
-        saveLocalPackages(defaults)
-        return defaults
+        return decoded.filter(\.isActive).sorted { $0.order < $1.order }
     }
 
     func saveLocalPackages(_ packages: [PromotionalPackage]) {
@@ -44,10 +39,8 @@ final class PromotionalRepository {
                 if pkg.isActive { remote.append(pkg) }
             }
             let sorted = remote.sorted { $0.order < $1.order }
-            if !sorted.isEmpty {
-                self.saveLocalPackages(sorted)
-                onUpdate(sorted)
-            }
+            self.saveLocalPackages(sorted)
+            onUpdate(sorted)
         }
         #endif
     }

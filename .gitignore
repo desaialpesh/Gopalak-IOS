@@ -30,6 +30,8 @@ build/
 *.p12
 *.mobileprovision
 GoogleService-Info.plist
+Secrets.plist
+Secrets.xcconfig
 
 # Swift Package Manager
 .build/

@@ -32,4 +32,23 @@ enum AppConfig {
         static let fallbackCity = "Deesa"
         static let featuredLimit = 5
     }
+
+    enum Contact {
+        static let adminWhatsAppNumber = "917878784175"
+        static let supportPhone = "7878784175"
+        static let supportEmail = "programmer.alpesh@gmail.com"
+        static let privacyPolicyURL = "https://gopalak-business-app-prod.web.app/privacy-policy"
+        static let termsURL = "https://gopalak-business-app-prod.web.app/terms"
+    }
+
+    enum Maps {
+        static var apiKey: String {
+            guard let path = Bundle.main.path(forResource: "Secrets", ofType: "plist"),
+                  let dict = NSDictionary(contentsOfFile: path),
+                  let key = dict["MAPS_API_KEY"] as? String else {
+                return ""
+            }
+            return key
+        }
+    }
 }

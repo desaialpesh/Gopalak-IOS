@@ -7,47 +7,54 @@ import FirebaseFirestore
 struct ProfileView: View {
     @Environment(LanguageManager.self) private var languageManager
     @Environment(AppSessionStore.self) private var sessionStore
+    @Environment(\.openURL) private var openURL
 
     @State private var showLanguageSheet = false
+    @State private var showQRScanner = false
+    @State private var pendingScannedCode: String? = nil
+    @State private var showInvestorDialog = false
+    @State private var investorInterestText = ""
     @State private var myBusiness: Business? = nil
 
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
-                VStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
+                    brandedHeader
                     accountCard
-                    if let myBusiness {
-                        NavigationLink {
-                            BusinessDetailView(business: myBusiness)
+
+                    if !isAuthenticated {
+                        guestOwnerPromoCard
+                    }
+
+                    businessOwnersSection
+                    settingsCard
+
+                    if isAuthenticated {
+                        Button {
+                            sessionStore.signOut()
                         } label: {
-                            AppCard {
-                                HStack(spacing: 12) {
-                                    Image(systemName: "storefront.fill")
-                                        .font(.system(size: 22))
-                                        .foregroundStyle(AppColors.brandPrimary)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(L10n.Profile.myBusiness(myBusiness.name, languageManager))
-                                            .font(AppTypography.sectionTitle)
-                                            .foregroundStyle(AppColors.textPrimary)
-                                        Text(L10n.Profile.tapMyBusiness(languageManager))
-                                            .font(AppTypography.subheader)
-                                            .foregroundStyle(AppColors.textSecondary)
-                                    }
-                                    Spacer()
-                                    Image(systemName: "chevron.right")
-                                        .foregroundStyle(AppColors.textMuted)
-                                }
-                            }
+                            Text(L10n.Auth.logout(languageManager).uppercased())
+                                .font(AppTypography.buttonSecondary)
+                                .foregroundStyle(AppColors.logoutRed)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 46)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                        .fill(AppColors.rejectedRedBg)
+                                )
                         }
                         .buttonStyle(.plain)
+                        .padding(.top, 4)
                     }
-                    settingsCard
                 }
                 .padding(16)
             }
-            .background(AppColors.bgApp.ignoresSafeArea())
-            .navigationTitle(L10n.Nav.profile(languageManager))
-            .navigationBarTitleDisplayMode(.inline)
+            .background(AppColors.authSurface.ignoresSafeArea())
+            .navigationBarHidden(true)
+            .refreshable {
+                await loadMyBusiness()
+            }
             .confirmationDialog(
                 L10n.Common.selectLanguage(languageManager),
                 isPresented: $showLanguageSheet,
@@ -60,128 +67,338 @@ struct ProfileView: View {
                 }
                 Button(L10n.Common.cancel(languageManager), role: .cancel) {}
             }
+            .sheet(isPresented: $showQRScanner, onDismiss: {
+                if let code = pendingScannedCode {
+                    pendingScannedCode = nil
+                    handleScannedQR(code)
+                }
+            }) {
+                QRScannerView { code in
+                    pendingScannedCode = code
+                }
+            }
+            .alert(L10n.Profile.registerInvestor(languageManager), isPresented: $showInvestorDialog) {
+                TextField(L10n.Profile.investorHint(languageManager), text: $investorInterestText)
+                Button(L10n.Profile.sendWhatsApp(languageManager)) {
+                    sendInvestorRegistrationWhatsApp(interestedBusiness: investorInterestText)
+                }
+                Button(L10n.Common.cancel(languageManager), role: .cancel) {}
+            } message: {
+                Text(L10n.Profile.investorPrompt(languageManager))
+            }
             .task(id: isAuthenticated) {
                 await loadMyBusiness()
             }
         }
     }
 
+    // MARK: - Header
+
+    private var brandedHeader: some View {
+        HStack(spacing: 12) {
+            Image("BrandLogo")
+                .resizable()
+                .scaledToFill()
+                .frame(width: 40, height: 40)
+                .clipShape(Circle())
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L10n.Nav.profile(languageManager))
+                    .font(AppTypography.formHeader)
+                    .foregroundStyle(AppColors.textPrimary)
+                Text(L10n.Home.networkTagline(languageManager))
+                    .font(AppTypography.caption)
+                    .foregroundStyle(AppColors.textSecondary)
+                    .lineLimit(1)
+            }
+            Spacer()
+        }
+    }
+
+    // MARK: - Account Card (Guest / Logged In)
+
     private var accountCard: some View {
         AppCard {
-            VStack(spacing: 12) {
-                if case .authenticated(let user) = sessionStore.sessionState,
-                   let avatarURL = ImageUrlProvider.profileImageURL(userId: user.uid, imageId: user.profilePhoto) {
-                    AsyncImage(url: avatarURL) { phase in
-                        if case .success(let image) = phase {
-                            image
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 64, height: 64)
-                                .clipShape(Circle())
-                        } else {
-                            Image(systemName: "person.crop.circle.badge.checkmark")
-                                .font(.system(size: 48))
-                                .foregroundStyle(AppColors.brandPrimary)
+            if case .authenticated(let user) = sessionStore.sessionState {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 14) {
+                        userAvatar(user: user)
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                let displayName = user.fullName.isEmpty ? "User" : user.fullName
+                                Text(displayName)
+                                    .font(.system(size: 17, weight: .bold))
+                                    .foregroundStyle(AppColors.textPrimary)
+                                    .lineLimit(1)
+                                Spacer()
+                                Text(L10n.Profile.activeUser(languageManager))
+                                    .font(.system(size: 9.5, weight: .bold))
+                                    .foregroundStyle(AppColors.verifiedGreen)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 3)
+                                    .background(Capsule().fill(AppColors.tealContainer))
+                            }
+
+                            if !user.email.isEmpty {
+                                Text(user.email)
+                                    .font(AppTypography.subheader)
+                                    .foregroundStyle(AppColors.textSecondary)
+                            }
+
+                            if !user.mobileNumber.isEmpty {
+                                Text("📞 +91 \(user.mobileNumber)")
+                                    .font(AppTypography.subheader)
+                                    .foregroundStyle(AppColors.textSecondary)
+                            }
+
+                            let cleanMobile = user.mobileNumber.trimmingCharacters(in: .whitespacesAndNewlines)
+                            let cleanWa = user.whatsappNumber.trimmingCharacters(in: .whitespacesAndNewlines)
+                            if !cleanWa.isEmpty && cleanWa != cleanMobile {
+                                Text("💬 +91 \(cleanWa)")
+                                    .font(AppTypography.subheader)
+                                    .foregroundStyle(AppColors.textSecondary)
+                            }
                         }
                     }
-                } else {
-                    Image(systemName: isAuthenticated ? "person.crop.circle.badge.checkmark" : "person.crop.circle")
-                        .font(.system(size: 48))
+
+                    NavigationLink {
+                        EditProfileView()
+                    } label: {
+                        HStack {
+                            Image(systemName: "pencil")
+                            Text(L10n.EditProfile.button(languageManager))
+                        }
+                        .font(AppTypography.buttonSecondary)
                         .foregroundStyle(AppColors.brandPrimary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 40)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .fill(AppColors.purpleContainer.opacity(0.55))
+                        )
+                    }
+                    .buttonStyle(.plain)
                 }
+            } else {
+                VStack(spacing: 14) {
+                    HStack(spacing: 14) {
+                        ZStack {
+                            Circle()
+                                .fill(AppColors.surfaceVariant)
+                                .frame(width: 60, height: 60)
+                            Image(systemName: "person.fill")
+                                .font(.system(size: 26))
+                                .foregroundStyle(AppColors.textSecondary)
+                        }
 
-                if case .authenticated(let user) = sessionStore.sessionState {
-                    let displayName = user.fullName.isEmpty ? user.email : user.fullName
-                    Text(displayName)
-                        .font(AppTypography.formHeader)
-                        .foregroundStyle(AppColors.textPrimary)
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text(L10n.Auth.guestVisitor(languageManager))
+                                    .font(.system(size: 17, weight: .bold))
+                                    .foregroundStyle(AppColors.textPrimary)
+                                Spacer()
+                                Text(L10n.Profile.customer(languageManager).uppercased())
+                                    .font(.system(size: 10, weight: .bold))
+                                    .foregroundStyle(AppColors.onPurpleContainer)
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 3)
+                                    .background(Capsule().fill(AppColors.purpleContainer))
+                            }
 
-                    Text(user.email)
-                        .font(AppTypography.subheader)
-                        .foregroundStyle(AppColors.textSecondary)
-
-                    HStack(spacing: 6) {
-                        Text(L10n.Profile.accountStatus(languageManager))
-                            .font(AppTypography.badge)
-                            .foregroundStyle(AppColors.textSecondary)
-                        Text(L10n.Profile.statusActiveVerified(languageManager))
-                            .font(AppTypography.badge)
-                            .foregroundStyle(AppColors.verifiedGreen)
+                            Text(L10n.Auth.browsingWithoutLogin(languageManager))
+                                .font(AppTypography.subheader)
+                                .foregroundStyle(AppColors.textSecondary)
+                        }
                     }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Capsule().fill(AppColors.tealContainer))
-
-                    OutlinedButton(title: L10n.Auth.logout(languageManager)) {
-                        sessionStore.signOut()
-                    }
-                    .padding(.top, 6)
-                } else {
-                    Text(L10n.Auth.guestVisitor(languageManager))
-                        .font(AppTypography.formHeader)
-                        .foregroundStyle(AppColors.textPrimary)
-
-                    Text(L10n.Auth.browsingWithoutLogin(languageManager))
-                        .font(AppTypography.subheader)
-                        .foregroundStyle(AppColors.textSecondary)
 
                     PrimaryButton(
                         title: L10n.Auth.signInOrRegister(languageManager),
-                        trailingSystemImage: nil
+                        trailingSystemImage: "arrow.forward"
                     ) {
                         sessionStore.requireAuthentication()
                     }
-                    .padding(.top, 6)
                 }
             }
-            .frame(maxWidth: .infinity)
         }
     }
+
+    private func userAvatar(user: User) -> some View {
+        Group {
+            if let avatarURL = ImageUrlProvider.profileImageURL(userId: user.uid, imageId: user.profilePhoto) {
+                AsyncImage(url: avatarURL) { phase in
+                    if case .success(let image) = phase {
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    } else {
+                        avatarPlaceholder
+                    }
+                }
+            } else {
+                avatarPlaceholder
+            }
+        }
+        .frame(width: 60, height: 60)
+        .clipShape(Circle())
+        .overlay(Circle().stroke(AppColors.purpleContainer, lineWidth: 2))
+    }
+
+    private var avatarPlaceholder: some View {
+        ZStack {
+            Circle().fill(AppColors.surfaceVariant)
+            Image(systemName: "person.fill")
+                .font(.system(size: 26))
+                .foregroundStyle(AppColors.brandPrimary)
+        }
+    }
+
+    // MARK: - Guest Owner Promo Card
+
+    private var guestOwnerPromoCard: some View {
+        Button {
+            sessionStore.requireAuthentication()
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "storefront.fill")
+                    .font(.system(size: 22))
+                    .foregroundStyle(AppColors.brandPrimary)
+                Text(L10n.Profile.guestOwnerPromo(languageManager))
+                    .font(AppTypography.subheader)
+                    .foregroundStyle(AppColors.onPurpleContainer)
+                    .multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(AppColors.brandPrimary)
+            }
+            .padding(14)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(AppColors.purpleContainer.opacity(0.6))
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Business Owners & Services Section
+
+    private var businessOwnersSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L10n.Profile.businessOwnersServices(languageManager))
+                .font(AppTypography.sectionTitle)
+                .foregroundStyle(AppColors.textPrimary)
+                .padding(.top, 4)
+
+            AppCard {
+                VStack(spacing: 14) {
+                    if isAuthenticated {
+                        // 1. My Business / Register My Business
+                        NavigationLink {
+                            if let myBusiness {
+                                BusinessDetailView(business: myBusiness)
+                            } else {
+                                AddBusinessView()
+                            }
+                        } label: {
+                            actionRow(
+                                icon: "storefront.fill",
+                                iconColor: AppColors.brandPrimary,
+                                title: myBusiness != nil
+                                    ? L10n.Profile.myBusiness(myBusiness!.name, languageManager)
+                                    : L10n.Owner.registerBusiness(languageManager),
+                                subtitle: myBusiness != nil
+                                    ? L10n.Profile.tapMyBusiness(languageManager)
+                                    : L10n.Profile.registerBusinessDesc(languageManager)
+                            )
+                        }
+                        .buttonStyle(.plain)
+
+                        // 2. Edit Business Details (if business exists)
+                        if let myBusiness {
+                            Divider()
+                            NavigationLink {
+                                AddBusinessView(existingBusiness: myBusiness)
+                            } label: {
+                                actionRow(
+                                    icon: "square.and.pencil",
+                                    iconColor: AppColors.brandPrimary,
+                                    title: L10n.Profile.editBusiness(languageManager),
+                                    subtitle: L10n.Profile.editBusinessDesc(languageManager)
+                                )
+                            }
+                            .buttonStyle(.plain)
+
+                            // 3. Manage Feed Posts & Apply for Loan (only if approved)
+                            if myBusiness.status.caseInsensitiveCompare(Business.statusApproved) == .orderedSame {
+                                Divider()
+                                NavigationLink {
+                                    PostManagementView()
+                                } label: {
+                                    actionRow(
+                                        icon: "rectangle.stack.fill",
+                                        iconColor: AppColors.brandPrimary,
+                                        title: L10n.Profile.managePosts(languageManager),
+                                        subtitle: L10n.Profile.managePostsSub(languageManager)
+                                    )
+                                }
+                                .buttonStyle(.plain)
+
+                                Divider()
+                                Button {
+                                    sendLoanApplicationWhatsApp()
+                                } label: {
+                                    actionRow(
+                                        icon: "indianrupeesign.circle.fill",
+                                        iconColor: AppColors.amberText,
+                                        title: L10n.Profile.applyLoan(languageManager),
+                                        subtitle: L10n.Profile.applyLoanDesc(languageManager)
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+
+                        Divider()
+
+                        // 4. Register as Investor
+                        Button {
+                            investorInterestText = ""
+                            showInvestorDialog = true
+                        } label: {
+                            actionRow(
+                                icon: "chart.line.uptrend.xyaxis",
+                                iconColor: AppColors.verifiedGreen,
+                                title: L10n.Profile.registerInvestor(languageManager),
+                                subtitle: L10n.Profile.registerInvestorDesc(languageManager)
+                            )
+                        }
+                        .buttonStyle(.plain)
+
+                        Divider()
+                    }
+
+                    // 5. Scan Business QR Code (always visible for Guest & Logged-in)
+                    Button {
+                        showQRScanner = true
+                    } label: {
+                        actionRow(
+                            icon: "qrcode.viewfinder",
+                            iconColor: AppColors.brandAccent,
+                            title: L10n.QR.scannerTitle(languageManager),
+                            subtitle: L10n.QR.scannerSubtitle(languageManager)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    // MARK: - Settings & Info Card
 
     private var settingsCard: some View {
         AppCard {
             VStack(spacing: 14) {
-                if isAuthenticated {
-                    NavigationLink {
-                        EditProfileView()
-                    } label: {
-                        settingsRow(
-                            icon: "person.text.rectangle",
-                            title: L10n.EditProfile.button(languageManager),
-                            trailing: nil
-                        )
-                    }
-                    .buttonStyle(.plain)
-
-                    Divider()
-
-                    NavigationLink {
-                        AddBusinessView()
-                    } label: {
-                        settingsRow(
-                            icon: "building.columns",
-                            title: L10n.Owner.registerBusiness(languageManager),
-                            trailing: nil
-                        )
-                    }
-                    .buttonStyle(.plain)
-
-                    Divider()
-
-                    NavigationLink {
-                        PostManagementView()
-                    } label: {
-                        settingsRow(
-                            icon: "rectangle.stack",
-                            title: L10n.Feed.title(languageManager),
-                            trailing: nil
-                        )
-                    }
-                    .buttonStyle(.plain)
-
-                    Divider()
-                }
-
                 NavigationLink {
                     SavedBusinessesView()
                 } label: {
@@ -231,7 +448,50 @@ struct ProfileView: View {
                     )
                 }
                 .buttonStyle(.plain)
+
+                Divider()
+
+                NavigationLink {
+                    TermsConditionsView()
+                } label: {
+                    settingsRow(
+                        icon: "doc.text",
+                        title: L10n.Support.termsTitle(languageManager),
+                        trailing: nil
+                    )
+                }
+                .buttonStyle(.plain)
             }
+        }
+    }
+
+    // MARK: - Helpers
+
+    private func actionRow(icon: String, iconColor: Color, title: String, subtitle: String) -> some View {
+        HStack(spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(iconColor.opacity(0.12))
+                    .frame(width: 38, height: 38)
+                Image(systemName: icon)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(iconColor)
+            }
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(AppTypography.sectionTitle)
+                    .foregroundStyle(AppColors.textPrimary)
+                    .lineLimit(1)
+                Text(subtitle)
+                    .font(AppTypography.subheader)
+                    .foregroundStyle(AppColors.textSecondary)
+                    .lineLimit(2)
+            }
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(AppColors.textMuted)
         }
     }
 
@@ -280,5 +540,50 @@ struct ProfileView: View {
             }
         }
         #endif
+    }
+
+    private func handleScannedQR(_ code: String) {
+        guard let targetId = DeepLinkParser.businessId(from: code) else { return }
+        sessionStore.pendingDeepLinkBusinessId = targetId
+    }
+
+    private func sendLoanApplicationWhatsApp() {
+        var lines = ["Hello Dharmesh bhai, I want to apply for a Business Loan through Gopalak Business App.\n"]
+        if let biz = myBusiness {
+            if !biz.name.isEmpty { lines.append("• Business Name: \(biz.name)") }
+            if !biz.cityId.isEmpty { lines.append("• City: \(biz.cityId)") }
+        }
+        if case .authenticated(let user) = sessionStore.sessionState {
+            if !user.fullName.isEmpty { lines.append("• Owner Name: \(user.fullName)") }
+            let contact = !user.mobileNumber.isEmpty ? user.mobileNumber : (myBusiness?.phone ?? "")
+            if !contact.isEmpty { lines.append("• Contact: \(contact)") }
+        }
+        lines.append("\nPlease share the next steps and required documents.")
+        openAdminWhatsApp(message: lines.joined(separator: "\n"))
+    }
+
+    private func sendInvestorRegistrationWhatsApp(interestedBusiness: String) {
+        var lines = ["Hello Dharmesh bhai, I am interested in Registering as an Investor on Gopalak Business App.\n"]
+        if case .authenticated(let user) = sessionStore.sessionState {
+            if !user.fullName.isEmpty { lines.append("• Name: \(user.fullName)") }
+            if !user.mobileNumber.isEmpty { lines.append("• Contact: \(user.mobileNumber)") }
+            if !user.email.isEmpty { lines.append("• Email: \(user.email)") }
+        }
+        if let biz = myBusiness, !biz.name.isEmpty {
+            lines.append("• Current Business: \(biz.name)")
+        }
+        let trimmed = interestedBusiness.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty {
+            lines.append("• Interested to Invest In: \(trimmed)")
+        }
+        lines.append("\nPlease share more details about investment opportunities.")
+        openAdminWhatsApp(message: lines.joined(separator: "\n"))
+    }
+
+    private func openAdminWhatsApp(message: String) {
+        let encoded = message.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        if let url = URL(string: "https://wa.me/\(AppConfig.Contact.adminWhatsAppNumber)?text=\(encoded)") {
+            openURL(url)
+        }
     }
 }

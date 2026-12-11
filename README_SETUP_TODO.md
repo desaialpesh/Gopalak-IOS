@@ -4,24 +4,9 @@ This file lists the manual Xcode, Firebase Console, and Apple Developer steps yo
 
 ---
 
-## 1. Add Firebase iOS SDK (Swift Package Manager)
-1. Open `GopalakBusinessApp.xcodeproj` in **Xcode**.
-2. Go to **File → Add Package Dependencies...**
-3. Enter the official Firebase repository URL:
-   ```text
-   https://github.com/firebase/firebase-ios-sdk
-   ```
-4. Select **Up to Next Major Version** (latest release) and add these products to the `GopalakBusinessApp` target:
-   - `FirebaseAuth`
-   - `FirebaseFirestore`
-   - `FirebaseDatabase`
-   - `FirebaseMessaging`
-   - `FirebaseCrashlytics`
-5. Select the **GopalakBusinessApp** target → **Build Settings** → search for **Other Linker Flags** (`OTHER_LDFLAGS`) → add:
-   ```text
-   -ObjC
-   ```
-   *(Required by Firebase static frameworks to prevent runtime crashes.)*
+## 1. Add Firebase iOS SDK (Swift Package Manager) *(DONE)*
+- Linked `https://github.com/firebase/firebase-ios-sdk` (`13.3.0`) with `FirebaseAuth`, `FirebaseFirestore`, `FirebaseDatabase`, `FirebaseMessaging`, and `FirebaseCrashlytics`.
+- Added `-ObjC` to `OTHER_LDFLAGS` in `project.xcproj`.
 
 ---
 

@@ -10,6 +10,12 @@
     "|" : {
 
     },
+    "💬 +91 %@" : {
+
+    },
+    "📞 +91 %@" : {
+
+    },
     "action_cancel" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -171,6 +177,29 @@
         }
       }
     },
+    "action_update_now" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update Now"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "હવે અપડેટ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी अपडेट करें"
+          }
+        }
+      }
+    },
     "add_business_success" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -194,25 +223,48 @@
         }
       }
     },
+    "app_branding_upper" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GOPALAK BUSINESS APP"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GOPALAK BUSINESS APP"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GOPALAK BUSINESS APP"
+          }
+        }
+      }
+    },
     "app_name" : {
       "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gopalak Business App"
+            "value" : "Gopalak Business App - by Dharmesh Mori PBR"
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gopalak Business App"
+            "value" : "Gopalak Business App - by Dharmesh Mori PBR"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gopalak Business App"
+            "value" : "Gopalak Business App - by Dharmesh Mori PBR"
           }
         }
       }
@@ -516,6 +568,29 @@
         }
       }
     },
+    "auth_terms_link" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms & Conditions"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નિયમો અને શરતો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नियम और शर्तें"
+          }
+        }
+      }
+    },
     "auth_trust_badge" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -562,6 +637,121 @@
         }
       }
     },
+    "badge_active_service" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સક્રિય સેવા"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सक्रिय"
+          }
+        }
+      }
+    },
+    "badge_community_vision" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Community Vision"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સમુદાય વિઝન"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सामुदायिक विज़न"
+          }
+        }
+      }
+    },
+    "badge_official_app" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OFFICIAL APPLICATION"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અધિકૃત એપ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आधिकारिक ऐप"
+          }
+        }
+      }
+    },
+    "badge_six_tools" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 Tools"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 સુવિધાઓ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 सुविधाएं"
+          }
+        }
+      }
+    },
+    "btn_call_now" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Call Now"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "હમણાં કૉલ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी कॉल करें"
+          }
+        }
+      }
+    },
     "btn_call_shop" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -585,6 +775,75 @@
         }
       }
     },
+    "btn_chat" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ચેટ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चैट"
+          }
+        }
+      }
+    },
+    "btn_check_updates" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for Updates"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નવી અપડેટ તપાસો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपडेट जांचें"
+          }
+        }
+      }
+    },
+    "btn_edit_business" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Business Profile"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વ્યવસાય પ્રોફાઇલમાં ફેરફાર કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यवसाय प्रोफ़ाइल संपादित करें"
+          }
+        }
+      }
+    },
     "btn_edit_profile" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -604,6 +863,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्रोफ़ाइल संपादित करें"
+          }
+        }
+      }
+    },
+    "btn_email" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઇમેઇલ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ईमेल"
+          }
+        }
+      }
+    },
+    "btn_manage_posts" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "📢 Manage Posts"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "📢 પોસ્ટ્સ મેનેજ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "📢 पोस्ट प्रबंधित करें"
+          }
+        }
+      }
+    },
+    "btn_privacy_contact" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact / Request Account Deletion"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સંપર્ક / એકાઉન્ટ ડિલીટ વિનંતી"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपर्क / खाता हटाने का अनुरोध"
+          }
+        }
+      }
+    },
+    "btn_privacy_open_online" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Online Privacy Policy"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઓનલાઇન ગોપનીયતા નીતિ જુઓ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑनलाइन गोपनीयता नीति देखें"
           }
         }
       }
@@ -723,6 +1074,75 @@
         }
       }
     },
+    "btn_submit_ticket" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Submit Ticket"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સબમિટ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सबमिट करें"
+          }
+        }
+      }
+    },
+    "btn_terms_contact" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact Support"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સપોર્ટનો સંપર્ક કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहायता से संपर्क करें"
+          }
+        }
+      }
+    },
+    "btn_terms_open_online" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Online Terms & Conditions"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઓનલાઇન નિયમો અને શરતો જુઓ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑनलाइन नियम और शर्तें देखें"
+          }
+        }
+      }
+    },
     "btn_whatsapp" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -745,9 +1165,6 @@
           }
         }
       }
-    },
-    "Bug" : {
-
     },
     "cat_agriculture_farming" : {
       "extractionState" : "stale",
@@ -1274,6 +1691,167 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "व्हाट्सएप नंबर अलग है"
+          }
+        }
+      }
+    },
+    "cd_apply_loan" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply Loan"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "લોન માટે અરજી કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऋण आवेदन"
+          }
+        }
+      }
+    },
+    "cd_register_business" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Register Business"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વ્યવસાય નોંધાવો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यवसाय पंजीकृत करें"
+          }
+        }
+      }
+    },
+    "cd_register_investor" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Register Investor"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "રોકાણકાર તરીકે નોંધણી"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निवेशक पंजीकरण"
+          }
+        }
+      }
+    },
+    "chip_req_bug" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technical Bug"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ટેકનિકલ સમસ્યા (Bug)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तकनीकी समस्या (Bug)"
+          }
+        }
+      }
+    },
+    "chip_req_feature" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feature Suggestion"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નવી સુવિધા સૂચન"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नई सुविधा सुझाव"
+          }
+        }
+      }
+    },
+    "chip_req_listing" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listing Help"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "દુકાન લિસ્ટિંગ સહાય"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लिस्टिंग सहायता"
+          }
+        }
+      }
+    },
+    "chip_req_other" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અન્ય"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अन्य"
           }
         }
       }
@@ -6982,6 +7560,29 @@
         }
       }
     },
+    "copyright_footer" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© Gopalak Business App. All Rights Reserved.\\nCrafted with pride for the Gopalak Community in Gujarat."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© ગોપાલક બિઝનેસ એપ. સર્વ હક અબાધિત.\\nગુજરાતના ગોપાલક સમાજ માટે ગર્વથી નિર્મિત."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© गोपालक बिजनेस ऐप. सर्वाधिकार सुरक्षित।\\nगुजरात के गोपालक समाज के लिए गर्व से निर्मित।"
+          }
+        }
+      }
+    },
     "delete_account_confirm" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7005,6 +7606,167 @@
         }
       }
     },
+    "desc_about_us_p1" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gopalak Business App is a humble initiative to unite merchants, artisans, service providers, and young entrepreneurs of the Gopalak community across Gujarat on one digital platform."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગોપાલક બિઝનેસ એપ એ સમગ્ર ગુજરાતમાં વસતા ગોપાલક સમાજના વેપારીઓ, કારીગરો, સેવા-પ્રદાતાઓ અને યુવા ઉદ્યોગસાહસિકોને એક ડિજિટલ મંચ પર એકત્ર કરવાનો નમ્ર પ્રયાસ છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपालक बिजनेस ऐप गुजरात भर के गोपालक समाज के व्यापारियों, कारीगरों, सेवा प्रदाताओं और युवा उद्यमियों को एक डिजिटल मंच पर जोड़ने का एक विनम्र प्रयास है।"
+          }
+        }
+      }
+    },
+    "desc_about_us_p2" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Our goal is to make local shops and business information available at your fingertips, fostering mutual cooperation, connection, and business growth."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સ્થાનિક દુકાનો અને વ્યવસાયોની માહિતી આંગળીના ટેરવે ઉપલબ્ધ કરાવી સમાજના દરેક સભ્ય વચ્ચે સહયોગ, સંપર્ક અને વેપાર વૃદ્ધિ સ્થાપિત કરવી એ આ પહેલનો મુખ્ય હેતુ છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्थानीय दुकानों और व्यवसायों की जानकारी आसानी से उपलब्ध कराकर आपसी सहयोग, संपर्क और व्यापार वृद्धि को बढ़ावा देना हमारा मुख्य उद्देश्य है।"
+          }
+        }
+      }
+    },
+    "desc_alpesh_desai" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Application development, technical operations, new feature implementation, and technical maintenance."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "એપ્લિકેશન ડેવલપમેન્ટ, ટેક્નિકલ કામગીરી, નવા ફીચર્સનું અમલીકરણ અને ટેક્નિકલ જાળવણી."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एप्लिकेशन डेवलपमेंट, तकनीकी कार्य, नए फीचर्स का निर्माण और तकनीकी रखरखाव।"
+          }
+        }
+      }
+    },
+    "desc_chetan_desai" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily app operations, Gopalak Business Summit inquiries, and user support management."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "એપની દૈનિક કામગીરી, Gopalak Business Summit સંબંધિત પૂછપરછ અને યુઝર સપોર્ટનું સંચાલન."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप का दैनिक संचालन, Gopalak Business Summit से जुड़ी पूछताछ और यूज़र सपोर्ट का प्रबंधन।"
+          }
+        }
+      }
+    },
+    "desc_dharmesh_mori" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App vision, guidance, and management of Gopalak Business Summit."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "એપની પરિકલ્પના, માર્ગદર્શન અને Gopalak Business Summit નું સંચાલન."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप की परिकल्पना, मार्गदर्शन और Gopalak Business Summit का प्रबंधन।"
+          }
+        }
+      }
+    },
+    "desc_taskisync" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Development, technical management, and application operations of Gopalak Business App are carried out by TaskISync."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gopalak Business App નું ડેવલપમેન્ટ, ટેક્નિકલ સંચાલન અને એપ સંબંધિત કામગીરી TaskISync દ્વારા કરવામાં આવે છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gopalak Business App का डेवलपमेंट, तकनीकी प्रबंधन और ऐप से जुड़े कार्य TaskISync द्वारा किए जाते हैं।"
+          }
+        }
+      }
+    },
+    "detail_directions" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directions"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "દિશા"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिशा"
+          }
+        }
+      }
+    },
     "detail_hours_na" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7024,6 +7786,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "निर्दिष्ट नहीं"
+          }
+        }
+      }
+    },
+    "detail_price_range" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price Range: %@"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ભાવ શ્રેણી: %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मूल्य सीमा: %@"
           }
         }
       }
@@ -7856,6 +8641,29 @@
         }
       }
     },
+    "empty_support_tickets" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No support or bug tickets submitted yet."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "હજુ સુધી કોઈ સપોર્ટ કે બગ ટિકિટ મોકલેલ નથી."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी तक कोई सपोर्ट या बग टिकट सबमिट नहीं किया गया है।"
+          }
+        }
+      }
+    },
     "err_auth_account_deleted" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -8040,6 +8848,29 @@
         }
       }
     },
+    "err_generic_try_again" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something went wrong. Please try again."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કંઈક ખોટું થયું. કૃપા કરીને ફરી પ્રયાસ કરો."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+          }
+        }
+      }
+    },
     "err_invalid_mobile" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -8178,8 +9009,350 @@
         }
       }
     },
-    "Feature" : {
-
+    "err_ticket_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please enter a description"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કૃપા કરીને વિગતવાર વર્ણન લખો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कृपया विवरण दर्ज करें"
+          }
+        }
+      }
+    },
+    "err_ticket_subject" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please enter a subject"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કૃપા કરીને વિષય લખો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कृपया विषय दर्ज करें"
+          }
+        }
+      }
+    },
+    "feat_directory_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quickly find verified Gopalak businesses in every category."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "દરેક કેટેગરીના સ્થાનિક ગોપાલક વ્યાપારીઓ ઝડપથી શોધો."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर श्रेणी के सत्यापित गोपालक व्यवसाय तुरंत खोजें।"
+          }
+        }
+      }
+    },
+    "feat_directory_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local Directory"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સ્થાનિક વેપાર"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्थानीय व्यापार"
+          }
+        }
+      }
+    },
+    "feat_feed_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get latest offers, new stock alerts & updates from businesses."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નવી ઓફર્સ, નવો સ્ટોક અને જાહેરાતો મેળવો."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नए ऑफर्स, नया स्टॉक और अपडेट्स पाएं।"
+          }
+        }
+      }
+    },
+    "feat_feed_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business Feed"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બિઝનેસ ફીડ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिजनेस फीड"
+          }
+        }
+      }
+    },
+    "feat_map_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instantly view shops near your location on the GPS map."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS મેપ પર તમારી નજીકની દુકાનો તરત જુઓ."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS मैप पर अपने पास की दुकानें तुरंत देखें।"
+          }
+        }
+      }
+    },
+    "feat_map_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nearby Map"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નજીકનો નકશો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नजदीकी मैप"
+          }
+        }
+      }
+    },
+    "feat_profile_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete address, photos, contact & opening hours details."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સંપૂર્ણ સરનામું, ફોટા, સંપર્ક અને સમયની વિગત."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरा पता, फ़ोटो, संपर्क और समय की जानकारी।"
+          }
+        }
+      }
+    },
+    "feat_profile_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business Profile"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વેપારી પ્રોફાઇલ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यापारी प्रोफ़ाइल"
+          }
+        }
+      }
+    },
+    "feat_promo_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expand your reach to customers across Gujarat."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સમગ્ર ગુજરાતમાં ગ્રાહકો સુધી પહોંચ વધારો."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरे गुजरात में ग्राहकों तक अपनी पहुंच बढ़ाएं।"
+          }
+        }
+      }
+    },
+    "feat_promo_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promote Business"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વેપાર પ્રમોશન"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिजनेस प्रमोशन"
+          }
+        }
+      }
+    },
+    "feat_qr_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan any shop QR code to open its business profile directly."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "દુકાનનો QR સ્કેન કરી સીધી પ્રોફાઇલ ખોલો."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दुकान का QR स्कैन करके सीधे प्रोफ़ाइल खोलें।"
+          }
+        }
+      }
+    },
+    "feat_qr_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR Scanning"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR સ્કેનિંગ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR स्कैनिंग"
+          }
+        }
+      }
+    },
+    "feed_author_badge" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Author"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "લેખક"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक"
+          }
+        }
+      }
     },
     "feed_comment_placeholder" : {
       "extractionState" : "stale",
@@ -8476,6 +9649,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "व्यूज़"
+          }
+        }
+      }
+    },
+    "fmt_app_version" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "આવૃત્તિ: Version %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संस्करण: Version %@"
           }
         }
       }
@@ -8828,6 +10024,52 @@
         }
       }
     },
+    "hint_ticket_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description *"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વિગતવાર વર્ણન *"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विवरण *"
+          }
+        }
+      }
+    },
+    "hint_ticket_subject" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subject *"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વિષય *"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विषय *"
+          }
+        }
+      }
+    },
     "hint_whatsapp" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -8985,6 +10227,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपके फ़िल्टर के अनुसार कोई व्यवसाय नहीं मिला।"
+          }
+        }
+      }
+    },
+    "home_view_all" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View All"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બધા જુઓ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी देखें"
           }
         }
       }
@@ -9334,6 +10599,75 @@
         }
       }
     },
+    "label_privacy_policy" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગોપનીયતા નીતિ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपनीयता नीति"
+          }
+        }
+      }
+    },
+    "label_request_type" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Request Type"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વિષય પ્રકાર પસંદ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुरोध प्रकार चुनें"
+          }
+        }
+      }
+    },
+    "label_terms" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms & Conditions"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નિયમો અને શરતો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नियम और शर्तें"
+          }
+        }
+      }
+    },
     "label_verified_count" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9403,9 +10737,6 @@
         }
       }
     },
-    "Listing" : {
-
-    },
     "map_title" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9425,6 +10756,167 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आस-पास के व्यवसाय खोजें"
+          }
+        }
+      }
+    },
+    "map_view_profile" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Profile"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પ્રોફાઇલ જુઓ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल देखें"
+          }
+        }
+      }
+    },
+    "msg_feedback_helpful" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your feedback helps make Gopalak Business App better."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારો પ્રતિસાદ ગોપાલક એપને વધુ શ્રેષ્ઠ બનાવવામાં મદદરૂપ છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी प्रतिक्रिया गोपालक ऐप को बेहतर बनाने में मदद करती है।"
+          }
+        }
+      }
+    },
+    "msg_terms_summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listings are subject to community verification. Business owners are responsible for keeping their contact details, pricing, and offers accurate."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમામ લિસ્ટિંગ ચકાસણીને આધીન છે. દુકાનની સાચી માહિતી અને ઓફર્સ જાળવવાની જવાબદારી વેપારીની રહેશે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी लिस्टिंग सत्यापन के अधीन हैं। दुकान की सही जानकारी और ऑफर्स बनाए रखना व्यापारी की जिम्मेदारी है।"
+          }
+        }
+      }
+    },
+    "name_alpesh_desai" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alpesh Desai"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alpesh Desai"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alpesh Desai"
+          }
+        }
+      }
+    },
+    "name_chetan_desai" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chetan Desai"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chetan Desai"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chetan Desai"
+          }
+        }
+      }
+    },
+    "name_dharmesh_mori" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dharmesh Mori – PBR"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dharmesh Mori – PBR"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dharmesh Mori – PBR"
+          }
+        }
+      }
+    },
+    "name_taskisync" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TaskISync"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TaskISync"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TaskISync"
           }
         }
       }
@@ -9566,9 +11058,6 @@
           }
         }
       }
-    },
-    "Offer" : {
-
     },
     "onboarding_1_desc" : {
       "extractionState" : "stale",
@@ -10168,9 +11657,6 @@
         }
       }
     },
-    "Other" : {
-
-    },
     "owner_add_photos" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10355,6 +11841,98 @@
         }
       }
     },
+    "post_cat_offer" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offer"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઓફર"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑफ़र"
+          }
+        }
+      }
+    },
+    "post_cat_product" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Product"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઉત્પાદન"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उत्पाद"
+          }
+        }
+      }
+    },
+    "post_cat_update" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અપડેટ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपडेट"
+          }
+        }
+      }
+    },
+    "privacy_actions_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Support & Online Copy"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગોપનીયતા સપોર્ટ અને ઓનલાઇન નકલ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपनीयता सहायता और ऑनलाइन प्रति"
+          }
+        }
+      }
+    },
     "privacy_body" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10378,8 +11956,419 @@
         }
       }
     },
-    "Product" : {
-
+    "privacy_effective_date" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effective Date: December 10, 2026"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અમલી તારીખ: 10 ડિસેમ્બર 2026"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रभावी तिथि: 10 दिसंबर 2026"
+          }
+        }
+      }
+    },
+    "privacy_email_subject" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy / Account Deletion Request - Gopalak Business App"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy / Account Deletion Request - Gopalak Business App"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy / Account Deletion Request - Gopalak Business App"
+          }
+        }
+      }
+    },
+    "privacy_hero_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Privacy Matters"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારી ગોપનીયતા અમારા માટે મહત્વપૂર્ણ છે"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी गोपनीयता महत्वपूर्ण है"
+          }
+        }
+      }
+    },
+    "privacy_intro_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gopalak Business App (com.gopalakbusinessapp), developed by Alpesh Desai, is committed to protecting your privacy. This policy explains what information we collect, why we collect it, and how you can manage or delete your data."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગોપાલક બિઝનેસ એપ (com.gopalakbusinessapp), અલ્પેશ દેસાઈ દ્વારા વિકસિત, તમારી ગોપનીયતાની સુરક્ષા માટે પ્રતિબદ્ધ છે. આ નીતિ સમજાવે છે કે અમે કઈ માહિતી એકત્રિત કરીએ છીએ, તેનો ઉપયોગ કેવી રીતે થાય છે અને તમે તમારો ડેટા કેવી રીતે મેનેજ અથવા ડિલીટ કરી શકો છો."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपालक बिजनेस ऐप (com.gopalakbusinessapp), अल्पेश देसाई द्वारा विकसित, आपकी गोपनीयता की रक्षा के लिए प्रतिबद्ध है। यह नीति बताती है कि हम कौन-सी जानकारी एकत्र करते हैं, उसका उपयोग कैसे होता है, और आप अपना डेटा कैसे प्रबंधित या हटा सकते हैं।"
+          }
+        }
+      }
+    },
+    "privacy_sec1_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Account & Profile: Full name, email address, mobile number, WhatsApp number, and profile photo when you register or update your profile.\n• Business & Community Content: Business listings (name, category, address, district/city, coordinates, contact numbers, hours, and photos), feed posts, comments, bookmarks, and support tickets.\n• Photos & Media: Images you choose to upload for your profile, business gallery, or feed posts.\n• Diagnostics & Notifications: App crash logs (via Firebase Crashlytics) and device notification tokens (via Firebase Cloud Messaging)."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• એકાઉન્ટ અને પ્રોફાઇલ: રજિસ્ટ્રેશન કે પ્રોફાઇલ અપડેટ સમયે પૂરું નામ, ઈમેલ, મોબાઇલ નંબર, વૉટ્સએપ નંબર અને પ્રોફાઇલ ફોટો.\n• બિઝનેસ અને કોમ્યુનિટી માહિતી: બિઝનેસ લિસ્ટિંગ (નામ, કેટેગરી, સરનામું, જિલ્લો/શહેર, લોકેશન, સંપર્ક નંબર, સમય અને ફોટા), ફીડ પોસ્ટ્સ, કોમેન્ટ્સ અને સપોર્ટ ટિકિટ્સ.\n• ફોટા અને મીડિયા: પ્રોફાઇલ, બિઝનેસ ગેલેરી કે પોસ્ટ માટે તમે અપલોડ કરેલા ફોટા.\n• ડાયગ્નોસ્ટિક્સ અને નોટિફિકેશન: એપ ક્રેશ લોગ્સ (Firebase Crashlytics) અને નોટિફિકેશન ટોકન (Firebase Cloud Messaging)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• खाता और प्रोफ़ाइल: पंजीकरण या प्रोफ़ाइल अपडेट के समय पूरा नाम, ईमेल, मोबाइल नंबर, व्हाट्सएप नंबर और प्रोफ़ाइल फ़ोटो।\n• बिजनेस और समुदाय सामग्री: बिजनेस लिस्टिंग (नाम, श्रेणी, पता, जिला/शहर, स्थान, संपर्क नंबर, समय और फ़ोटो), फ़ीड पोस्ट, टिप्पणियां और सहायता टिकट।\n• फ़ोटो और मीडिया: प्रोफ़ाइल, बिजनेस गैलरी या पोस्ट के लिए आपके द्वारा अपलोड की गई छवियां।\n• डायग्नोस्टिक्स और नोटिफ़िकेशन: ऐप क्रैश लॉग (Firebase Crashlytics) और नोटिफ़िकेशन टोकन (Firebase Cloud Messaging)।"
+          }
+        }
+      }
+    },
+    "privacy_sec1_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Information We Collect"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૧. અમે કઈ માહિતી એકત્રિત કરીએ છીએ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. हम कौन-सी जानकारी एकत्र करते हैं"
+          }
+        }
+      }
+    },
+    "privacy_sec2_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Camera: Used only when you scan a business QR code or take a photo for your profile or listing.\n• Location (Approximate & Precise): Used only when you view nearby businesses on the map or pin your business location.\n• Notifications: Used to send business approval updates, support replies, and community announcements.\n• Storage (Android 9 and below): Used only when saving QR posters or sharing listing images."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• કેમેરા: માત્ર બિઝનેસ QR કોડ સ્કેન કરવા અથવા પ્રોફાઇલ/બિઝનેસ માટે ફોટો લેવા માટે.\n• લોકેશન: માત્ર નકશા પર નજીકના બિઝનેસ જોવા અથવા તમારા બિઝનેસનું સ્થાન પસંદ કરવા માટે.\n• નોટિફિકેશન: બિઝનેસ મંજૂરી, સપોર્ટ જવાબ અને જાહેરાતો મોકલવા માટે.\n• સ્ટોરેજ (Android 9 અને નીચે): માત્ર QR પોસ્ટર સેવ કરવા અથવા લિસ્ટિંગ ફોટા શેર કરવા માટે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• कैमरा: केवल बिजनेस QR कोड स्कैन करने या प्रोफ़ाइल/लिस्टिंग के लिए फ़ोटो लेने हेतु।\n• स्थान (Location): केवल मानचित्र पर आस-पास के बिजनेस देखने या अपने बिजनेस का स्थान चुनने हेतु।\n• नोटिफ़िकेशन: बिजनेस स्वीकृति, सहायता उत्तर और घोषणाएं भेजने हेतु।\n• स्टोरेज (Android 9 और उससे कम): केवल QR पोस्टर सहेजने या लिस्टिंग छवियां साझा करने हेतु।"
+          }
+        }
+      }
+    },
+    "privacy_sec2_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. App Permissions We Request"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૨. એપ પરવાનગીઓ (Permissions)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. ऐप अनुमतियां (Permissions)"
+          }
+        }
+      }
+    },
+    "privacy_sec3_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We use your information solely to operate and improve Gopalak Business App: creating and securing your account, displaying verified business listings, enabling user-initiated Call or WhatsApp contact, showing businesses on the map, and resolving crashes or support requests."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અમે તમારી માહિતીનો ઉપયોગ માત્ર ગોપાલક બિઝનેસ એપ ચલાવવા અને સુધારવા માટે કરીએ છીએ: એકાઉન્ટ સુરક્ષિત રાખવા, ચકાસાયેલ બિઝનેસ લિસ્ટિંગ બતાવવા, ગ્રાહકોને કોલ/વૉટ્સએપ સંપર્કની સુવિધા આપવા, નકશા પર સ્થાન બતાવવા અને ટેક્નિકલ ખામીઓ ઉકેલવા માટે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हम आपकी जानकारी का उपयोग केवल गोपालक बिजनेस ऐप को संचालित करने और बेहतर बनाने के लिए करते हैं: खाता सुरक्षित करने, सत्यापित बिजनेस लिस्टिंग दिखाने, कॉल/व्हाट्सएप संपर्क सक्षम करने, मानचित्र पर बिजनेस दिखाने और तकनीकी समस्याओं को हल करने के लिए।"
+          }
+        }
+      }
+    },
+    "privacy_sec3_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. How We Use Your Information"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૩. અમે માહિતીનો ઉપયોગ કેવી રીતે કરીએ છીએ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. हम जानकारी का उपयोग कैसे करते हैं"
+          }
+        }
+      }
+    },
+    "privacy_sec4_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We do not sell or rent your personal data. To provide core app functionality, we rely on trusted service providers:\n• Google Firebase (Authentication, Cloud Firestore, Realtime Database, Remote Config, Cloud Messaging, and Crashlytics)\n• Google Maps Platform (map display and location selection)\n• Cloudflare R2 (secure storage and delivery of uploaded photos)\nPublic business listing details (business name, address, phone/WhatsApp, and photos) are visible to other app users so customers can contact your business."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અમે તમારો વ્યક્તિગત ડેટા કોઈને વેચતા નથી કે ભાડે આપતા નથી. એપની મુખ્ય સુવિધાઓ માટે અમે વિશ્વસનીય સેવાઓનો ઉપયોગ કરીએ છીએ:\n• Google Firebase (Authentication, Firestore, Realtime Database, Remote Config, Cloud Messaging, Crashlytics)\n• Google Maps Platform (નકશો અને લોકેશન પસંદગી)\n• Cloudflare R2 (અપલોડ કરેલા ફોટાની સુરક્ષિત જાળવણી)\nતમારા બિઝનેસની જાહેર વિગતો (દુકાનનું નામ, સરનામું, ફોન/વૉટ્સએપ અને ફોટા) એપના અન્ય વપરાશકર્તાઓને દેખાશે જેથી ગ્રાહકો તમારો સંપર્ક કરી શકે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हम आपका व्यक्तिगत डेटा बेचते या किराए पर नहीं देते हैं। मुख्य सुविधाओं के लिए हम विश्वसनीय सेवाओं का उपयोग करते हैं:\n• Google Firebase (Authentication, Firestore, Realtime Database, Remote Config, Cloud Messaging, Crashlytics)\n• Google Maps Platform (मानचित्र और स्थान चयन)\n• Cloudflare R2 (अपलोड की गई छवियों का सुरक्षित भंडारण)\nसार्वजनिक बिजनेस विवरण (नाम, पता, फ़ोन/व्हाट्सएप और फ़ोटो) अन्य उपयोगकर्ताओं को दिखाई देते हैं ताकि ग्राहक आपसे संपर्क कर सकें।"
+          }
+        }
+      }
+    },
+    "privacy_sec4_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Third-Party Services & Data Sharing"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૪. થર્ડ-પાર્ટી સેવાઓ અને ડેટા શેરિંગ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. तृतीय-पक्ष सेवाएं और डेटा साझाकरण"
+          }
+        }
+      }
+    },
+    "privacy_sec5_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All network traffic between the app and our servers is encrypted in transit using HTTPS/TLS. Access to user and business records is protected by Firebase Authentication and server security rules. We retain your data only as long as your account or business listing remains active."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "એપ અને સર્વર વચ્ચેનો તમામ ડેટા HTTPS/TLS દ્વારા સુરક્ષિત રીતે મોકલવામાં આવે છે. વપરાશકર્તા અને બિઝનેસ ડેટા Firebase Authentication અને સર્વર સુરક્ષા નિયમો દ્વારા સુરક્ષિત છે. જ્યાં સુધી તમારું એકાઉન્ટ અથવા લિસ્ટિંગ સક્રિય રહે ત્યાં સુધી અમે ડેટા સાચવીએ છીએ."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप और सर्वर के बीच सभी डेटा HTTPS/TLS के माध्यम से एन्क्रिप्टेड रूप में भेजा जाता है। उपयोगकर्ता और बिजनेस डेटा Firebase Authentication और सुरक्षा नियमों से सुरक्षित है। जब तक आपका खाता या लिस्टिंग सक्रिय है, तब तक डेटा सुरक्षित रखा जाता है।"
+          }
+        }
+      }
+    },
+    "privacy_sec5_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Data Security & Retention"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૫. ડેટા સુરક્ષા અને જાળવણી"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. डेटा सुरक्षा और अवधारण"
+          }
+        }
+      }
+    },
+    "privacy_sec6_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can update your profile or remove your business listings and posts at any time inside the app. To permanently delete your account, open Profile → Edit Profile → Delete Account in the app, or email programmer.alpesh@gmail.com from your registered email address. Verified deletion requests are completed within 7 business days."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે એપમાં ગમે ત્યારે તમારી પ્રોફાઇલ અપડેટ કરી શકો છો અથવા બિઝનેસ લિસ્ટિંગ અને પોસ્ટ દૂર કરી શકો છો. તમારું એકાઉન્ટ કાયમી ધોરણે ડિલીટ કરવા માટે એપમાં પ્રોફાઇલ → પ્રોફાઇલ સંપાદિત કરો → એકાઉન્ટ ડિલીટ કરો પર જાઓ, અથવા તમારા રજિસ્ટર્ડ ઈમેલ પરથી programmer.alpesh@gmail.com પર ઈમેલ કરો. ચકાસાયેલ વિનંતી 7 કાર્યકારી દિવસોમાં પૂર્ણ કરવામાં આવે છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप ऐप के अंदर किसी भी समय अपनी प्रोफ़ाइल संपादित कर सकते हैं या अपनी बिजनेस लिस्टिंग और पोस्ट हटा सकते हैं। अपना खाता स्थायी रूप से हटाने के लिए ऐप में प्रोफ़ाइल → प्रोफ़ाइल संपादित करें → खाता हटाएं का उपयोग करें, या अपने पंजीकृत ईमेल से programmer.alpesh@gmail.com पर ईमेल करें। सत्यापित अनुरोध 7 कार्य दिवसों के भीतर पूरे किए जाते हैं।"
+          }
+        }
+      }
+    },
+    "privacy_sec6_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. Your Rights & Account Deletion"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૬. તમારા અધિકારો અને એકાઉન્ટ ડિલીટ કરવું"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. आपके अधिकार और खाता हटाना"
+          }
+        }
+      }
+    },
+    "privacy_sec7_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gopalak Business App is intended for business owners and general community members and is not directed to children under 13 years of age. We do not knowingly collect personal information from children. We may update this Privacy Policy periodically, and any changes will be reflected on this page and our website."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગોપાલક બિઝનેસ એપ વેપારીઓ અને સમાજના સભ્યો માટે છે અને 13 વર્ષથી ઓછી ઉંમરના બાળકો માટે નથી. અમે જાણીજોઈને બાળકોનો ડેટા એકત્રિત કરતા નથી. સમય સાથે આ નીતિમાં ફેરફાર થઈ શકે છે, જે અહીં અને અમારી વેબસાઇટ પર અપડેટ કરવામાં આવશે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपालक बिजनेस ऐप व्यापारियों और समुदाय के सदस्यों के लिए है और 13 वर्ष से कम उम्र के बच्चों के लिए नहीं है। हम जानबूझकर बच्चों से व्यक्तिगत जानकारी एकत्र नहीं करते हैं। समय-समय पर इस नीति में अपडेट किए जा सकते हैं, जो इस पृष्ठ और हमारी वेबसाइट पर उपलब्ध होंगे।"
+          }
+        }
+      }
+    },
+    "privacy_sec7_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7. Children's Privacy & Policy Updates"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૭. બાળકોની ગોપનીયતા અને નીતિમાં ફેરફાર"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7. बच्चों की गोपनीयता और नीति अपडेट"
+          }
+        }
+      }
     },
     "profile_about_help" : {
       "extractionState" : "stale",
@@ -10400,6 +12389,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हमारे बारे में और सहायता"
+          }
+        }
+      }
+    },
+    "profile_apply_loan" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply for Business Loan"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બિઝનેસ લોન માટે અરજી કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिजनेस लोन के लिए आवेदन करें"
+          }
+        }
+      }
+    },
+    "profile_apply_loan_sub" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get business loan assistance via WhatsApp"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhatsApp દ્વારા બિઝનેસ લોન સહાય મેળવો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhatsApp के माध्यम से बिजनेस लोन सहायता प्राप्त करें"
           }
         }
       }
@@ -10427,6 +12462,75 @@
         }
       }
     },
+    "profile_guest_owner_promo" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Are you a Business Owner? Sign in to list your shop, post offers & get verified!"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "શું તમે વ્યવસાય માલિક છો? તમારી દુકાન ઉમેરવા અને ઓફર્સ પોસ્ટ કરવા સાઇન ઇન કરો!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या आप व्यवसाय के मालिक हैं? अपनी दुकान सूचीबद्ध करने और ऑफ़र पोस्ट करने के लिए साइन इन करें!"
+          }
+        }
+      }
+    },
+    "profile_investor_hint" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Dairy, Retail"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "દા.ત. ડેરી, રિટેલ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जैसे डेयरी, रिटेल"
+          }
+        }
+      }
+    },
+    "profile_investor_prompt" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which business or sector are you interested to invest in?"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે કયા વ્યવસાય અથવા ક્ષેત્રમાં રોકાણ કરવા રસ ધરાવો છો?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप किस व्यवसाय या क्षेत्र में निवेश करने के इच्छुक हैं?"
+          }
+        }
+      }
+    },
     "profile_language_setting" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10446,6 +12550,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ऐप की भाषा"
+          }
+        }
+      }
+    },
+    "profile_manage_posts" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Feed Posts"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ફીડ પોસ્ટ્સ મેનેજ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ीड पोस्ट प्रबंधित करें"
+          }
+        }
+      }
+    },
+    "profile_manage_posts_sub" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create, view, or delete your business updates"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારા વ્યવસાયના અપડેટ્સ બનાવો, જુઓ અથવા કાઢી નાખો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने व्यवसाय के अपडेट बनाएं, देखें या हटाएं"
           }
         }
       }
@@ -10542,6 +12692,52 @@
         }
       }
     },
+    "profile_register_investor" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Register as Investor"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "રોકાણકાર તરીકે નોંધણી કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निवेशक के रूप में पंजीकरण करें"
+          }
+        }
+      }
+    },
+    "profile_register_investor_sub" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore investment opportunities in local businesses"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સ્થાનિક વ્યવસાયોમાં રોકાણની તકો શોધો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्थानीय व्यवसायों में निवेश के अवसर खोजें"
+          }
+        }
+      }
+    },
     "profile_saved_businesses" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10561,6 +12757,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सहेजे गए व्यवसाय"
+          }
+        }
+      }
+    },
+    "profile_send_whatsapp" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send on WhatsApp"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhatsApp પર મોકલો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhatsApp पर भेजें"
           }
         }
       }
@@ -10657,6 +12876,29 @@
         }
       }
     },
+    "qr_poster_share" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Shop Poster"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "દુકાનનું પોસ્ટર શેર કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दुकान पोस्टर शेयर करें"
+          }
+        }
+      }
+    },
     "qr_share_btn" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10676,6 +12918,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "QR कोड शेयर करें"
+          }
+        }
+      }
+    },
+    "role_android_lead" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Software Engineer & App Developer"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Software Engineer & App Developer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Software Engineer & App Developer"
+          }
+        }
+      }
+    },
+    "role_initiative_lead" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Initiative & Business Summit Lead"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Initiative & Business Summit Lead"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Initiative & Business Summit Lead"
+          }
+        }
+      }
+    },
+    "role_ops_support" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Operations & Community Support"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Operations & Community Support"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Operations & Community Support"
+          }
+        }
+      }
+    },
+    "role_tech_partner" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technology & Application Partner"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technology & Application Partner"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technology & Application Partner"
           }
         }
       }
@@ -10775,6 +13109,75 @@
         }
       }
     },
+    "sub_about_help" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mission, features, support & credits"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "મિશન, સુવિધાઓ, સપોર્ટ અને ટીમ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मिशन, सुविधाएं, सहायता और टीम"
+          }
+        }
+      }
+    },
+    "sub_about_us_mission" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mission & Community Vision"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "મિશન અને સમુદાય ઉદ્દેશ્ય"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मिशन और सामुदायिक दृष्टि"
+          }
+        }
+      }
+    },
+    "sub_apply_loan_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instant loan offers for your business growth"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વ્યવસાય વૃદ્ધિ માટે ત્વરિત લોન ઑફર્સ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यापार वृद्धि के लिए तत्काल ऋण ऑफ़र"
+          }
+        }
+      }
+    },
     "sub_browsing_without_login" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10798,6 +13201,29 @@
         }
       }
     },
+    "sub_edit_business_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update contact details, hours, and office location"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સંપર્ક વિગતો, સમય અને સ્થાન અપડેટ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपर्क विवरण, समय और कार्यालय स्थान अपडेट करें"
+          }
+        }
+      }
+    },
     "sub_edit_profile_desc" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10817,6 +13243,121 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अपना नाम, मोबाइल और व्हाट्सएप नंबर अपडेट करें"
+          }
+        }
+      }
+    },
+    "sub_help_support" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We are here to assist you"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અમે તમારી સહાય માટે ઉપલબ્ધ છીએ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हम आपकी सहायता के लिए हमेशा उपलब्ध हैं"
+          }
+        }
+      }
+    },
+    "sub_privacy_policy" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How we collect, use & protect your data"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અમે તમારો ડેટા કેવી રીતે સાચવીએ છીએ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हम आपका डेटा कैसे एकत्र और सुरक्षित रखते हैं"
+          }
+        }
+      }
+    },
+    "sub_register_business_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Submit your business with GPS, photos & hours"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "જીપીએસ, ફોટા અને સમય સાથે તમારો વ્યવસાય સબમિટ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जीपीएस, फोटो और समय के साथ अपना व्यवसाय जोड़ें"
+          }
+        }
+      }
+    },
+    "sub_register_investor_desc" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invest in high-growth Gujarat businesses & startups"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગુજરાતના ઉચ્ચ વૃદ્ધિ પામતા વ્યવસાયોમાં રોકાણ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुजरात के तेजी से बढ़ते व्यवसायों में निवेश करें"
+          }
+        }
+      }
+    },
+    "sub_terms_conditions" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules & guidelines for using the app"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "એપ વાપરવાના નિયમો અને માર્ગદર્શિકા"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप उपयोग के नियम और दिशानिर्देश"
           }
         }
       }
@@ -14041,6 +16582,29 @@
         }
       }
     },
+    "subtitle_edit_business" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update profile, hours, and office location"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પ્રોફાઇલ, સમય અને સ્થાન અપડેટ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल, समय और स्थान अपडेट करें"
+          }
+        }
+      }
+    },
     "subtitle_register_business" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14110,6 +16674,52 @@
         }
       }
     },
+    "support_call_sub" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon – Sat • 9:00 AM to 8:00 PM"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સોમ થી શનિ • સવારે 9:00 થી રાત્રે 8:00"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सोमवार से शनिवार • सुबह 9:00 से रात 8:00"
+          }
+        }
+      }
+    },
+    "support_call_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone Support • Direct Calling"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ફોન કોલ સહાય • Direct Calling"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोन कॉल सहायता • Direct Calling"
+          }
+        }
+      }
+    },
     "support_description" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14129,6 +16739,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अपनी समस्या या सुझाव लिखें"
+          }
+        }
+      }
+    },
+    "support_email_sub" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "programmer.alpesh@gmail.com"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "programmer.alpesh@gmail.com"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "programmer.alpesh@gmail.com"
+          }
+        }
+      }
+    },
+    "support_email_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email Support • Official Helpdesk"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઈમેઇલ સપોર્ટ • Official Helpdesk"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ईमेल सपोर्ट • Official Helpdesk"
           }
         }
       }
@@ -14225,6 +16881,98 @@
         }
       }
     },
+    "support_whatsapp_sub" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send a direct WhatsApp message for quick help"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઝડપી મદદ માટે સીધો વૉટ્સએપ મેસેજ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "त्वरित मदद के लिए सीधा व्हाट्सएप संदेश भेजें"
+          }
+        }
+      }
+    },
+    "support_whatsapp_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhatsApp Support • Instant Chat"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વોટ્સએપ સહાય • Instant Chat"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्हाट्सएप सहायता • Instant Chat"
+          }
+        }
+      }
+    },
+    "tagline_community_motto" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Community App, For Community People"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સમાજનું એપ, સમાજના લોકો માટે"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समाज का ऐप, समाज के लोगों के लिए"
+          }
+        }
+      }
+    },
+    "tagline_pastures_prosperity" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\\\"From Pastures to Prosperity\\\""
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\\\"ખેતી અને પશુપાલનથી સમૃદ્ધિ તરફ\\\""
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\\\"पशुपालन से समृद्धि की ओर\\\""
+          }
+        }
+      }
+    },
     "tagline_porbandar_network" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14244,6 +16992,558 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "खेती से समृद्धि तक • गुजरात बिजनेस नेटवर्क"
+          }
+        }
+      }
+    },
+    "terms_actions_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support & Online Copy"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સપોર્ટ અને ઓનલાઇન નકલ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहायता और ऑनलाइन प्रति"
+          }
+        }
+      }
+    },
+    "terms_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By using Gopalak Business App, you agree to provide accurate business and contact details, respect community guidelines, and refrain from posting prohibited or misleading content. Listings and posts are subject to moderation and approval."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gopalak Business App નો ઉપયોગ કરીને, તમે સચોટ વ્યવસાય અને સંપર્ક વિગતો આપવા, સમુદાયના નિયમોનું પાલન કરવા અને ગેરમાર્ગે દોરતી સામગ્રી પોસ્ટ ન કરવા સંમત થાઓ છો."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gopalak Business App का उपयोग करके, आप सटीक व्यवसाय और संपर्क विवरण प्रदान करने, सामुदायिक दिशानिर्देशों का सम्मान करने और भ्रामक सामग्री पोस्ट न करने के लिए सहमत होते हैं।"
+          }
+        }
+      }
+    },
+    "terms_contact_support" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact Support"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સપોર્ટનો સંપર્ક કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सपोर्ट से संपर्क करें"
+          }
+        }
+      }
+    },
+    "terms_effective_date" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effective Date: December 10, 2026"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અમલી તારીખ: 10 ડિસેમ્બર 2026"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रभावी तिथि: 10 दिसंबर 2026"
+          }
+        }
+      }
+    },
+    "terms_email_subject" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms & Conditions Inquiry - Gopalak Business App"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms & Conditions Inquiry - Gopalak Business App"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms & Conditions Inquiry - Gopalak Business App"
+          }
+        }
+      }
+    },
+    "terms_hero_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms & Conditions"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નિયમો અને શરતો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नियम और शर्तें"
+          }
+        }
+      }
+    },
+    "terms_intro_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By accessing or using Gopalak Business App (com.gopalakbusinessapp), you agree to be bound by these Terms & Conditions and our Privacy Policy. If you do not agree, please discontinue use of the app."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગોપાલક બિઝનેસ એપ (com.gopalakbusinessapp) નો ઉપયોગ કરીને, તમે આ નિયમો અને શરતો તથા અમારી ગોપનીયતા નીતિ સાથે સંમત થાઓ છો. જો તમે સંમત ન હો, તો કૃપા કરીને એપનો ઉપયોગ બંધ કરો."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपालक बिजनेस ऐप (com.gopalakbusinessapp) का उपयोग करके, आप इन नियमों और शर्तों तथा हमारी गोपनीयता नीति से सहमत होते हैं। यदि आप सहमत नहीं हैं, तो कृपया ऐप का उपयोग बंद कर दें।"
+          }
+        }
+      }
+    },
+    "terms_open_online" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Full Terms Online"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઓનલાઇન સંપૂર્ણ શરતો જુઓ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑनलाइन पूर्ण शर्तें देखें"
+          }
+        }
+      }
+    },
+    "terms_sec1_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You must provide accurate information when creating an account and keep your login credentials confidential. You are responsible for all activity under your account. Once an account is deleted via Profile → Edit Profile → Delete Account, it cannot be used to sign in again without contacting support."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "એકાઉન્ટ બનાવતી વખતે સાચી માહિતી આપવી અને તમારો પાસવર્ડ સુરક્ષિત રાખવો જરૂરી છે. તમારા એકાઉન્ટની તમામ પ્રવૃત્તિ માટે તમે જવાબદાર છો. એકવાર પ્રોફાઇલ → પ્રોફાઇલ સંપાદિત કરો → એકાઉન્ટ ડિલીટ કરો દ્વારા એકાઉન્ટ ડિલીટ કર્યા પછી, સપોર્ટનો સંપર્ક કર્યા વિના ફરી લોગિન કરી શકાશે નહીં."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाता बनाते समय सटीक जानकारी देना और अपना पासवर्ड सुरक्षित रखना आवश्यक है। आपके खाते की सभी गतिविधियों के लिए आप स्वयं जिम्मेदार हैं। प्रोफ़ाइल → प्रोफ़ाइल संपादित करें → खाता हटाएं के माध्यम से खाता हटाने के बाद, सहायता से संपर्क किए बिना दोबारा लॉगिन नहीं किया जा सकेगा।"
+          }
+        }
+      }
+    },
+    "terms_sec1_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Account Registration & Security"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૧. એકાઉન્ટ રજિસ્ટ્રેશન અને સુરક્ષા"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. खाता पंजीकरण और सुरक्षा"
+          }
+        }
+      }
+    },
+    "terms_sec2_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business owners are solely responsible for keeping their business name, category, address, contact numbers, hours, pricing, and offers accurate and up to date. All listings and promotional content are subject to community verification and approval."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "દુકાનનું નામ, કેટેગરી, સરનામું, સંપર્ક નંબર, સમય, ભાવ અને ઓફર્સ સાચા અને અપડેટેડ રાખવાની જવાબદારી વેપારીની રહેશે. તમામ લિસ્ટિંગ અને પ્રમોશનલ માહિતી ચકાસણી અને મંજૂરીને આધીન છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यापार का नाम, श्रेणी, पता, संपर्क नंबर, समय, मूल्य और ऑफर्स सही व अद्यतन रखने की जिम्मेदारी व्यापारी की है। सभी लिस्टिंग और प्रचार सामग्री सत्यापन और स्वीकृति के अधीन हैं।"
+          }
+        }
+      }
+    },
+    "terms_sec2_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Business Listings & Community Feed"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૨. બિઝનેસ લિસ્ટિંગ અને કોમ્યુનિટી ફીડ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. बिजनेस लिस्टिंग और समुदाय फ़ीड"
+          }
+        }
+      }
+    },
+    "terms_sec3_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You agree not to post false, misleading, fraudulent, defamatory, offensive, or unlawful content, nor impersonate another business or person. Automated scraping, spam, or attempts to disrupt the app or its servers are strictly prohibited."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ખોટી, ભ્રામક, છેતરપિંડીભરી, અપમાનજનક કે ગેરકાયદેસર માહિતી પોસ્ટ કરવી અથવા અન્ય વ્યક્તિ કે વેપારની નકલ કરવી સખત પ્રતિબંધિત છે. સ્પામ, ઓટોમેટેડ સ્ક્રેપિંગ અથવા એપ/સર્વરને નુકસાન પહોંચાડવાનો પ્રયાસ કરવો માન્ય નથી."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गलत, भ्रामक, धोखाधड़ीपूर्ण, अपमानजनक या गैरकानूनी सामग्री पोस्ट करना या किसी अन्य व्यवसाय/व्यक्ति की नकल करना सख्त वर्जित है। स्पैम, स्वचालित स्क्रैपिंग या ऐप/सर्वर को बाधित करने का प्रयास प्रतिबंधित है।"
+          }
+        }
+      }
+    },
+    "terms_sec3_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Prohibited Conduct"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૩. પ્રતિબંધિત વર્તન"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. निषिद्ध आचरण"
+          }
+        }
+      }
+    },
+    "terms_sec4_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gopalak Business App serves as a discovery directory enabling direct phone calls, WhatsApp messages, and map directions between users and listed businesses. Any inquiries, orders, payments, or service agreements happen directly between the parties outside the app, and Gopalak Business App is not a party to or liable for those transactions."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગોપાલક બિઝનેસ એપ એક માહિતી ડિરેક્ટરી છે જે ગ્રાહકો અને વેપારીઓ વચ્ચે સીધો ફોન કોલ, વૉટ્સએપ અને મેપ દિશાની સુવિધા આપે છે. કોઈપણ ઓર્ડર, ચુકવણી કે સેવા કરાર બંને પક્ષો વચ્ચે એપની બહાર સીધા થાય છે, અને તેના માટે ગોપાલક બિઝનેસ એપ જવાબદાર નથી."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपालक बिजनेस ऐप एक खोज निर्देशिका है जो उपयोगकर्ताओं और सूचीबद्ध व्यवसायों के बीच सीधे कॉल, व्हाट्सएप और मानचित्र दिशा की सुविधा देता है। कोई भी पूछताछ, ऑर्डर, भुगतान या सेवा समझौता ऐप के बाहर सीधे दोनों पक्षों के बीच होता है, और गोपालक बिजनेस ऐप ऐसे लेनदेन के लिए उत्तरदायी नहीं है।"
+          }
+        }
+      }
+    },
+    "terms_sec4_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Customer–Owner Interactions"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૪. ગ્રાહક અને વેપારી વચ્ચેનો વ્યવહાર"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. ग्राहक और व्यापारी के बीच लेनदेन"
+          }
+        }
+      }
+    },
+    "terms_sec5_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You retain ownership of the photos, listings, and posts you upload, and grant Gopalak Business App a non-exclusive license to display them within the app. We reserve the right to edit, reject, or remove any listing or post that violates these terms or community guidelines."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે અપલોડ કરેલા ફોટા, લિસ્ટિંગ અને પોસ્ટ્સની માલિકી તમારી રહે છે, પરંતુ તમે એપમાં તે દર્શાવવાની મંજૂરી આપો છો. આ નિયમોનું ઉલ્લંઘન કરતી કોઈપણ લિસ્ટિંગ કે પોસ્ટ દૂર કરવાનો અથવા સુધારવાનો અધિકાર અમારી પાસે અબાધિત છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके द्वारा अपलोड किए गए फ़ोटो, लिस्टिंग और पोस्ट का स्वामित्व आपका रहता है, लेकिन आप ऐप के भीतर उन्हें प्रदर्शित करने की अनुमति देते हैं। हम इन नियमों का उल्लंघन करने वाली किसी भी लिस्टिंग या पोस्ट को हटाने या अस्वीकार करने का अधिकार सुरक्षित रखते हैं।"
+          }
+        }
+      }
+    },
+    "terms_sec5_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Content Ownership & Moderation"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૫. સામગ્રીની માલિકી અને નિયંત્રણ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. सामग्री का स्वामित्व और मॉडरेशन"
+          }
+        }
+      }
+    },
+    "terms_sec6_body" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app is provided on an \\\"as is\\\" and \\\"as available\\\" basis without warranties of any kind. To the fullest extent permitted by law, Gopalak Business App and its developer shall not be liable for indirect or incidental damages. These terms are governed by the laws of India, and we may update them periodically on this page."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "આ એપ \\\"જેમ છે તેમ\\\" ઉપલબ્ધ કરાવવામાં આવે છે. કાયદાની મર્યાદામાં, કોઈપણ પરોક્ષ કે આકસ્મિક નુકસાન માટે ગોપાલક બિઝનેસ એપ કે ડેવલપર જવાબદાર રહેશે નહીં. આ શરતો ભારતના કાયદાઓને આધીન છે અને સમયાંતરે અહીં અપડેટ થઈ શકે છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह ऐप \\\"जैसा है\\\" के आधार पर प्रदान किया जाता है। कानून द्वारा अनुमत अधिकतम सीमा तक, गोपालक बिजनेस ऐप या उसके डेवलपर किसी भी अप्रत्यक्ष या आकस्मिक क्षति के लिए उत्तरदायी नहीं होंगे। ये शर्तें भारत के कानूनों द्वारा शासित हैं और समय-समय पर इस पृष्ठ पर अपडेट की जा सकती हैं।"
+          }
+        }
+      }
+    },
+    "terms_sec6_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. Disclaimer, Governing Law & Updates"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૬. જવાબદારીની મર્યાદા, કાયદો અને અપડેટ્સ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. अस्वीकरण, लागू कानून और अपडेट"
+          }
+        }
+      }
+    },
+    "ticket_type_bug" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bug"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બગ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बग"
+          }
+        }
+      }
+    },
+    "ticket_type_feature" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feature"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સુવિધા"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुविधा"
+          }
+        }
+      }
+    },
+    "ticket_type_listing" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listing"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "લિસ્ટિંગ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लिस्टिंग"
+          }
+        }
+      }
+    },
+    "ticket_type_other" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અન્ય"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अन्य"
           }
         }
       }
@@ -14271,6 +17571,75 @@
         }
       }
     },
+    "title_about_help" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About App & Help Center"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "એપ વિશે અને મદદ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप के बारे में और सहायता"
+          }
+        }
+      }
+    },
+    "title_about_us" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About Us"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અમારા વિશે (About Us)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हमारे बारे में (About Us)"
+          }
+        }
+      }
+    },
+    "title_apply_business_loan" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply for Business Loan"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બિઝનેસ લોન માટે અરજી કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिजनेस लोन के लिए आवेदन करें"
+          }
+        }
+      }
+    },
     "title_browse_categories" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14294,6 +17663,29 @@
         }
       }
     },
+    "title_business_owners_services" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business Owners & Services"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વ્યવસાય માલિકો અને સેવાઓ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यवसाय मालिक और सेवाएं"
+          }
+        }
+      }
+    },
     "title_businesses_near_you" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14313,6 +17705,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपके आस-पास के व्यवसाय"
+          }
+        }
+      }
+    },
+    "title_core_features" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore Core Platform Features"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "એપની મુખ્ય વિશેષતાઓ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप की मुख्य विशेषताएं"
+          }
+        }
+      }
+    },
+    "title_current_support_bugs" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Support and Bugs"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "હાલના સપોર્ટ અને બગ્સ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्तमान सपोर्ट और बग्स"
+          }
+        }
+      }
+    },
+    "title_edit_business" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Business"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વ્યવસાયમાં ફેરફાર કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यवसाय संपादित करें"
+          }
+        }
+      }
+    },
+    "title_edit_business_post" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Business Post"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Business Post"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Business Post"
           }
         }
       }
@@ -14359,6 +17843,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अतिथि आगंतुक"
+          }
+        }
+      }
+    },
+    "title_help_support" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help & Support"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "મદદ અને સંપર્ક"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहायता और संपर्क"
+          }
+        }
+      }
+    },
+    "title_register_as_investor" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Register as Investor"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "રોકાણકાર તરીકે નોંધણી કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निवेशक के रूप में रजिस्टर करें"
           }
         }
       }
@@ -14432,6 +17962,121 @@
         }
       }
     },
+    "title_submit_ticket" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Submit Support / Bug Report"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સપોર્ટ / બગ રિપોર્ટ મોકલો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सपोर्ट / बग रिपोर्ट भेजें"
+          }
+        }
+      }
+    },
+    "title_team_credits" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Our Team"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અમારી ટીમ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हमारी टीम"
+          }
+        }
+      }
+    },
+    "toast_checking_updates" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking for app updates…"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અપડેટ્સ તપાસી રહ્યા છીએ…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप अपडेट की जांच हो रही है…"
+          }
+        }
+      }
+    },
+    "toast_investor_portal_coming_soon" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Investor Registration portal coming soon!"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઇન્વેસ્ટર રજીસ્ટ્રેશન પોર્ટલ ટૂંક સમયમાં આવી રહ્યું છે!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निवेशक पंजीकरण पोर्टल जल्द ही आ रहा है!"
+          }
+        }
+      }
+    },
+    "toast_loan_portal_coming_soon" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business Loan Application portal coming soon!"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બિઝનેસ લોન પોર્ટલ ટૂંક સમયમાં આવી રહ્યું છે!"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिजनेस लोन पोर्टल जल्द ही आ रहा है!"
+          }
+        }
+      }
+    },
     "toast_profile_updated_success" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14451,6 +18096,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई!"
+          }
+        }
+      }
+    },
+    "toast_register_business_to_publish" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please register your business first to publish posts"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પોસ્ટ્સ પ્રકાશિત કરવા માટે કૃપા કરીને પહેલા તમારો વ્યવસાય નોંધાવો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पोस्ट प्रकाशित करने के लिए कृपया पहले अपना व्यवसाय पंजीकृत करें"
+          }
+        }
+      }
+    },
+    "toast_sign_in_required_manage_posts" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in required to manage posts"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પોસ્ટ્સ મેનેજ કરવા માટે સાઇન ઇન કરવું જરૂરી છે"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पोस्ट प्रबंधित करने के लिए साइन इन आवश्यक है"
+          }
+        }
+      }
+    },
+    "toast_sign_in_support" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please sign in to submit a support ticket"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સપોર્ટ ટિકિટ મોકલવા માટે સાઇન ઇન કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सपोर्ट टिकट भेजने के लिए साइन इन करें"
+          }
+        }
+      }
+    },
+    "toast_ticket_submitted" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support ticket submitted! ID: %@"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સપોર્ટ ટિકિટ સબમિટ થઈ! ID: %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सपोर्ट टिकट सबमिट हो गया! ID: %@"
           }
         }
       }
@@ -14501,8 +18238,51 @@
         }
       }
     },
-    "Update" : {
-
+    "update_available_message" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A newer version of Gopalak Business App is available on the App Store."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store પર Gopalak Business App નું નવું વર્ઝન ઉપલબ્ધ છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store पर Gopalak Business App का नया संस्करण उपलब्ध है।"
+          }
+        }
+      }
+    },
+    "update_available_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update Available"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નવું અપડેટ ઉપલબ્ધ છે"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नया अपडेट उपलब्ध है"
+          }
+        }
+      }
     },
     "welcome_user" : {
       "extractionState" : "stale",

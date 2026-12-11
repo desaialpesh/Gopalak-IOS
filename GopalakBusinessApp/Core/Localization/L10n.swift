@@ -11,6 +11,9 @@ enum L10n {
         static func appName(_ lm: LanguageManager) -> String { tr("app_name", lm) }
         static func ok(_ lm: LanguageManager) -> String { tr("action_ok", lm) }
         static func cancel(_ lm: LanguageManager) -> String { tr("action_cancel", lm) }
+        static func updateTitle(_ lm: LanguageManager) -> String { tr("update_available_title", lm) }
+        static func updateMessage(_ lm: LanguageManager) -> String { tr("update_available_message", lm) }
+        static func updateNow(_ lm: LanguageManager) -> String { tr("action_update_now", lm) }
         static func selectLanguage(_ lm: LanguageManager) -> String { tr("dialog_select_language", lm) }
         static func genericError(_ lm: LanguageManager) -> String { tr("err_generic", lm) }
         static func noInternet(_ lm: LanguageManager) -> String { tr("err_no_internet", lm) }
@@ -99,6 +102,7 @@ enum L10n {
         }
         static func allCities(_ lm: LanguageManager) -> String { tr("home_all_cities", lm) }
         static func clearFilters(_ lm: LanguageManager) -> String { tr("home_clear_filters", lm) }
+        static func viewAll(_ lm: LanguageManager) -> String { tr("home_view_all", lm) }
     }
 
     enum Promo {
@@ -132,6 +136,10 @@ enum L10n {
         static func callShop(_ lm: LanguageManager) -> String { tr("btn_call_shop", lm) }
         static func whatsappBtn(_ lm: LanguageManager) -> String { tr("btn_whatsapp", lm) }
         static func share(_ lm: LanguageManager) -> String { tr("btn_share", lm) }
+        static func priceRange(_ value: String, _ lm: LanguageManager) -> String {
+            String(format: tr("detail_price_range", lm), value)
+        }
+        static func directions(_ lm: LanguageManager) -> String { tr("detail_directions", lm) }
         static func aboutHighlights(_ lm: LanguageManager) -> String { tr("title_about_business_highlights", lm) }
         static func hoursNotSpecified(_ lm: LanguageManager) -> String { tr("detail_hours_na", lm) }
         static func save(_ lm: LanguageManager) -> String { tr("detail_save", lm) }
@@ -150,10 +158,25 @@ enum L10n {
         static func tapMyBusiness(_ lm: LanguageManager) -> String { tr("profile_tap_my_business", lm) }
         static func savedBusinesses(_ lm: LanguageManager) -> String { tr("profile_saved_businesses", lm) }
         static func noSavedBusinesses(_ lm: LanguageManager) -> String { tr("profile_no_saved", lm) }
+        static func businessOwnersServices(_ lm: LanguageManager) -> String { tr("title_business_owners_services", lm) }
+        static func registerBusinessDesc(_ lm: LanguageManager) -> String { tr("sub_register_business_desc", lm) }
+        static func editBusiness(_ lm: LanguageManager) -> String { tr("btn_edit_business", lm) }
+        static func editBusinessDesc(_ lm: LanguageManager) -> String { tr("sub_edit_business_desc", lm) }
+        static func managePosts(_ lm: LanguageManager) -> String { tr("btn_manage_posts", lm) }
+        static func managePostsSub(_ lm: LanguageManager) -> String { tr("profile_manage_posts_sub", lm) }
+        static func applyLoan(_ lm: LanguageManager) -> String { tr("title_apply_business_loan", lm) }
+        static func applyLoanDesc(_ lm: LanguageManager) -> String { tr("sub_apply_loan_desc", lm) }
+        static func registerInvestor(_ lm: LanguageManager) -> String { tr("title_register_as_investor", lm) }
+        static func registerInvestorDesc(_ lm: LanguageManager) -> String { tr("sub_register_investor_desc", lm) }
+        static func investorPrompt(_ lm: LanguageManager) -> String { tr("profile_investor_prompt", lm) }
+        static func investorHint(_ lm: LanguageManager) -> String { tr("profile_investor_hint", lm) }
+        static func sendWhatsApp(_ lm: LanguageManager) -> String { tr("profile_send_whatsapp", lm) }
+        static func guestOwnerPromo(_ lm: LanguageManager) -> String { tr("profile_guest_owner_promo", lm) }
     }
 
     enum Map {
         static func title(_ lm: LanguageManager) -> String { tr("map_title", lm) }
+        static func viewProfile(_ lm: LanguageManager) -> String { tr("map_view_profile", lm) }
     }
 
     enum Feed {
@@ -169,7 +192,11 @@ enum L10n {
         static func likes(_ lm: LanguageManager) -> String { tr("feed_likes", lm) }
         static func comments(_ lm: LanguageManager) -> String { tr("feed_comments", lm) }
         static func shares(_ lm: LanguageManager) -> String { tr("feed_shares", lm) }
+        static func authorBadge(_ lm: LanguageManager) -> String { tr("feed_author_badge", lm) }
         static func productTitleHint(_ lm: LanguageManager) -> String { tr("feed_product_title_hint", lm) }
+        static func catOffer(_ lm: LanguageManager) -> String { tr("post_cat_offer", lm) }
+        static func catProduct(_ lm: LanguageManager) -> String { tr("post_cat_product", lm) }
+        static func catUpdate(_ lm: LanguageManager) -> String { tr("post_cat_update", lm) }
     }
 
     enum EditProfile {
@@ -193,12 +220,75 @@ enum L10n {
     enum Support {
         static func aboutHelp(_ lm: LanguageManager) -> String { tr("profile_about_help", lm) }
         static func privacyPolicy(_ lm: LanguageManager) -> String { tr("profile_privacy_policy", lm) }
+        static func privacyHeroTitle(_ lm: LanguageManager) -> String { tr("privacy_hero_title", lm) }
+        static func privacyEffectiveDate(_ lm: LanguageManager) -> String { tr("privacy_effective_date", lm) }
+        static func privacyIntroBody(_ lm: LanguageManager) -> String { tr("privacy_intro_body", lm) }
+        static func privacyActionsTitle(_ lm: LanguageManager) -> String { tr("privacy_actions_title", lm) }
+        static func privacyOpenOnline(_ lm: LanguageManager) -> String { tr("btn_privacy_open_online", lm) }
+        static func privacyContactBtn(_ lm: LanguageManager) -> String { tr("btn_privacy_contact", lm) }
+        static func privacyEmailSubject(_ lm: LanguageManager) -> String { tr("privacy_email_subject", lm) }
+        static func termsHeroTitle(_ lm: LanguageManager) -> String { tr("terms_hero_title", lm) }
+        static func termsEffectiveDate(_ lm: LanguageManager) -> String { tr("terms_effective_date", lm) }
+        static func termsIntroBody(_ lm: LanguageManager) -> String { tr("terms_intro_body", lm) }
+        static func termsActionsTitle(_ lm: LanguageManager) -> String { tr("terms_actions_title", lm) }
+        static func termsOpenOnlineBtn(_ lm: LanguageManager) -> String { tr("btn_terms_open_online", lm) }
+        static func termsContactBtn(_ lm: LanguageManager) -> String { tr("btn_terms_contact", lm) }
         static func privacyBody(_ lm: LanguageManager) -> String { tr("privacy_body", lm) }
         static func submitTitle(_ lm: LanguageManager) -> String { tr("support_submit_title", lm) }
         static func subject(_ lm: LanguageManager) -> String { tr("support_subject", lm) }
         static func description(_ lm: LanguageManager) -> String { tr("support_description", lm) }
         static func submitBtn(_ lm: LanguageManager) -> String { tr("support_submit_btn", lm) }
         static func submittedMsg(_ lm: LanguageManager) -> String { tr("support_submitted_msg", lm) }
+        static func termsTitle(_ lm: LanguageManager) -> String { tr("label_terms", lm) }
+        static func termsSubtitle(_ lm: LanguageManager) -> String { tr("sub_terms_conditions", lm) }
+        static func termsBody(_ lm: LanguageManager) -> String { tr("terms_body", lm) }
+        static func termsOpenOnline(_ lm: LanguageManager) -> String { tr("terms_open_online", lm) }
+        static func termsContactSupport(_ lm: LanguageManager) -> String { tr("terms_contact_support", lm) }
+        static func termsEmailSubject(_ lm: LanguageManager) -> String { tr("terms_email_subject", lm) }
+        static func typeBug(_ lm: LanguageManager) -> String { tr("ticket_type_bug", lm) }
+        static func typeFeature(_ lm: LanguageManager) -> String { tr("ticket_type_feature", lm) }
+        static func typeListing(_ lm: LanguageManager) -> String { tr("ticket_type_listing", lm) }
+        static func typeOther(_ lm: LanguageManager) -> String { tr("ticket_type_other", lm) }
+    }
+
+    enum About {
+        static func title(_ lm: LanguageManager) -> String { tr("title_about_help", lm) }
+        static func brandingUpper(_ lm: LanguageManager) -> String { tr("app_branding_upper", lm) }
+        static func officialAppBadge(_ lm: LanguageManager) -> String { tr("badge_official_app", lm) }
+        static func pasturesProsperity(_ lm: LanguageManager) -> String { tr("tagline_pastures_prosperity", lm) }
+        static func communityMotto(_ lm: LanguageManager) -> String { tr("tagline_community_motto", lm) }
+        static func aboutUsTitle(_ lm: LanguageManager) -> String { tr("title_about_us", lm) }
+        static func aboutUsMission(_ lm: LanguageManager) -> String { tr("sub_about_us_mission", lm) }
+        static func communityVisionBadge(_ lm: LanguageManager) -> String { tr("badge_community_vision", lm) }
+        static func aboutUsP1(_ lm: LanguageManager) -> String { tr("desc_about_us_p1", lm) }
+        static func aboutUsP2(_ lm: LanguageManager) -> String { tr("desc_about_us_p2", lm) }
+        static func coreFeaturesTitle(_ lm: LanguageManager) -> String { tr("title_core_features", lm) }
+        static func sixToolsBadge(_ lm: LanguageManager) -> String { tr("badge_six_tools", lm) }
+        static func helpSupportTitle(_ lm: LanguageManager) -> String { tr("title_help_support", lm) }
+        static func helpSupportSub(_ lm: LanguageManager) -> String { tr("sub_help_support", lm) }
+        static func activeServiceBadge(_ lm: LanguageManager) -> String { tr("badge_active_service", lm) }
+        static func whatsappTitle(_ lm: LanguageManager) -> String { tr("support_whatsapp_title", lm) }
+        static func whatsappSub(_ lm: LanguageManager) -> String { tr("support_whatsapp_sub", lm) }
+        static func chatBtn(_ lm: LanguageManager) -> String { tr("btn_chat", lm) }
+        static func callTitle(_ lm: LanguageManager) -> String { tr("support_call_title", lm) }
+        static func callSub(_ lm: LanguageManager) -> String { tr("support_call_sub", lm) }
+        static func callNowBtn(_ lm: LanguageManager) -> String { tr("btn_call_now", lm) }
+        static func emailTitle(_ lm: LanguageManager) -> String { tr("support_email_title", lm) }
+        static func emailSub(_ lm: LanguageManager) -> String { tr("support_email_sub", lm) }
+        static func emailBtn(_ lm: LanguageManager) -> String { tr("btn_email", lm) }
+        static func submitTicketTitle(_ lm: LanguageManager) -> String { tr("title_submit_ticket", lm) }
+        static func signInSupportToast(_ lm: LanguageManager) -> String { tr("toast_sign_in_support", lm) }
+        static func ticketSubmitted(_ id: String, _ lm: LanguageManager) -> String {
+            String(format: tr("toast_ticket_submitted", lm), id)
+        }
+        static func currentTicketsTitle(_ lm: LanguageManager) -> String { tr("title_current_support_bugs", lm) }
+        static func emptyTickets(_ lm: LanguageManager) -> String { tr("empty_support_tickets", lm) }
+        static func teamCreditsTitle(_ lm: LanguageManager) -> String { tr("title_team_credits", lm) }
+        static func appVersion(_ version: String, _ lm: LanguageManager) -> String {
+            String(format: tr("fmt_app_version", lm), version)
+        }
+        static func checkUpdatesBtn(_ lm: LanguageManager) -> String { tr("btn_check_updates", lm) }
+        static func copyrightFooter(_ lm: LanguageManager) -> String { tr("copyright_footer", lm) }
     }
 
     enum Owner {
@@ -231,6 +321,7 @@ enum L10n {
         static func scannerSubtitle(_ lm: LanguageManager) -> String { tr("subtitle_scanner_qr", lm) }
         static func shareQR(_ lm: LanguageManager) -> String { tr("qr_share_btn", lm) }
         static func selectFromGallery(_ lm: LanguageManager) -> String { tr("btn_select_qr_image", lm) }
+        static func sharePoster(_ lm: LanguageManager) -> String { tr("qr_poster_share", lm) }
     }
 
     enum Notifications {

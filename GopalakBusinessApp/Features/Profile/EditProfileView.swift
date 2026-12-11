@@ -132,6 +132,7 @@ struct EditProfileView: View {
         .background(AppColors.bgApp.ignoresSafeArea())
         .navigationTitle(L10n.EditProfile.title(languageManager))
         .navigationBarTitleDisplayMode(.inline)
+        .hideBottomChrome()
         .onAppear {
             if case .authenticated(let user) = sessionStore.sessionState {
                 fullName = user.fullName

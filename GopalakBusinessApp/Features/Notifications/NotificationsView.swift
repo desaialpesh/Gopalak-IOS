@@ -31,6 +31,12 @@ struct NotificationsView: View {
                                 Text(item.body)
                                     .font(AppTypography.subheader)
                                     .foregroundStyle(AppColors.textSecondary)
+                                let relTime = DateFormatting.relativeString(fromMillis: item.createdAt, locale: languageManager.locale)
+                                if !relTime.isEmpty {
+                                    Text(relTime)
+                                        .font(AppTypography.caption)
+                                        .foregroundStyle(AppColors.textMuted)
+                                }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
@@ -42,6 +48,7 @@ struct NotificationsView: View {
         .background(AppColors.bgApp.ignoresSafeArea())
         .navigationTitle(L10n.Notifications.title(languageManager))
         .navigationBarTitleDisplayMode(.inline)
+        .hideBottomChrome()
         .onAppear {
             let uid: String? = {
                 if case .authenticated(let user) = sessionStore.sessionState { return user.uid }
