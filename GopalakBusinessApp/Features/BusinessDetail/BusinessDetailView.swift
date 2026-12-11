@@ -217,7 +217,8 @@ struct BusinessDetailView: View {
                 }
 
                 // Generated QR Code Card
-                if let qrURL = shareURL, let qrImage = QRCodeGenerator.generate(from: qrURL.absoluteString) {
+                if !activeBusiness.id.isEmpty,
+                   let qrImage = QRCodeGenerator.generate(from: QRCodeGenerator.businessQRContent(businessId: activeBusiness.id)) {
                     AppCard {
                         VStack(spacing: 10) {
                             Text(L10n.QR.shopTitle(languageManager))
