@@ -7,9 +7,13 @@ import FirebaseFirestore
 struct BusinessDetailView: View {
     @Environment(LanguageManager.self) private var languageManager
     @Environment(AppSessionStore.self) private var sessionStore
+    @Environment(ModerationStore.self) private var moderationStore
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
     @State private var bookmarkStore = BookmarkStore()
     @State private var showEditBusiness = false
+    @State private var showReportSheet = false
+    @State private var showReportSubmittedAlert = false
     @State private var currentBusiness: Business? = nil
     let business: Business
 
@@ -276,7 +280,38 @@ struct BusinessDetailView: View {
                         Image(systemName: "pencil")
                     }
                 }
+            } else {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showReportSheet = true
+                    } label: {
+                        Image(systemName: "flag")
+                            .foregroundStyle(AppColors.textSecondary)
+                    }
+                }
             }
+        }
+        .sheet(isPresented: $showReportSheet) {
+            ReportAndBlockSheet(
+                target: ReportTarget(
+                    type: .business,
+                    targetId: activeBusiness.id,
+                    authorId: activeBusiness.ownerId,
+                    businessId: activeBusiness.id,
+                    displayName: activeBusiness.name
+                )
+            ) { didBlock in
+                if didBlock {
+                    dismiss()
+                } else {
+                    showReportSubmittedAlert = true
+                }
+            }
+        }
+        .alert(L10n.Moderation.reportSubmittedTitle(languageManager), isPresented: $showReportSubmittedAlert) {
+            Button(L10n.Common.ok(languageManager), role: .cancel) {}
+        } message: {
+            Text(L10n.Moderation.reportSubmittedMessage(languageManager))
         }
         .sheet(isPresented: $showEditBusiness, onDismiss: {
             Task { await refreshBusiness() }

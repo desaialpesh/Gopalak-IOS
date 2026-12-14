@@ -9,10 +9,10 @@ enum AppConfig {
         static let likes = "likes"
         static let comments = "comments"
         static let supportTickets = "support_tickets"
+        static let contentReports = "content_reports"
     }
 
     enum RealtimeDBNodes {
-        static let promotionalPackages = "promotional_packages"
         static let postStats = "post_stats"
     }
 

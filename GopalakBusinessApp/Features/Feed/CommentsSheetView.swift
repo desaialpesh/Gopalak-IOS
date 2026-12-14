@@ -7,6 +7,7 @@ import FirebaseFirestore
 struct CommentsSheetView: View {
     @Environment(LanguageManager.self) private var languageManager
     @Environment(AppSessionStore.self) private var sessionStore
+    @Environment(ModerationStore.self) private var moderationStore
     @Environment(\.dismiss) private var dismiss
 
     let postId: String
@@ -17,6 +18,19 @@ struct CommentsSheetView: View {
     @State private var newCommentText: String = ""
     @State private var isLoading = false
     @State private var isSending = false
+    @State private var reportTarget: ReportTarget? = nil
+    @State private var showReportSubmittedAlert = false
+
+    private var visibleComments: [FeedComment] {
+        comments.filter { !moderationStore.isBlocked(userId: $0.authorUid) }
+    }
+
+    private func isOwnComment(_ comment: FeedComment) -> Bool {
+        if case .authenticated(let user) = sessionStore.sessionState {
+            return !comment.authorUid.isEmpty && comment.authorUid == user.uid
+        }
+        return false
+    }
 
     var body: some View {
         NavigationStack {
@@ -26,13 +40,13 @@ struct CommentsSheetView: View {
                         if isLoading {
                             ProgressView()
                                 .padding(.vertical, 32)
-                        } else if comments.isEmpty {
+                        } else if visibleComments.isEmpty {
                             Text(L10n.Feed.empty(languageManager))
                                 .font(AppTypography.subheader)
                                 .foregroundStyle(AppColors.textSecondary)
                                 .padding(.vertical, 32)
                         } else {
-                            ForEach(comments) { comment in
+                            ForEach(visibleComments) { comment in
                                 AppCard {
                                     VStack(alignment: .leading, spacing: 4) {
                                         HStack(spacing: 6) {
@@ -53,6 +67,25 @@ struct CommentsSheetView: View {
                                                 Text(relTime)
                                                     .font(AppTypography.caption)
                                                     .foregroundStyle(AppColors.textMuted)
+                                            }
+                                            if !isOwnComment(comment) {
+                                                Button {
+                                                    reportTarget = ReportTarget(
+                                                        type: .comment,
+                                                        targetId: comment.commentId,
+                                                        authorId: comment.authorUid,
+                                                        businessId: "",
+                                                        displayName: comment.authorName
+                                                    )
+                                                } label: {
+                                                    Image(systemName: "ellipsis.circle")
+                                                        .font(.system(size: 17, weight: .medium))
+                                                        .foregroundStyle(AppColors.textSecondary)
+                                                        .frame(width: 36, height: 36)
+                                                        .contentShape(Rectangle())
+                                                }
+                                                .buttonStyle(.borderless)
+                                                .fixedSize()
                                             }
                                         }
                                         Text(comment.text)
@@ -107,6 +140,16 @@ struct CommentsSheetView: View {
             }
             .task {
                 await loadComments()
+            }
+            .sheet(item: $reportTarget) { target in
+                ReportAndBlockSheet(target: target) { _ in
+                    showReportSubmittedAlert = true
+                }
+            }
+            .alert(L10n.Moderation.reportSubmittedTitle(languageManager), isPresented: $showReportSubmittedAlert) {
+                Button(L10n.Common.ok(languageManager), role: .cancel) {}
+            } message: {
+                Text(L10n.Moderation.reportSubmittedMessage(languageManager))
             }
         }
     }

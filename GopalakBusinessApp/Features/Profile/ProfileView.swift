@@ -7,6 +7,7 @@ import FirebaseFirestore
 struct ProfileView: View {
     @Environment(LanguageManager.self) private var languageManager
     @Environment(AppSessionStore.self) private var sessionStore
+    @Environment(ModerationStore.self) private var moderationStore
     @Environment(\.openURL) private var openURL
 
     @State private var showLanguageSheet = false
@@ -419,6 +420,19 @@ struct ProfileView: View {
                         icon: "globe",
                         title: L10n.Profile.languageSetting(languageManager),
                         trailing: languageManager.currentLanguage.displayName
+                    )
+                }
+                .buttonStyle(.plain)
+
+                Divider()
+
+                NavigationLink {
+                    BlockedAccountsView()
+                } label: {
+                    settingsRow(
+                        icon: "hand.raised.slash",
+                        title: L10n.Moderation.blockedAccountsTitle(languageManager),
+                        trailing: moderationStore.blockedAccounts.isEmpty ? nil : "\(moderationStore.blockedAccounts.count)"
                     )
                 }
                 .buttonStyle(.plain)

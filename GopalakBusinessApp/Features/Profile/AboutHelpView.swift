@@ -21,7 +21,6 @@ struct AboutHelpView: View {
         ("newspaper.fill", "feat_feed_title", "feat_feed_desc"),
         ("map.fill", "feat_map_title", "feat_map_desc"),
         ("qrcode.viewfinder", "feat_qr_title", "feat_qr_desc"),
-        ("megaphone.fill", "feat_promo_title", "feat_promo_desc"),
         ("person.crop.circle.fill", "feat_profile_title", "feat_profile_desc")
     ]
 

@@ -105,15 +105,6 @@ enum L10n {
         static func viewAll(_ lm: LanguageManager) -> String { tr("home_view_all", lm) }
     }
 
-    enum Promo {
-        static func formattedTitle(_ title: String, _ price: String, _ lm: LanguageManager) -> String {
-            String(format: tr("fmt_promo_title", lm), title, price)
-        }
-        static func defaultSubtext(_ lm: LanguageManager) -> String { tr("promo_subtext_default", lm) }
-        static func sheetTitle(_ lm: LanguageManager) -> String { tr("promo_sheet_title", lm) }
-        static func sheetSubtitle(_ lm: LanguageManager) -> String { tr("promo_sheet_subtitle", lm) }
-    }
-
     enum Detail {
         static func statusApproved(_ lm: LanguageManager) -> String { tr("status_approved_business", lm) }
         static func statusPending(_ lm: LanguageManager) -> String { tr("status_pending_approval", lm) }
@@ -327,5 +318,39 @@ enum L10n {
     enum Notifications {
         static func title(_ lm: LanguageManager) -> String { tr("notifications_title", lm) }
         static func empty(_ lm: LanguageManager) -> String { tr("notifications_empty", lm) }
+    }
+
+    enum Moderation {
+        static func reportTitle(_ lm: LanguageManager) -> String { tr("mod_report_title", lm) }
+        static func subtitle(_ lm: LanguageManager) -> String { tr("mod_report_subtitle", lm) }
+        static func whyReporting(_ lm: LanguageManager) -> String { tr("mod_why_reporting", lm) }
+        static func reasonLabel(_ reason: ReportReason, _ lm: LanguageManager) -> String {
+            switch reason {
+            case .spam: return tr("mod_reason_spam", lm)
+            case .inappropriate: return tr("mod_reason_inappropriate", lm)
+            case .fraud: return tr("mod_reason_fraud", lm)
+            case .harassment: return tr("mod_reason_harassment", lm)
+            case .other: return tr("mod_reason_other", lm)
+            }
+        }
+        static func additionalDetails(_ lm: LanguageManager) -> String { tr("mod_additional_details", lm) }
+        static func detailsPlaceholder(_ lm: LanguageManager) -> String { tr("mod_details_placeholder", lm) }
+        static func blockAccountTitle(_ lm: LanguageManager) -> String { tr("mod_block_account_title", lm) }
+        static func blockAccountSubtitle(_ lm: LanguageManager) -> String { tr("mod_block_account_subtitle", lm) }
+        static func submitReport(_ lm: LanguageManager) -> String { tr("mod_submit_report", lm) }
+        static func typePost(_ lm: LanguageManager) -> String { tr("mod_type_post", lm) }
+        static func typeComment(_ lm: LanguageManager) -> String { tr("mod_type_comment", lm) }
+        static func typeBusiness(_ lm: LanguageManager) -> String { tr("mod_type_business", lm) }
+        static func reportSubmittedTitle(_ lm: LanguageManager) -> String { tr("mod_report_submitted_title", lm) }
+        static func reportSubmittedMessage(_ lm: LanguageManager) -> String { tr("mod_report_submitted_message", lm) }
+        static func blockedAccountsTitle(_ lm: LanguageManager) -> String { tr("mod_blocked_accounts_title", lm) }
+        static func blockedInfoBanner(_ lm: LanguageManager) -> String { tr("mod_blocked_info_banner", lm) }
+        static func noBlockedTitle(_ lm: LanguageManager) -> String { tr("mod_no_blocked_title", lm) }
+        static func noBlockedSubtitle(_ lm: LanguageManager) -> String { tr("mod_no_blocked_subtitle", lm) }
+        static func accountTypeBusiness(_ lm: LanguageManager) -> String { tr("mod_account_type_business", lm) }
+        static func accountTypeUser(_ lm: LanguageManager) -> String { tr("mod_account_type_user", lm) }
+        static func unblock(_ lm: LanguageManager) -> String { tr("mod_unblock", lm) }
+        static func accountUnblocked(_ lm: LanguageManager) -> String { tr("mod_account_unblocked", lm) }
+        static func blockedFooterNote(_ lm: LanguageManager) -> String { tr("mod_blocked_footer_note", lm) }
     }
 }

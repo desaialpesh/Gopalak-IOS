@@ -7,14 +7,41 @@ import FirebaseFirestore
 struct FeedView: View {
     @Environment(LanguageManager.self) private var languageManager
     @Environment(AppSessionStore.self) private var sessionStore
+    @Environment(ModerationStore.self) private var moderationStore
     @Environment(\.openURL) private var openURL
 
     @State private var posts: [FeedPostItem] = []
     @State private var likedPostIds: Set<String> = []
     @State private var isLoading = false
-    @State private var showCreatePost = false
-    @State private var selectedPostForComments: FeedPostItem? = nil
-    @State private var selectedPostForStats: FeedPostItem? = nil
+    @State private var activeSheet: FeedSheet? = nil
+    @State private var showReportSubmittedAlert = false
+
+    private enum FeedSheet: Identifiable {
+        case createPost
+        case comments(FeedPostItem)
+        case stats(FeedPostItem)
+        case report(ReportTarget)
+
+        var id: String {
+            switch self {
+            case .createPost: return "createPost"
+            case .comments(let post): return "comments_\(post.id)"
+            case .stats(let post): return "stats_\(post.id)"
+            case .report(let target): return "report_\(target.id)"
+            }
+        }
+    }
+
+    private var visiblePosts: [FeedPostItem] {
+        posts.filter { !moderationStore.isBlocked(userId: $0.authorOwnerId, businessId: $0.authorBusinessId) }
+    }
+
+    private func isOwnPost(_ post: FeedPostItem) -> Bool {
+        if case .authenticated(let user) = sessionStore.sessionState {
+            return !post.authorOwnerId.isEmpty && post.authorOwnerId == user.uid
+        }
+        return false
+    }
 
     var body: some View {
         NavigationStack {
@@ -23,7 +50,7 @@ struct FeedView: View {
                     if isLoading {
                         ProgressView()
                             .padding(.vertical, 40)
-                    } else if posts.isEmpty {
+                    } else if visiblePosts.isEmpty {
                         AppCard {
                             VStack(spacing: 10) {
                                 Image(systemName: "newspaper")
@@ -39,7 +66,7 @@ struct FeedView: View {
                         }
                     } else {
                         LazyVStack(spacing: 12) {
-                            ForEach(posts) { post in
+                            ForEach(visiblePosts) { post in
                                 AppCard {
                                     VStack(alignment: .leading, spacing: 10) {
                                         HStack(spacing: 8) {
@@ -56,6 +83,7 @@ struct FeedView: View {
                                                 Text(post.authorBusinessName.isEmpty ? L10n.Common.appName(languageManager) : post.authorBusinessName)
                                                     .font(AppTypography.sectionTitle)
                                                     .foregroundStyle(AppColors.textPrimary)
+                                                    .lineLimit(1)
                                                 let relTime = DateFormatting.relativeString(fromMillis: post.timestamp, locale: languageManager.locale)
                                                 if !relTime.isEmpty {
                                                     Text(relTime)
@@ -71,6 +99,27 @@ struct FeedView: View {
                                                     .padding(.horizontal, 8)
                                                     .padding(.vertical, 3)
                                                     .background(Capsule().fill(AppColors.purpleContainer))
+                                            }
+                                            if !isOwnPost(post) {
+                                                Button {
+                                                    activeSheet = .report(
+                                                        ReportTarget(
+                                                            type: .post,
+                                                            targetId: post.id,
+                                                            authorId: post.authorOwnerId,
+                                                            businessId: post.authorBusinessId,
+                                                            displayName: post.authorBusinessName.isEmpty ? L10n.Common.appName(languageManager) : post.authorBusinessName
+                                                        )
+                                                    )
+                                                } label: {
+                                                    Image(systemName: "ellipsis.circle")
+                                                        .font(.system(size: 18, weight: .medium))
+                                                        .foregroundStyle(AppColors.textSecondary)
+                                                        .frame(width: 36, height: 36)
+                                                        .contentShape(Rectangle())
+                                                }
+                                                .buttonStyle(.borderless)
+                                                .fixedSize()
                                             }
                                         }
 
@@ -89,12 +138,17 @@ struct FeedView: View {
                                         if let imgURL = post.primaryImageURL {
                                             AsyncImage(url: imgURL) { phase in
                                                 if case .success(let image) = phase {
-                                                    image
-                                                        .resizable()
-                                                        .scaledToFill()
+                                                    Color.clear
                                                         .frame(height: 180)
                                                         .frame(maxWidth: .infinity)
+                                                        .overlay {
+                                                            image
+                                                                .resizable()
+                                                                .scaledToFill()
+                                                        }
                                                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                                        .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                                        .allowsHitTesting(false)
                                                 }
                                             }
                                         }
@@ -110,7 +164,7 @@ struct FeedView: View {
                                             .buttonStyle(.plain)
 
                                             Button {
-                                                selectedPostForComments = post
+                                                activeSheet = .comments(post)
                                             } label: {
                                                 Label("\(post.commentsCount)", systemImage: "bubble.right")
                                                     .foregroundStyle(AppColors.textMuted)
@@ -130,7 +184,7 @@ struct FeedView: View {
                                             }
 
                                             Button {
-                                                selectedPostForStats = post
+                                                activeSheet = .stats(post)
                                             } label: {
                                                 Image(systemName: "chart.bar")
                                                     .foregroundStyle(AppColors.textMuted)
@@ -140,6 +194,26 @@ struct FeedView: View {
                                             ShareLink(item: "\(post.authorBusinessName)\n\n\(post.plainTextContent)") {
                                                 Image(systemName: "square.and.arrow.up")
                                                     .foregroundStyle(AppColors.textMuted)
+                                            }
+
+                                            if !isOwnPost(post) {
+                                                Button {
+                                                    activeSheet = .report(
+                                                        ReportTarget(
+                                                            type: .post,
+                                                            targetId: post.id,
+                                                            authorId: post.authorOwnerId,
+                                                            businessId: post.authorBusinessId,
+                                                            displayName: post.authorBusinessName.isEmpty ? L10n.Common.appName(languageManager) : post.authorBusinessName
+                                                        )
+                                                    )
+                                                } label: {
+                                                    Image(systemName: "flag")
+                                                        .foregroundStyle(AppColors.textMuted)
+                                                        .frame(width: 28, height: 28)
+                                                        .contentShape(Rectangle())
+                                                }
+                                                .buttonStyle(.borderless)
                                             }
                                         }
                                         .font(AppTypography.subheader)
@@ -159,7 +233,7 @@ struct FeedView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         if case .authenticated = sessionStore.sessionState {
-                            showCreatePost = true
+                            activeSheet = .createPost
                         } else {
                             sessionStore.requireAuthentication()
                         }
@@ -169,20 +243,30 @@ struct FeedView: View {
                     }
                 }
             }
-            .sheet(isPresented: $showCreatePost) {
-                CreatePostView {
-                    Task { await loadPosts() }
-                }
-            }
-            .sheet(item: $selectedPostForComments) { post in
-                CommentsSheetView(postId: post.id, postAuthorOwnerId: post.authorOwnerId) {
-                    if let idx = posts.firstIndex(where: { $0.id == post.id }) {
-                        posts[idx].commentsCount += 1
+            .sheet(item: $activeSheet) { sheet in
+                switch sheet {
+                case .createPost:
+                    CreatePostView {
+                        Task { await loadPosts() }
+                    }
+                case .comments(let post):
+                    CommentsSheetView(postId: post.id, postAuthorOwnerId: post.authorOwnerId) {
+                        if let idx = posts.firstIndex(where: { $0.id == post.id }) {
+                            posts[idx].commentsCount += 1
+                        }
+                    }
+                case .stats(let post):
+                    PostStatsSheetView(post: post)
+                case .report(let target):
+                    ReportAndBlockSheet(target: target) { _ in
+                        showReportSubmittedAlert = true
                     }
                 }
             }
-            .sheet(item: $selectedPostForStats) { post in
-                PostStatsSheetView(post: post)
+            .alert(L10n.Moderation.reportSubmittedTitle(languageManager), isPresented: $showReportSubmittedAlert) {
+                Button(L10n.Common.ok(languageManager), role: .cancel) {}
+            } message: {
+                Text(L10n.Moderation.reportSubmittedMessage(languageManager))
             }
             .refreshable {
                 await loadPosts()

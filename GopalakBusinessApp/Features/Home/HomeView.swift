@@ -7,7 +7,12 @@ import FirebaseFirestore
 struct HomeView: View {
     @Environment(LanguageManager.self) private var languageManager
     @Environment(AppSessionStore.self) private var sessionStore
+    @Environment(ModerationStore.self) private var moderationStore
     @State private var viewModel = HomeViewModel()
+
+    private var visibleBusinesses: [Business] {
+        viewModel.filteredBusinesses.filter { !moderationStore.isBlocked(userId: $0.ownerId, businessId: $0.id) }
+    }
     @State private var showLanguageSheet = false
     @State private var showAllCategoriesSheet = false
     @State private var showQRScanner = false
@@ -334,7 +339,7 @@ struct HomeView: View {
                     .overlay(Capsule().stroke(AppColors.borderLight, lineWidth: 1))
                 }
 
-                Text("\(viewModel.filteredBusinesses.count)")
+                Text("\(visibleBusinesses.count)")
                     .font(AppTypography.badge)
                     .foregroundStyle(AppColors.brandPrimary)
                     .padding(.horizontal, 8)
@@ -346,7 +351,7 @@ struct HomeView: View {
                 ProgressView()
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 32)
-            } else if viewModel.filteredBusinesses.isEmpty {
+            } else if visibleBusinesses.isEmpty {
                 AppCard {
                     VStack(spacing: 8) {
                         Image(systemName: "storefront")
@@ -374,7 +379,7 @@ struct HomeView: View {
                 }
             } else {
                 LazyVStack(spacing: 12) {
-                    ForEach(viewModel.filteredBusinesses) { business in
+                    ForEach(visibleBusinesses) { business in
                         let distanceKm: Double? = {
                             guard let coord = viewModel.userCoordinate else { return nil }
                             return business.distanceKm(from: coord.latitude, userLng: coord.longitude)

@@ -3,6 +3,7 @@ import MapKit
 
 struct MapView: View {
     @Environment(LanguageManager.self) private var languageManager
+    @Environment(ModerationStore.self) private var moderationStore
     @Environment(\.openURL) private var openURL
 
     @State private var viewModel = HomeViewModel()
@@ -19,7 +20,7 @@ struct MapView: View {
         NavigationStack {
             ZStack(alignment: .top) {
                 Map(position: $cameraPosition, selection: $selectedBusiness) {
-                    ForEach(viewModel.filteredBusinesses.filter(\.hasValidCoordinates)) { business in
+                    ForEach(viewModel.filteredBusinesses.filter { $0.hasValidCoordinates && !moderationStore.isBlocked(userId: $0.ownerId, businessId: $0.id) }) { business in
                         Marker(
                             business.name,
                             systemImage: "storefront.fill",

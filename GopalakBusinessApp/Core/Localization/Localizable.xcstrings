@@ -1,21 +1,11 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
-    "%lld" : {
-
-    },
-    "|" : {
-
-    },
-    "💬 +91 %@" : {
-
-    },
-    "📞 +91 %@" : {
-
-    },
+    "" : {},
+    "%lld" : {},
+    "|" : {},
+    "💬 +91 %@" : {},
+    "📞 +91 %@" : {},
     "action_cancel" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9239,52 +9229,6 @@
         }
       }
     },
-    "feat_promo_desc" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expand your reach to customers across Gujarat."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "સમગ્ર ગુજરાતમાં ગ્રાહકો સુધી પહોંચ વધારો."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पूरे गुजरात में ग्राहकों तक अपनी पहुंच बढ़ाएं।"
-          }
-        }
-      }
-    },
-    "feat_promo_title" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Promote Business"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "વેપાર પ્રમોશન"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "बिजनेस प्रमोशन"
-          }
-        }
-      }
-    },
     "feat_qr_desc" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9676,29 +9620,6 @@
         }
       }
     },
-    "fmt_promo_title" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PROMO: %@ %@"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PROMO: %@ %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PROMO: %@ %@"
-          }
-        }
-      }
-    },
     "forgot_password_message" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9768,9 +9689,7 @@
         }
       }
     },
-    "Hide password" : {
-
-    },
+    "Hide password" : {},
     "hint_city" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -12807,75 +12726,6 @@
         }
       }
     },
-    "promo_sheet_subtitle" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Boost your local visibility across Gujarat"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ગુજરાતભરમાં તમારી સ્થાનિક ઓળખ વધારો"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "गुजरात भर में अपनी स्थानीय दृश्यता बढ़ाएं"
-          }
-        }
-      }
-    },
-    "promo_sheet_title" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Promotional Packages"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "પ્રમોશનલ પેકેજો"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "प्रमोशनल पैकेज"
-          }
-        }
-      }
-    },
-    "promo_subtext_default" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grow your business • Powered by Dharmesh Mori"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grow your business • Powered by Dharmesh Mori"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grow your business • Powered by Dharmesh Mori"
-          }
-        }
-      }
-    },
     "qr_poster_share" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -13014,9 +12864,7 @@
         }
       }
     },
-    "Show password" : {
-
-    },
+    "Show password" : {},
     "status_active_verified" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -18303,6 +18151,627 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्वागत है, %@!"
+          }
+        }
+      }
+    },
+    "mod_report_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report Content"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સામગ્રીની જાણ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सामग्री की रिपोर्ट करें"
+          }
+        }
+      }
+    },
+    "mod_report_subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help keep the Gopalak community safe"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગોપાલક સમુદાયને સુરક્ષિત રાખવામાં મદદ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपालक समुदाय को सुरक्षित रखने में मदद करें"
+          }
+        }
+      }
+    },
+    "mod_why_reporting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why are you reporting this?"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે આની જાણ શા માટે કરી રહ્યા છો?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप इसकी रिपोर्ट क्यों कर रहे हैं?"
+          }
+        }
+      }
+    },
+    "mod_reason_spam" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spam or misleading"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સ્પામ અથવા ભ્રામક"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्पैम या भ्रामक"
+          }
+        }
+      }
+    },
+    "mod_reason_inappropriate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inappropriate or offensive content"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અયોગ્ય અથવા વાંધાજનક સામગ્રી"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुचित या आपत्तिजनक सामग्री"
+          }
+        }
+      }
+    },
+    "mod_reason_fraud" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraudulent or fake business"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "છેતરપિંડી અથવા નકલી વ્યવસાય"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "धोखाधड़ी या नकली व्यवसाय"
+          }
+        }
+      }
+    },
+    "mod_reason_harassment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harassment or hate speech"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "હેરાનગતિ અથવા દ્વેષપૂર્ણ ભાષણ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उत्पीड़न या घृणास्पद भाषण"
+          }
+        }
+      }
+    },
+    "mod_reason_other" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અન્ય"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अन्य"
+          }
+        }
+      }
+    },
+    "mod_additional_details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Additional details (optional)"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વધારાની વિગતો (વૈકલ્પિક)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अतिरिक्त विवरण (वैकल्पिक)"
+          }
+        }
+      }
+    },
+    "mod_details_placeholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share any helpful context..."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કોઈપણ ઉપયોગી માહિતી શેર કરો..."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई भी उपयोगी जानकारी साझा करें..."
+          }
+        }
+      }
+    },
+    "mod_block_account_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block this business / user"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "આ વ્યવસાય / વપરાશકર્તાને બ્લોક કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस व्यवसाय / उपयोगकर्ता को ब्लॉक करें"
+          }
+        }
+      }
+    },
+    "mod_block_account_subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You will no longer see posts, comments, or listings from this account."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમને આ ખાતામાંથી પોસ્ટ્સ, ટિપ્પણીઓ અથવા સૂચિઓ દેખાશે નહીં."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपको इस खाते से पोस्ट, टिप्पणियां या लिस्टिंग दिखाई नहीं देंगी।"
+          }
+        }
+      }
+    },
+    "mod_submit_report" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Submit Report"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "રિપોર્ટ સબમિટ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिपोर्ट सबमिट करें"
+          }
+        }
+      }
+    },
+    "mod_type_post" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પોસ્ટ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पोस्ट"
+          }
+        }
+      }
+    },
+    "mod_type_comment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ટિપ્પણી"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टिप्पणी"
+          }
+        }
+      }
+    },
+    "mod_type_business" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business Listing"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વ્યવસાય સૂચિ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यवसाय लिस्टिंग"
+          }
+        }
+      }
+    },
+    "mod_report_submitted_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report Submitted"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "રિપોર્ટ સબમિટ થયો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिपोर्ट सबमिट की गई"
+          }
+        }
+      }
+    },
+    "mod_report_submitted_message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thank you for helping keep Gopalak safe. Our team will review this report."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગોપાલકને સુરક્ષિત રાખવામાં મદદ કરવા બદલ આભાર. અમારી ટીમ આની સમીક્ષા કરશે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपालक को सुरक्षित रखने में मदद करने के लिए धन्यवाद। हमारी टीम इसकी समीक्षा करेगी।"
+          }
+        }
+      }
+    },
+    "mod_blocked_accounts_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked Accounts"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બ્લોક કરેલા ખાતાઓ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक किए गए खाते"
+          }
+        }
+      }
+    },
+    "mod_blocked_info_banner" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked users and businesses cannot appear in your feed, search results, or comments."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બ્લોક કરેલા વપરાશકર્તાઓ અને વ્યવસાયો તમારી ફીડ, શોધ પરિણામો અથવા ટિપ્પણીઓમાં દેખાશે નહીં."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक किए गए उपयोगकर्ता और व्यवसाय आपकी फ़ीड, खोज परिणामों या टिप्पणियों में दिखाई नहीं देंगे।"
+          }
+        }
+      }
+    },
+    "mod_no_blocked_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Blocked Accounts"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કોઈ બ્લોક કરેલ ખાતું નથી"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई ब्लॉक किया गया खाता नहीं"
+          }
+        }
+      }
+    },
+    "mod_no_blocked_subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accounts you block will appear here so you can manage or unblock them anytime."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે બ્લોક કરેલા ખાતાઓ અહીં દેખાશે જેથી તમે ગમે ત્યારે અનબ્લોક કરી શકો."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके द्वारा ब्लॉक किए गए खाते यहां दिखाई देंगे ताकि आप उन्हें कभी भी अनब्लॉक कर सकें।"
+          }
+        }
+      }
+    },
+    "mod_account_type_business" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વ્યવસાય"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यवसाय"
+          }
+        }
+      }
+    },
+    "mod_account_type_user" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "User"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વપરાશકર્તા"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उपयोगकर्ता"
+          }
+        }
+      }
+    },
+    "mod_unblock" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unblock"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અનબ્લોક કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनब्लॉक करें"
+          }
+        }
+      }
+    },
+    "mod_account_unblocked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account unblocked"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ખાતું અનબ્લોક થયું"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाता अनब्लॉक किया गया"
+          }
+        }
+      }
+    },
+    "mod_blocked_footer_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Community safety is our priority. Unblocked accounts can appear in your feed and listings again."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સમુદાયની સુરક્ષા અમારી પ્રાથમિકતા છે. અનબ્લોક કરેલા ખાતાઓ ફરીથી તમારી ફીડ અને સૂચિઓમાં દેખાઈ શકે છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समुदाय की सुरक्षा हमारी प्राथमिकता है। अनब्लॉक किए गए खाते फिर से आपकी फ़ीड और लिस्टिंग में दिखाई दे सकते हैं।"
           }
         }
       }
