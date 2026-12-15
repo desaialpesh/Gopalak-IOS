@@ -72,7 +72,7 @@
         "CODE_SIGN_IDENTITY[config=Release]": "Apple Distribution",
         "CODE_SIGN_STYLE[config=Debug]": "Automatic",
         "CODE_SIGN_STYLE[config=Release]": "Manual",
-        "CURRENT_PROJECT_VERSION": "1",
+        "CURRENT_PROJECT_VERSION": "2",
         "DEVELOPMENT_TEAM": "LMD4KR7YC5",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
@@ -92,7 +92,7 @@
           "$(inherited)",
           "@executable_path/Frameworks",
         ],
-        "MARKETING_VERSION": "1.0",
+        "MARKETING_VERSION": "1.1",
         "OTHER_LDFLAGS": [
           "$(inherited)",
           "-ObjC",
