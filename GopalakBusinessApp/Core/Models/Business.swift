@@ -134,7 +134,7 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         viewsCount = try c.decodeIfPresent(Int.self, forKey: .viewsCount) ?? 1
         latitude = try c.decodeIfPresent(Double.self, forKey: .latitude) ?? 0.0
         longitude = try c.decodeIfPresent(Double.self, forKey: .longitude) ?? 0.0
-        rating = try c.decodeIfPresent(Double.self, forKey: .rating) ?? 4.5
+        rating = try c.decodeIfPresent(Double.self, forKey: .rating) ?? 0.0
         isFeatured = try c.decodeIfPresent(Bool.self, forKey: .isFeatured) ?? false
         searchKeywords = try c.decodeIfPresent([String].self, forKey: .searchKeywords) ?? []
         imageIds = try c.decodeIfPresent([String].self, forKey: .imageIds) ?? []
@@ -199,7 +199,7 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         payload["ownerId"] = ownerId
         payload["status"] = Self.statusPending
         payload["viewsCount"] = 1
-        payload["rating"] = 4.5
+        payload["rating"] = 0.0
         payload["reviewsCount"] = 0
         payload["isFeatured"] = false
         payload["teamMembers"] = teamMembers.map(\.firestoreDictionary)

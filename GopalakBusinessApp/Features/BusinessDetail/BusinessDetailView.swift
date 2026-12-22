@@ -283,9 +283,8 @@ struct BusinessDetailView: View {
                             .background(Capsule().fill(AppColors.goldAccent))
                     }
                     Spacer()
-                    if activeBusiness.allowReviews {
-                        let heroRating = activeBusiness.rating > 0 ? activeBusiness.rating : 4.5
-                        Text(String(format: "★ %.1f", heroRating))
+                    if activeBusiness.allowReviews && activeBusiness.rating > 0 {
+                        Text(String(format: "★ %.1f", activeBusiness.rating))
                             .font(AppTypography.badge)
                             .foregroundStyle(.white)
                             .padding(.horizontal, 10)
@@ -803,7 +802,7 @@ struct BusinessDetailView: View {
     // MARK: - Ratings & Reviews Section
 
     private var reviewsSection: some View {
-        let displayRating = activeBusiness.rating > 0 ? activeBusiness.rating : 4.5
+        let displayRating = activeBusiness.rating
         let displayCount = reviews.isEmpty ? activeBusiness.reviewsCount : reviews.count
 
         return AppCard {

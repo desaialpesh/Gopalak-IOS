@@ -424,9 +424,8 @@ struct ManageReviewsView: View {
         }
 
         let total = reviews.count
-        let avg = total > 0 ? ((sum / Double(total)) * 10.0).rounded() / 10.0 : initialBusiness.rating
-        let displayAvg = avg > 0 ? avg : 4.5
-        return (total, unreplied, replied, fiveStar, lowRating, starCounts, displayAvg)
+        let avg = total > 0 ? ((sum / Double(total)) * 10.0).rounded() / 10.0 : 0.0
+        return (total, unreplied, replied, fiveStar, lowRating, starCounts, avg)
     }
 
     private var filteredReviews: [BusinessReview] {

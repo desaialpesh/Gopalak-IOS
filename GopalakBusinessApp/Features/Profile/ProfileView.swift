@@ -582,7 +582,7 @@ struct ProfileView: View {
                 }
             } label: {
                 let reviewSub = biz.reviewsCount > 0
-                    ? L10n.Reviews.summaryLine(biz.reviewsCount, biz.rating > 0 ? biz.rating : 4.5, languageManager)
+                    ? L10n.Reviews.summaryLine(biz.reviewsCount, biz.rating, languageManager)
                     : L10n.Reviews.noReviewsYet(languageManager)
                 actionRow(
                     icon: "star.bubble.fill",

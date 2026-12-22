@@ -224,7 +224,7 @@ final class FirebaseBusinessRepository: BusinessRepositoryProtocol, @unchecked S
         let total = snapshot.documents.reduce(0.0) { acc, doc in
             acc + (doc.data()["rating"] as? Double ?? 0.0)
         }
-        let avg = count > 0 ? ((total / Double(count)) * 10.0).rounded() / 10.0 : 4.5
+        let avg = count > 0 ? ((total / Double(count)) * 10.0).rounded() / 10.0 : 0.0
         try? await bizRef.updateData([
             "reviewsCount": count,
             "rating": avg

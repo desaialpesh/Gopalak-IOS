@@ -457,4 +457,39 @@ final class GopalakBusinessAppTests: XCTestCase {
         XCTAssertNil(DeepLinkParser.businessId(from: "hello world"))
         XCTAssertEqual(DeepLinkParser.businessId(from: "biz_074bee40"), "biz_074bee40")
     }
+
+    func testBusinessZeroReviewDefaultRating() throws {
+        let decoded = try JSONDecoder().decode(Business.self, from: """
+        { "id": "b_new", "name": "New Biz" }
+        """.data(using: .utf8)!)
+        XCTAssertEqual(decoded.rating, 0.0)
+        XCTAssertEqual(decoded.reviewsCount, 0)
+
+        let payload = Business.buildCreatePayload(
+            businessId: "biz_1",
+            ownerId: "u_1",
+            name: "New Biz",
+            category: "Dairy",
+            categoryId: "dairy",
+            subcategory: "Milk",
+            subcategoryId: "milk",
+            description: "Fresh",
+            address: "Road",
+            districtId: "banaskantha",
+            cityId: "deesa",
+            latitude: 0,
+            longitude: 0,
+            phone: "9876543210",
+            whatsapp: "9876543210",
+            timings: BusinessTimings(),
+            priceRange: "",
+            imageIds: [],
+            primaryImageId: "",
+            allowReviews: true,
+            teamMembers: [],
+            customTags: [],
+            updatedAt: 1000
+        )
+        XCTAssertEqual(payload["rating"] as? Double, 0.0)
+    }
 }

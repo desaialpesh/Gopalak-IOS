@@ -38,7 +38,7 @@ struct AddBusinessView: View {
     @State private var feedbackIsError = false
     @State private var allowReviews: Bool = true
     @State private var reviewsCount: Int = 0
-    @State private var rating: Double = 4.5
+    @State private var rating: Double = 0.0
     @State private var teamMembers: [TeamMember] = []
     @State private var newMemberContact: String = ""
     @State private var newMemberRole: String = TeamMember.roleManager
@@ -307,7 +307,11 @@ struct AddBusinessView: View {
                                         Text(L10n.Reviews.manageTitle(languageManager))
                                             .font(AppTypography.fieldLabel)
                                             .foregroundStyle(AppColors.brandPrimary)
-                                        Text(L10n.Reviews.summaryLine(reviewsCount, rating > 0 ? rating : 4.5, languageManager))
+                                        Text(
+                                            reviewsCount > 0
+                                                ? L10n.Reviews.summaryLine(reviewsCount, rating, languageManager)
+                                                : L10n.Reviews.noReviewsYet(languageManager)
+                                        )
                                             .font(AppTypography.caption)
                                             .foregroundStyle(AppColors.textSecondary)
                                     }
