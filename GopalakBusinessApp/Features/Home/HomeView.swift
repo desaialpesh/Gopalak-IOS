@@ -57,6 +57,19 @@ struct HomeView: View {
                 }()
                 notificationRepo.load(for: uid)
             }
+            .onReceive(NotificationCenter.default.publisher(for: .gopalakNotificationsUpdated)) { _ in
+                let uid: String? = {
+                    if case .authenticated(let user) = sessionStore.sessionState { return user.uid }
+                    return nil
+                }()
+                notificationRepo.load(for: uid)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .gopalakNotificationRoute)) { note in
+                if let route = note.object as? String,
+                   let bizId = DeepLinkParser.businessId(from: route) {
+                    sessionStore.pendingDeepLinkBusinessId = bizId
+                }
+            }
             .onChange(of: viewModel.searchQuery) { _, _ in
                 viewModel.applyFilters()
             }
@@ -445,12 +458,24 @@ private struct BusinessCardRow: View {
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .top) {
+                    HStack(alignment: .top, spacing: 6) {
                         Text(business.name)
                             .font(AppTypography.sectionTitle)
                             .foregroundStyle(AppColors.textPrimary)
                             .lineLimit(1)
                         Spacer()
+                        if business.rating > 0 {
+                            HStack(spacing: 3) {
+                                Image(systemName: "star.fill")
+                                    .font(.system(size: 9))
+                                Text(String(format: "%.1f", business.rating))
+                                    .font(.system(size: 10, weight: .bold))
+                            }
+                            .foregroundStyle(AppColors.amberDarkText)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(AppColors.amberContainer))
+                        }
                         if business.isFeatured {
                             Image(systemName: "star.fill")
                                 .font(.system(size: 12))

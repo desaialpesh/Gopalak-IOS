@@ -64,6 +64,39 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         #endif
     }
 
+    func application(
+        _ application: UIApplication,
+        didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+        fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+    ) {
+        NotificationRepository.saveFromUserInfo(userInfo)
+        completionHandler(.newData)
+    }
+
+    // MARK: - UNUserNotificationCenterDelegate
+
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        NotificationRepository.saveFromUserInfo(notification.request.content.userInfo)
+        completionHandler([.banner, .sound, .badge])
+    }
+
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        if let route = NotificationRepository.saveFromUserInfo(response.notification.request.content.userInfo) {
+            DispatchQueue.main.async {
+                NotificationCenter.default.post(name: .gopalakNotificationRoute, object: route)
+            }
+        }
+        completionHandler()
+    }
+
     @MainActor
     private static func syncFcmToken(_ token: String) {
         #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)

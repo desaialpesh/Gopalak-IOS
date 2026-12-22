@@ -182,13 +182,18 @@ struct EditProfileView: View {
         defer { isSaving = false }
 
         if let selectedPhotoImage {
-            let uploaded = (try? await ImageUploadService().uploadImages(
-                [selectedPhotoImage],
-                type: "PROFILE",
-                ownerId: currentUser.uid
-            )) ?? []
-            if let firstId = uploaded.first {
-                currentUser.profilePhoto = firstId
+            do {
+                let uploaded = try await ImageUploadService().uploadImages(
+                    [selectedPhotoImage],
+                    type: "PROFILE",
+                    ownerId: currentUser.uid
+                )
+                if let firstId = uploaded.first {
+                    currentUser.profilePhoto = firstId
+                }
+            } catch {
+                errorMessage = L10n.Common.genericError(languageManager)
+                return
             }
         }
 

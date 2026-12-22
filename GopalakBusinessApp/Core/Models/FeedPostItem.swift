@@ -21,12 +21,7 @@ struct FeedPostItem: Codable, Identifiable, Sendable {
     var status: String
 
     var plainTextContent: String {
-        htmlContent
-            .replacingOccurrences(of: "<br\\s*/?>", with: "\n", options: .regularExpression)
-            .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
-            .replacingOccurrences(of: "&amp;", with: "&")
-            .replacingOccurrences(of: "&nbsp;", with: " ")
-            .trimmingCharacters(in: .whitespacesAndNewlines)
+        RichTextHelper.plainText(from: htmlContent)
     }
 
     var primaryImageURL: URL? {

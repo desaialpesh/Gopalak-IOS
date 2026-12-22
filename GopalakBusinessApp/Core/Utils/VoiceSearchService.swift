@@ -31,12 +31,15 @@ final class VoiceSearchService {
         recognitionRequest = nil
         recognitionTask = nil
         isRecording = false
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
     private func startRecording(onResult: @escaping @MainActor (String) -> Void) {
         SFSpeechRecognizer.requestAuthorization { [weak self] status in
             Task { @MainActor in
                 guard let self, status == .authorized else { return }
+                let micGranted = await AVAudioApplication.requestRecordPermission()
+                guard micGranted else { return }
                 self.beginAudioSession(onResult: onResult)
             }
         }

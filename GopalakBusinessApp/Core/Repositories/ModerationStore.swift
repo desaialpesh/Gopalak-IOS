@@ -9,6 +9,7 @@ enum ReportTargetType: String, Codable, Sendable {
     case post
     case comment
     case business
+    case review
 }
 
 enum BlockedAccountType: String, Codable, Sendable {

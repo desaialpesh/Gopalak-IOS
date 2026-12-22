@@ -77,6 +77,7 @@ final class HomeViewModel {
                 || business.address.lowercased().contains(query)
                 || business.cityId.lowercased().contains(query)
                 || business.searchKeywords.contains { $0.lowercased().contains(query) }
+                || business.customTags.contains { $0.lowercased().contains(query) }
         }
     }
 }

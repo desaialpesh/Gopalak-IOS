@@ -10,7 +10,19 @@ struct PostManagementView: View {
 
     @State private var myPosts: [FeedPostItem] = []
     @State private var isLoading = false
-    @State private var showCreatePost = false
+    @State private var activeSheet: PostSheet? = nil
+
+    private enum PostSheet: Identifiable {
+        case create
+        case edit(FeedPostItem)
+
+        var id: String {
+            switch self {
+            case .create: return "create"
+            case .edit(let post): return "edit_\(post.id)"
+            }
+        }
+    }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -34,19 +46,27 @@ struct PostManagementView: View {
                                     Text(post.authorBusinessName.isEmpty ? L10n.Common.appName(languageManager) : post.authorBusinessName)
                                         .font(AppTypography.sectionTitle)
                                         .foregroundStyle(AppColors.textPrimary)
-                                    Text(post.plainTextContent)
+                                    Text(RichTextHelper.attributedString(from: post.htmlContent))
                                         .font(AppTypography.subheader)
                                         .foregroundStyle(AppColors.textSecondary)
                                         .lineLimit(3)
                                 }
                                 Spacer()
+                                Button {
+                                    activeSheet = .edit(post)
+                                } label: {
+                                    Image(systemName: "pencil")
+                                        .foregroundStyle(AppColors.brandPrimary)
+                                }
+                                .buttonStyle(.borderless)
+
                                 Button(role: .destructive) {
                                     Task { await deletePost(post) }
                                 } label: {
                                     Image(systemName: "trash")
                                         .foregroundStyle(AppColors.logoutRed)
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.borderless)
                             }
                         }
                     }
@@ -61,16 +81,23 @@ struct PostManagementView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    showCreatePost = true
+                    activeSheet = .create
                 } label: {
                     Image(systemName: "plus.circle.fill")
                         .foregroundStyle(AppColors.brandPrimary)
                 }
             }
         }
-        .sheet(isPresented: $showCreatePost) {
-            CreatePostView {
-                Task { await loadMyPosts() }
+        .sheet(item: $activeSheet) { sheet in
+            switch sheet {
+            case .create:
+                CreatePostView {
+                    Task { await loadMyPosts() }
+                }
+            case .edit(let post):
+                CreatePostView(existingPost: post) {
+                    Task { await loadMyPosts() }
+                }
             }
         }
         .task {

@@ -15,7 +15,9 @@ struct ProfileView: View {
     @State private var pendingScannedCode: String? = nil
     @State private var showInvestorDialog = false
     @State private var investorInterestText = ""
-    @State private var myBusiness: Business? = nil
+    @State private var myBusinesses: [Business] = []
+
+    private let businessRepository = FirebaseBusinessRepository()
 
     var body: some View {
         NavigationStack {
@@ -293,70 +295,37 @@ struct ProfileView: View {
             AppCard {
                 VStack(spacing: 14) {
                     if isAuthenticated {
-                        // 1. My Business / Register My Business
-                        NavigationLink {
-                            if let myBusiness {
-                                BusinessDetailView(business: myBusiness)
-                            } else {
-                                AddBusinessView()
-                            }
-                        } label: {
-                            actionRow(
-                                icon: "storefront.fill",
-                                iconColor: AppColors.brandPrimary,
-                                title: myBusiness != nil
-                                    ? L10n.Profile.myBusiness(myBusiness!.name, languageManager)
-                                    : L10n.Owner.registerBusiness(languageManager),
-                                subtitle: myBusiness != nil
-                                    ? L10n.Profile.tapMyBusiness(languageManager)
-                                    : L10n.Profile.registerBusinessDesc(languageManager)
-                            )
-                        }
-                        .buttonStyle(.plain)
-
-                        // 2. Edit Business Details (if business exists)
-                        if let myBusiness {
-                            Divider()
+                        if myBusinesses.isEmpty {
+                            // Register My Business
                             NavigationLink {
-                                AddBusinessView(existingBusiness: myBusiness)
+                                AddBusinessView()
                             } label: {
                                 actionRow(
-                                    icon: "square.and.pencil",
+                                    icon: "storefront.fill",
                                     iconColor: AppColors.brandPrimary,
-                                    title: L10n.Profile.editBusiness(languageManager),
-                                    subtitle: L10n.Profile.editBusinessDesc(languageManager)
+                                    title: L10n.Owner.registerBusiness(languageManager),
+                                    subtitle: L10n.Profile.registerBusinessDesc(languageManager)
                                 )
                             }
                             .buttonStyle(.plain)
-
-                            // 3. Manage Feed Posts & Apply for Loan (only if approved)
-                            if myBusiness.status.caseInsensitiveCompare(Business.statusApproved) == .orderedSame {
-                                Divider()
-                                NavigationLink {
-                                    PostManagementView()
-                                } label: {
-                                    actionRow(
-                                        icon: "rectangle.stack.fill",
-                                        iconColor: AppColors.brandPrimary,
-                                        title: L10n.Profile.managePosts(languageManager),
-                                        subtitle: L10n.Profile.managePostsSub(languageManager)
-                                    )
-                                }
-                                .buttonStyle(.plain)
-
-                                Divider()
-                                Button {
-                                    sendLoanApplicationWhatsApp()
-                                } label: {
-                                    actionRow(
-                                        icon: "indianrupeesign.circle.fill",
-                                        iconColor: AppColors.amberText,
-                                        title: L10n.Profile.applyLoan(languageManager),
-                                        subtitle: L10n.Profile.applyLoanDesc(languageManager)
-                                    )
-                                }
-                                .buttonStyle(.plain)
+                        } else {
+                            ForEach(Array(myBusinesses.enumerated()), id: \.element.id) { idx, biz in
+                                if idx > 0 { Divider() }
+                                businessManagementSection(for: biz, at: idx)
                             }
+
+                            Divider()
+                            NavigationLink {
+                                AddBusinessView()
+                            } label: {
+                                actionRow(
+                                    icon: "plus.circle.fill",
+                                    iconColor: AppColors.brandAccent,
+                                    title: L10n.Owner.registerBusiness(languageManager),
+                                    subtitle: L10n.Profile.registerBusinessDesc(languageManager)
+                                )
+                            }
+                            .buttonStyle(.plain)
                         }
 
                         Divider()
@@ -534,26 +503,136 @@ struct ProfileView: View {
         return false
     }
 
-    private func loadMyBusiness() async {
-        guard case .authenticated(let user) = sessionStore.sessionState else {
-            myBusiness = nil
-            return
-        }
-        #if canImport(FirebaseFirestore)
-        guard FirebaseManager.shared.isConfigured else { return }
-        if let snapshot = try? await Firestore.firestore()
-            .collection(AppConfig.FirestoreCollections.businesses)
-            .whereField("ownerId", isEqualTo: user.uid)
-            .limit(to: 1)
-            .getDocuments(),
-           let doc = snapshot.documents.first,
-           var biz = try? doc.data(as: Business.self) {
-            if biz.id.isEmpty { biz.id = doc.documentID }
-            if biz.status.uppercased() != Business.statusDeleted {
-                myBusiness = biz
+    @ViewBuilder
+    private func businessManagementSection(for biz: Business, at index: Int) -> some View {
+        let userInfo: (uid: String, email: String, phone: String) = {
+            if case .authenticated(let u) = sessionStore.sessionState {
+                return (u.uid, u.email, u.mobileNumber)
+            }
+            return ("", "", "")
+        }()
+        let roleLabel = biz.resolvedRole(
+            uid: userInfo.uid,
+            email: userInfo.email,
+            phone: userInfo.phone,
+            ownerLabel: L10n.Team.roleOwner(languageManager)
+        )
+        let editable = biz.canEdit(uid: userInfo.uid, email: userInfo.email, phone: userInfo.phone)
+        let canModerate = biz.canModerateReviews(uid: userInfo.uid, email: userInfo.email, phone: userInfo.phone)
+        let isApproved = biz.status.caseInsensitiveCompare(Business.statusApproved) == .orderedSame
+
+        NavigationLink {
+            BusinessDetailView(business: biz)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "storefront.fill")
+                    .font(.system(size: 20))
+                    .foregroundStyle(AppColors.brandPrimary)
+                    .frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(L10n.Profile.myBusiness(biz.name, languageManager))
+                            .font(AppTypography.fieldLabel)
+                            .foregroundStyle(AppColors.textPrimary)
+                            .lineLimit(1)
+                        Text(roleLabel)
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(AppColors.brandPrimary)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(AppColors.purpleContainer.opacity(0.6)))
+                    }
+                    Text(L10n.Profile.tapMyBusiness(languageManager))
+                        .font(AppTypography.caption)
+                        .foregroundStyle(AppColors.textSecondary)
+                        .lineLimit(1)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(AppColors.textMuted)
             }
         }
-        #endif
+        .buttonStyle(.plain)
+
+        if editable {
+            Divider()
+            NavigationLink {
+                AddBusinessView(existingBusiness: biz)
+            } label: {
+                actionRow(
+                    icon: "square.and.pencil",
+                    iconColor: AppColors.brandPrimary,
+                    title: L10n.Profile.editBusiness(languageManager),
+                    subtitle: L10n.Profile.editBusinessDesc(languageManager)
+                )
+            }
+            .buttonStyle(.plain)
+        }
+
+        if canModerate {
+            Divider()
+            NavigationLink {
+                ManageReviewsView(business: biz) { allow, count, newRating in
+                    if index < myBusinesses.count {
+                        myBusinesses[index].allowReviews = allow
+                        myBusinesses[index].reviewsCount = count
+                        myBusinesses[index].rating = newRating
+                    }
+                }
+            } label: {
+                let reviewSub = biz.reviewsCount > 0
+                    ? L10n.Reviews.summaryLine(biz.reviewsCount, biz.rating > 0 ? biz.rating : 4.5, languageManager)
+                    : L10n.Reviews.noReviewsYet(languageManager)
+                actionRow(
+                    icon: "star.bubble.fill",
+                    iconColor: AppColors.amberText,
+                    title: L10n.Reviews.manageTitle(languageManager),
+                    subtitle: reviewSub
+                )
+            }
+            .buttonStyle(.plain)
+        }
+
+        if isApproved && editable {
+            Divider()
+            NavigationLink {
+                PostManagementView()
+            } label: {
+                actionRow(
+                    icon: "rectangle.stack.fill",
+                    iconColor: AppColors.brandPrimary,
+                    title: L10n.Profile.managePosts(languageManager),
+                    subtitle: L10n.Profile.managePostsSub(languageManager)
+                )
+            }
+            .buttonStyle(.plain)
+
+            Divider()
+            Button {
+                sendLoanApplicationWhatsApp()
+            } label: {
+                actionRow(
+                    icon: "indianrupeesign.circle.fill",
+                    iconColor: AppColors.amberText,
+                    title: L10n.Profile.applyLoan(languageManager),
+                    subtitle: L10n.Profile.applyLoanDesc(languageManager)
+                )
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func loadMyBusiness() async {
+        guard case .authenticated(let user) = sessionStore.sessionState else {
+            myBusinesses = []
+            return
+        }
+        myBusinesses = await businessRepository.fetchBusinessesForUser(
+            ownerId: user.uid,
+            userEmail: user.email,
+            userPhone: user.mobileNumber
+        )
     }
 
     private func handleScannedQR(_ code: String) {
@@ -563,13 +642,13 @@ struct ProfileView: View {
 
     private func sendLoanApplicationWhatsApp() {
         var lines = ["Hello Dharmesh bhai, I want to apply for a Business Loan through Gopalak Business App.\n"]
-        if let biz = myBusiness {
+        if let biz = myBusinesses.first {
             if !biz.name.isEmpty { lines.append("• Business Name: \(biz.name)") }
             if !biz.cityId.isEmpty { lines.append("• City: \(biz.cityId)") }
         }
         if case .authenticated(let user) = sessionStore.sessionState {
             if !user.fullName.isEmpty { lines.append("• Owner Name: \(user.fullName)") }
-            let contact = !user.mobileNumber.isEmpty ? user.mobileNumber : (myBusiness?.phone ?? "")
+            let contact = !user.mobileNumber.isEmpty ? user.mobileNumber : (myBusinesses.first?.phone ?? "")
             if !contact.isEmpty { lines.append("• Contact: \(contact)") }
         }
         lines.append("\nPlease share the next steps and required documents.")
@@ -583,7 +662,7 @@ struct ProfileView: View {
             if !user.mobileNumber.isEmpty { lines.append("• Contact: \(user.mobileNumber)") }
             if !user.email.isEmpty { lines.append("• Email: \(user.email)") }
         }
-        if let biz = myBusiness, !biz.name.isEmpty {
+        if let biz = myBusinesses.first, !biz.name.isEmpty {
             lines.append("• Current Business: \(biz.name)")
         }
         let trimmed = interestedBusiness.trimmingCharacters(in: .whitespacesAndNewlines)

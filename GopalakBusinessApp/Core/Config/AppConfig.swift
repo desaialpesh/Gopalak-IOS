@@ -10,10 +10,12 @@ enum AppConfig {
         static let comments = "comments"
         static let supportTickets = "support_tickets"
         static let contentReports = "content_reports"
+        static let reviews = "reviews"
     }
 
     enum RealtimeDBNodes {
         static let postStats = "post_stats"
+        static let businessStats = "business_stats"
     }
 
     enum ImageAPI {

@@ -39,7 +39,7 @@ final class ImageUploadService: Sendable {
         }
 
         for (index, img) in images.enumerated() {
-            guard let jpeg = img.jpegData(compressionQuality: 0.75) else { continue }
+            guard let jpeg = ImageCompressor.compress(img) else { continue }
             body.append("--\(boundary)\r\n".data(using: .utf8)!)
             body.append("Content-Disposition: form-data; name=\"images\"; filename=\"image_\(index).jpg\"\r\n".data(using: .utf8)!)
             body.append("Content-Type: image/jpeg\r\n\r\n".data(using: .utf8)!)

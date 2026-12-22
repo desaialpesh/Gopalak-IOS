@@ -10,6 +10,7 @@ enum L10n {
     enum Common {
         static func appName(_ lm: LanguageManager) -> String { tr("app_name", lm) }
         static func ok(_ lm: LanguageManager) -> String { tr("action_ok", lm) }
+        static func save(_ lm: LanguageManager) -> String { tr("btn_save", lm) }
         static func cancel(_ lm: LanguageManager) -> String { tr("action_cancel", lm) }
         static func updateTitle(_ lm: LanguageManager) -> String { tr("update_available_title", lm) }
         static func updateMessage(_ lm: LanguageManager) -> String { tr("update_available_message", lm) }
@@ -135,6 +136,14 @@ enum L10n {
         static func hoursNotSpecified(_ lm: LanguageManager) -> String { tr("detail_hours_na", lm) }
         static func save(_ lm: LanguageManager) -> String { tr("detail_save", lm) }
         static func saved(_ lm: LanguageManager) -> String { tr("detail_saved", lm) }
+        static func managedBy(_ names: String, _ lm: LanguageManager) -> String {
+            String(format: tr("fmt_managed_by", lm), names)
+        }
+        static func viewOnMap(_ lm: LanguageManager) -> String { tr("detail_view_on_map", lm) }
+        static func copyAddress(_ lm: LanguageManager) -> String { tr("detail_copy_address", lm) }
+        static func addressCopied(_ lm: LanguageManager) -> String { tr("detail_address_copied", lm) }
+        static func photosTitle(_ lm: LanguageManager) -> String { tr("detail_photos_title", lm) }
+        static func writeReview(_ lm: LanguageManager) -> String { tr("detail_write_review", lm) }
     }
 
     enum Profile {
@@ -188,6 +197,16 @@ enum L10n {
         static func catOffer(_ lm: LanguageManager) -> String { tr("post_cat_offer", lm) }
         static func catProduct(_ lm: LanguageManager) -> String { tr("post_cat_product", lm) }
         static func catUpdate(_ lm: LanguageManager) -> String { tr("post_cat_update", lm) }
+        static func catAnnouncement(_ lm: LanguageManager) -> String { tr("create_post_intent_announcement", lm) }
+        static func catTimings(_ lm: LanguageManager) -> String { tr("create_post_intent_timings", lm) }
+        static func filterAll(_ lm: LanguageManager) -> String { tr("feed_filter_all", lm) }
+        static func filterOffers(_ lm: LanguageManager) -> String { tr("feed_filter_offers", lm) }
+        static func filterStock(_ lm: LanguageManager) -> String { tr("feed_filter_stock", lm) }
+        static func filterAnnouncements(_ lm: LanguageManager) -> String { tr("feed_filter_announcements", lm) }
+        static func filterTimings(_ lm: LanguageManager) -> String { tr("feed_filter_timings", lm) }
+        static func whatsappOrderToggle(_ lm: LanguageManager) -> String { tr("feed_whatsapp_order_toggle", lm) }
+        static func productTitleRequired(_ lm: LanguageManager) -> String { tr("feed_product_title_required", lm) }
+        static func editPost(_ lm: LanguageManager) -> String { tr("feed_edit_post", lm) }
     }
 
     enum EditProfile {
@@ -313,6 +332,8 @@ enum L10n {
         static func shareQR(_ lm: LanguageManager) -> String { tr("qr_share_btn", lm) }
         static func selectFromGallery(_ lm: LanguageManager) -> String { tr("btn_select_qr_image", lm) }
         static func sharePoster(_ lm: LanguageManager) -> String { tr("qr_poster_share", lm) }
+        static func savedToGallery(_ lm: LanguageManager) -> String { tr("toast_qr_saved_gallery", lm) }
+        static func saveFailed(_ lm: LanguageManager) -> String { tr("toast_qr_save_failed", lm) }
     }
 
     enum Notifications {
@@ -341,6 +362,7 @@ enum L10n {
         static func typePost(_ lm: LanguageManager) -> String { tr("mod_type_post", lm) }
         static func typeComment(_ lm: LanguageManager) -> String { tr("mod_type_comment", lm) }
         static func typeBusiness(_ lm: LanguageManager) -> String { tr("mod_type_business", lm) }
+        static func typeReview(_ lm: LanguageManager) -> String { tr("mod_type_review", lm) }
         static func reportSubmittedTitle(_ lm: LanguageManager) -> String { tr("mod_report_submitted_title", lm) }
         static func reportSubmittedMessage(_ lm: LanguageManager) -> String { tr("mod_report_submitted_message", lm) }
         static func blockedAccountsTitle(_ lm: LanguageManager) -> String { tr("mod_blocked_accounts_title", lm) }
@@ -352,5 +374,81 @@ enum L10n {
         static func unblock(_ lm: LanguageManager) -> String { tr("mod_unblock", lm) }
         static func accountUnblocked(_ lm: LanguageManager) -> String { tr("mod_account_unblocked", lm) }
         static func blockedFooterNote(_ lm: LanguageManager) -> String { tr("mod_blocked_footer_note", lm) }
+    }
+
+    enum Reviews {
+        static func manageTitle(_ lm: LanguageManager) -> String { tr("rev_manage_title", lm) }
+        static func allowReviewsTitle(_ lm: LanguageManager) -> String { tr("rev_allow_reviews_title", lm) }
+        static func emptyManage(_ lm: LanguageManager) -> String { tr("rev_empty_manage", lm) }
+        static func replyTitle(_ lm: LanguageManager) -> String { tr("rev_reply_title", lm) }
+        static func replyHint(_ lm: LanguageManager) -> String { tr("rev_reply_hint", lm) }
+        static func editReply(_ lm: LanguageManager) -> String { tr("rev_edit_reply", lm) }
+        static func removeTitle(_ lm: LanguageManager) -> String { tr("rev_remove_title", lm) }
+        static func removeAction(_ lm: LanguageManager) -> String { tr("rev_remove_action", lm) }
+        static func removeConfirm(_ lm: LanguageManager) -> String { tr("rev_remove_confirm", lm) }
+        static func totalLabel(_ count: Int, _ lm: LanguageManager) -> String {
+            String(format: tr("rev_total_label_fmt", lm), count)
+        }
+        static func statTotal(_ lm: LanguageManager) -> String { tr("rev_stat_total", lm) }
+        static func statNeedsReply(_ lm: LanguageManager) -> String { tr("rev_stat_needs_reply", lm) }
+        static func statReplied(_ lm: LanguageManager) -> String { tr("rev_stat_replied", lm) }
+        static func statFiveStar(_ lm: LanguageManager) -> String { tr("rev_stat_five_star", lm) }
+        static func searchHint(_ lm: LanguageManager) -> String { tr("rev_search_hint", lm) }
+        static func filterAll(_ lm: LanguageManager) -> String { tr("rev_filter_all", lm) }
+        static func filterReplied(_ lm: LanguageManager) -> String { tr("rev_filter_replied", lm) }
+        static func filterFiveStar(_ lm: LanguageManager) -> String { tr("rev_filter_five_star", lm) }
+        static func filterLow(_ lm: LanguageManager) -> String { tr("rev_filter_low", lm) }
+        static func sortNewest(_ lm: LanguageManager) -> String { tr("rev_sort_newest", lm) }
+        static func sortOldest(_ lm: LanguageManager) -> String { tr("rev_sort_oldest", lm) }
+        static func sortHighest(_ lm: LanguageManager) -> String { tr("rev_sort_highest", lm) }
+        static func sortLowest(_ lm: LanguageManager) -> String { tr("rev_sort_lowest", lm) }
+        static func sortNeedsReply(_ lm: LanguageManager) -> String { tr("rev_sort_needs_reply", lm) }
+        static func ownerReplyFormat(_ reply: String, _ lm: LanguageManager) -> String {
+            String(format: tr("rev_owner_reply_fmt", lm), reply)
+        }
+        static func toastEnabled(_ lm: LanguageManager) -> String { tr("rev_toast_enabled", lm) }
+        static func toastDisabled(_ lm: LanguageManager) -> String { tr("rev_toast_disabled", lm) }
+        static func sectionTitle(_ lm: LanguageManager) -> String { tr("rev_section_title", lm) }
+        static func countLabel(_ count: Int, _ lm: LanguageManager) -> String {
+            String(format: tr("rev_count_label_fmt", lm), count)
+        }
+        static func ratePrompt(_ lm: LanguageManager) -> String { tr("rev_rate_prompt", lm) }
+        static func commentHint(_ lm: LanguageManager) -> String { tr("rev_comment_hint", lm) }
+        static func submitBtn(_ lm: LanguageManager) -> String { tr("rev_submit_btn", lm) }
+        static func emptyCustomer(_ lm: LanguageManager) -> String { tr("rev_empty_customer", lm) }
+        static func commentRequired(_ lm: LanguageManager) -> String { tr("rev_comment_required", lm) }
+        static func toastSubmitted(_ lm: LanguageManager) -> String { tr("rev_toast_submitted", lm) }
+        static func summaryLine(_ count: Int, _ rating: Double, _ lm: LanguageManager) -> String {
+            String(format: tr("rev_summary_line_fmt", lm), count, rating)
+        }
+        static func noReviewsYet(_ lm: LanguageManager) -> String { tr("rev_no_reviews_yet", lm) }
+    }
+
+    enum Timings {
+        static func sectionTitle(_ lm: LanguageManager) -> String { tr("label_office_store_timings", lm) }
+        static func monFri(_ lm: LanguageManager) -> String { tr("day_mon_fri", lm) }
+        static func saturday(_ lm: LanguageManager) -> String { tr("day_saturday", lm) }
+        static func sunday(_ lm: LanguageManager) -> String { tr("day_sunday", lm) }
+        static func closed(_ lm: LanguageManager) -> String { tr("label_closed", lm) }
+    }
+
+    enum Team {
+        static func sectionTitle(_ lm: LanguageManager) -> String { tr("title_team_member_access", lm) }
+        static func subtitle(_ lm: LanguageManager) -> String { tr("sub_team_member_access", lm) }
+        static func empty(_ lm: LanguageManager) -> String { tr("empty_team_members", lm) }
+        static func contactHint(_ lm: LanguageManager) -> String { tr("hint_team_member_contact", lm) }
+        static func roleHint(_ lm: LanguageManager) -> String { tr("hint_team_member_role", lm) }
+        static func contactRequired(_ lm: LanguageManager) -> String { tr("err_team_contact_required", lm) }
+        static func memberExists(_ lm: LanguageManager) -> String { tr("err_team_member_exists", lm) }
+        static func addMember(_ lm: LanguageManager) -> String { tr("btn_add_member", lm) }
+        static func roleOwner(_ lm: LanguageManager) -> String { tr("role_owner", lm) }
+    }
+
+    enum Tags {
+        static func sectionTitle(_ lm: LanguageManager) -> String { tr("title_specialties_tags", lm) }
+        static func subtitle(_ lm: LanguageManager) -> String { tr("sub_specialties_tags", lm) }
+        static func inputHint(_ lm: LanguageManager) -> String { tr("hint_add_specialty_tag", lm) }
+        static func addBtn(_ lm: LanguageManager) -> String { tr("btn_add_tag", lm) }
+        static func maxReached(_ lm: LanguageManager) -> String { tr("toast_max_tags_reached", lm) }
     }
 }

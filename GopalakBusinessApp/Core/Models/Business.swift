@@ -32,6 +32,12 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
     var searchKeywords: [String]
     var imageIds: [String]
     var primaryImageId: String
+    var timings: BusinessTimings?
+    var teamMembers: [TeamMember]
+    var memberContacts: [String]
+    var customTags: [String]
+    var allowReviews: Bool
+    var reviewsCount: Int
 
     var hasValidCoordinates: Bool {
         latitude != 0.0 && longitude != 0.0
@@ -42,6 +48,50 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         let start = CLLocation(latitude: userLat, longitude: userLng)
         let end = CLLocation(latitude: latitude, longitude: longitude)
         return start.distance(from: end) / 1000.0
+    }
+
+    func isOwned(by uid: String) -> Bool {
+        !uid.isEmpty && ownerId == uid
+    }
+
+    func resolvedRole(uid: String, email: String, phone: String, ownerLabel: String = "Owner") -> String {
+        if isOwned(by: uid) { return ownerLabel }
+        let normEmail = TeamMember.normalizeContact(email)
+        let normPhone = TeamMember.normalizeContact(phone)
+        for member in teamMembers {
+            let mc = TeamMember.normalizeContact(member.contact)
+            if (!normEmail.isEmpty && normEmail == mc) || (!normPhone.isEmpty && normPhone == mc) {
+                return member.role
+            }
+        }
+        return TeamMember.roleViewer
+    }
+
+    func canEdit(uid: String, email: String, phone: String) -> Bool {
+        if isOwned(by: uid) { return true }
+        let normEmail = TeamMember.normalizeContact(email)
+        let normPhone = TeamMember.normalizeContact(phone)
+        for member in teamMembers {
+            let mc = TeamMember.normalizeContact(member.contact)
+            if (!normEmail.isEmpty && normEmail == mc) || (!normPhone.isEmpty && normPhone == mc) {
+                return member.role.caseInsensitiveCompare(TeamMember.roleManager) == .orderedSame
+                    || member.role.caseInsensitiveCompare(TeamMember.roleEditor) == .orderedSame
+            }
+        }
+        return false
+    }
+
+    func canModerateReviews(uid: String, email: String, phone: String) -> Bool {
+        if isOwned(by: uid) { return true }
+        let normEmail = TeamMember.normalizeContact(email)
+        let normPhone = TeamMember.normalizeContact(phone)
+        for member in teamMembers {
+            let mc = TeamMember.normalizeContact(member.contact)
+            if (!normEmail.isEmpty && normEmail == mc) || (!normPhone.isEmpty && normPhone == mc) {
+                return member.role.caseInsensitiveCompare(TeamMember.roleManager) == .orderedSame
+            }
+        }
+        return false
     }
 
     init(from decoder: Decoder) throws {
@@ -70,5 +120,11 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         searchKeywords = try c.decodeIfPresent([String].self, forKey: .searchKeywords) ?? []
         imageIds = try c.decodeIfPresent([String].self, forKey: .imageIds) ?? []
         primaryImageId = try c.decodeIfPresent(String.self, forKey: .primaryImageId) ?? ""
+        timings = try c.decodeIfPresent(BusinessTimings.self, forKey: .timings)
+        teamMembers = try c.decodeIfPresent([TeamMember].self, forKey: .teamMembers) ?? []
+        memberContacts = try c.decodeIfPresent([String].self, forKey: .memberContacts) ?? []
+        customTags = try c.decodeIfPresent([String].self, forKey: .customTags) ?? []
+        allowReviews = try c.decodeIfPresent(Bool.self, forKey: .allowReviews) ?? true
+        reviewsCount = try c.decodeIfPresent(Int.self, forKey: .reviewsCount) ?? 0
     }
 }

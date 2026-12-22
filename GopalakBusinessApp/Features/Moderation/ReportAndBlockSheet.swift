@@ -177,6 +177,8 @@ struct ReportAndBlockSheet: View {
             typeLabel = L10n.Moderation.typeComment(languageManager)
         case .business:
             typeLabel = L10n.Moderation.typeBusiness(languageManager)
+        case .review:
+            typeLabel = L10n.Moderation.typeReview(languageManager)
         }
         return "\(target.displayName) • \(typeLabel)"
     }

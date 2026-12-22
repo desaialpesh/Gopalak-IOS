@@ -6,10 +6,12 @@ import CoreImage
 struct QRScannerView: View {
     @Environment(LanguageManager.self) private var languageManager
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
 
     @State private var scannedCode: String? = nil
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var errorMessage: String? = nil
+    @State private var cameraAuthStatus: AVAuthorizationStatus = AVCaptureDevice.authorizationStatus(for: .video)
 
     let onCodeScanned: (String) -> Void
 
@@ -30,10 +32,40 @@ struct QRScannerView: View {
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(AppColors.bgApp)
-                    } else {
+                    } else if cameraAuthStatus == .denied || cameraAuthStatus == .restricted {
+                        VStack(spacing: 14) {
+                            Image(systemName: "camera.fill")
+                                .font(.system(size: 48))
+                                .foregroundStyle(AppColors.textMuted)
+                            Text(L10n.QR.scannerSubtitle(languageManager))
+                                .font(AppTypography.subheader)
+                                .foregroundStyle(AppColors.textSecondary)
+                                .multilineTextAlignment(.center)
+                                .padding(.horizontal, 32)
+                            Button {
+                                if let url = URL(string: UIApplication.openSettingsURLString) {
+                                    openURL(url)
+                                }
+                            } label: {
+                                Text("Open Settings")
+                                    .font(AppTypography.buttonSecondary)
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 20)
+                                    .padding(.vertical, 10)
+                                    .background(Capsule().fill(AppColors.brandPrimary))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(AppColors.bgApp)
+                    } else if cameraAuthStatus == .authorized {
                         QRCameraPreview { code in
                             handleCode(code)
                         }
+                    } else {
+                        ProgressView()
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(AppColors.bgApp)
                     }
                 }
 
@@ -61,6 +93,12 @@ struct QRScannerView: View {
             }
             .navigationTitle(L10n.QR.scannerTitle(languageManager))
             .navigationBarTitleDisplayMode(.inline)
+            .task {
+                if cameraAuthStatus == .notDetermined {
+                    let granted = await AVCaptureDevice.requestAccess(for: .video)
+                    cameraAuthStatus = granted ? .authorized : .denied
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L10n.Common.cancel(languageManager)) { dismiss() }

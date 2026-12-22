@@ -12,8 +12,16 @@ struct FeedView: View {
 
     @State private var posts: [FeedPostItem] = []
     @State private var likedPostIds: Set<String> = []
+    @State private var viewedPostIds: Set<String> = []
+    @State private var selectedFilter: FeedFilter = .all
     @State private var isLoading = false
+
+    private enum FeedFilter: String, CaseIterable, Identifiable {
+        case all, offer, stock, announcement, timings
+        var id: String { rawValue }
+    }
     @State private var activeSheet: FeedSheet? = nil
+    @State private var fullScreenImageURL: URL? = nil
     @State private var showReportSubmittedAlert = false
 
     private enum FeedSheet: Identifiable {
@@ -33,7 +41,24 @@ struct FeedView: View {
     }
 
     private var visiblePosts: [FeedPostItem] {
-        posts.filter { !moderationStore.isBlocked(userId: $0.authorOwnerId, businessId: $0.authorBusinessId) }
+        posts.filter { post in
+            guard !moderationStore.isBlocked(userId: post.authorOwnerId, businessId: post.authorBusinessId) else {
+                return false
+            }
+            let cat = post.postCategory.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            switch selectedFilter {
+            case .all:
+                return true
+            case .offer:
+                return cat == "offer" || cat == "offers"
+            case .stock:
+                return cat == "stock" || cat == "product" || cat == "new_stock" || cat == "arrival"
+            case .announcement:
+                return cat == "announcement" || cat == "update" || cat == "announcements"
+            case .timings:
+                return cat == "timings" || cat == "timing"
+            }
+        }
     }
 
     private func isOwnPost(_ post: FeedPostItem) -> Bool {
@@ -47,6 +72,8 @@ struct FeedView: View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 12) {
+                    filterChipsBar
+
                     if isLoading {
                         ProgressView()
                             .padding(.vertical, 40)
@@ -130,7 +157,7 @@ struct FeedView: View {
                                         }
 
                                         if !post.plainTextContent.isEmpty {
-                                            Text(post.plainTextContent)
+                                            Text(RichTextHelper.attributedString(from: post.htmlContent))
                                                 .font(AppTypography.bodyInput)
                                                 .foregroundStyle(AppColors.textSecondary)
                                         }
@@ -148,7 +175,9 @@ struct FeedView: View {
                                                         }
                                                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                                                         .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                                        .allowsHitTesting(false)
+                                                        .onTapGesture {
+                                                            fullScreenImageURL = imgURL
+                                                        }
                                                 }
                                             }
                                         }
@@ -195,6 +224,12 @@ struct FeedView: View {
                                                 Image(systemName: "square.and.arrow.up")
                                                     .foregroundStyle(AppColors.textMuted)
                                             }
+                                            .simultaneousGesture(TapGesture().onEnded {
+                                                if let idx = posts.firstIndex(where: { $0.id == post.id }) {
+                                                    posts[idx].sharesCount += 1
+                                                }
+                                                FeedStatsService.incrementShare(postId: post.id)
+                                            })
 
                                             if !isOwnPost(post) {
                                                 Button {
@@ -219,6 +254,15 @@ struct FeedView: View {
                                         .font(AppTypography.subheader)
                                     }
                                     .frame(maxWidth: .infinity, alignment: .leading)
+                                }
+                                .onAppear {
+                                    if !viewedPostIds.contains(post.id) {
+                                        viewedPostIds.insert(post.id)
+                                        if let idx = posts.firstIndex(where: { $0.id == post.id }) {
+                                            posts[idx].viewsCount += 1
+                                        }
+                                        FeedStatsService.incrementView(postId: post.id)
+                                    }
                                 }
                             }
                         }
@@ -254,6 +298,7 @@ struct FeedView: View {
                         if let idx = posts.firstIndex(where: { $0.id == post.id }) {
                             posts[idx].commentsCount += 1
                         }
+                        FeedStatsService.incrementComment(postId: post.id)
                     }
                 case .stats(let post):
                     PostStatsSheetView(post: post)
@@ -261,6 +306,14 @@ struct FeedView: View {
                     ReportAndBlockSheet(target: target) { _ in
                         showReportSubmittedAlert = true
                     }
+                }
+            }
+            .fullScreenCover(isPresented: Binding(
+                get: { fullScreenImageURL != nil },
+                set: { if !$0 { fullScreenImageURL = nil } }
+            )) {
+                if let url = fullScreenImageURL {
+                    FullScreenImageViewer(urls: [url], initialIndex: 0)
                 }
             }
             .alert(L10n.Moderation.reportSubmittedTitle(languageManager), isPresented: $showReportSubmittedAlert) {
@@ -276,6 +329,38 @@ struct FeedView: View {
                     await loadPosts()
                 }
             }
+        }
+    }
+
+    private var filterChipsBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(FeedFilter.allCases) { filter in
+                    let isSelected = selectedFilter == filter
+                    Button {
+                        selectedFilter = filter
+                    } label: {
+                        Text(filterLabel(filter))
+                            .font(AppTypography.badge)
+                            .foregroundStyle(isSelected ? .white : AppColors.textSecondary)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
+                            .background(Capsule().fill(isSelected ? AppColors.brandPrimary : Color.white))
+                            .overlay(Capsule().stroke(isSelected ? AppColors.brandPrimary : AppColors.borderLight, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func filterLabel(_ filter: FeedFilter) -> String {
+        switch filter {
+        case .all: return L10n.Feed.filterAll(languageManager)
+        case .offer: return L10n.Feed.filterOffers(languageManager)
+        case .stock: return L10n.Feed.filterStock(languageManager)
+        case .announcement: return L10n.Feed.filterAnnouncements(languageManager)
+        case .timings: return L10n.Feed.filterTimings(languageManager)
         }
     }
 
@@ -322,6 +407,7 @@ struct FeedView: View {
             }
             try? await likeRef.delete()
             try? await postRef.updateData(["likesCount": FieldValue.increment(Int64(-1))])
+            FeedStatsService.incrementLike(postId: post.id, delta: -1)
         } else {
             likedPostIds.insert(post.id)
             if let idx = posts.firstIndex(where: { $0.id == post.id }) {
@@ -329,6 +415,7 @@ struct FeedView: View {
             }
             try? await likeRef.setData(["uid": user.uid, "timestamp": Int64(Date().timeIntervalSince1970 * 1000)])
             try? await postRef.updateData(["likesCount": FieldValue.increment(Int64(1))])
+            FeedStatsService.incrementLike(postId: post.id, delta: 1)
         }
         #endif
     }

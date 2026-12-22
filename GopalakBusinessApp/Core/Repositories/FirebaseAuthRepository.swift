@@ -192,6 +192,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         ], forDocument: db.collection(AppConfig.FirestoreCollections.users).document(uid), merge: true)
 
         try await batch.commit()
+        try await fbUser.delete()
         logout()
         #else
         throw AuthError.serviceUnavailable

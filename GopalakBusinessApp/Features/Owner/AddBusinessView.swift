@@ -19,7 +19,7 @@ struct AddBusinessView: View {
     @State private var selectedCityId: String = GujaratLocationRepository.defaultCityId
     @State private var phone: String = ""
     @State private var whatsapp: String = ""
-    @State private var hours: String = ""
+    @State private var timings = BusinessTimings()
     @State private var priceRange: String = ""
     @State private var descriptionText: String = ""
 
@@ -29,9 +29,23 @@ struct AddBusinessView: View {
 
     @State private var selectedPhotoItems: [PhotosPickerItem] = []
     @State private var selectedImages: [UIImage] = []
+    @State private var existingImageIds: [String] = []
+    @State private var primaryImageId: String = ""
+    @State private var selectedCoverNewIndex: Int? = nil
 
     @State private var isSubmitting = false
     @State private var feedbackMessage: String? = nil
+    @State private var feedbackIsError = false
+    @State private var allowReviews: Bool = true
+    @State private var reviewsCount: Int = 0
+    @State private var rating: Double = 4.5
+    @State private var teamMembers: [TeamMember] = []
+    @State private var newMemberContact: String = ""
+    @State private var newMemberRole: String = TeamMember.roleManager
+    @State private var teamError: String? = nil
+    @State private var customTags: [String] = []
+    @State private var newTagText: String = ""
+    @State private var tagError: String? = nil
 
     var existingBusiness: Business? = nil
 
@@ -122,16 +136,18 @@ struct AddBusinessView: View {
                         showLocationPicker = true
                     }
 
-                    // Photo Picker
+                    // Photo Picker & Gallery Management
+                    let totalPhotoCount = existingImageIds.count + selectedImages.count
+                    let remainingPhotoSlots = max(1, 10 - existingImageIds.count)
                     PhotosPicker(
                         selection: $selectedPhotoItems,
-                        maxSelectionCount: 5,
+                        maxSelectionCount: remainingPhotoSlots,
                         matching: .images
                     ) {
                         Label(
-                            selectedImages.isEmpty
+                            totalPhotoCount == 0
                             ? L10n.Owner.addPhotos(languageManager)
-                            : "\(L10n.Owner.addPhotos(languageManager)) (\(selectedImages.count))",
+                            : "\(L10n.Owner.addPhotos(languageManager)) (\(totalPhotoCount)/10)",
                             systemImage: "photo.on.rectangle.angled"
                         )
                         .font(AppTypography.buttonSecondary)
@@ -140,20 +156,182 @@ struct AddBusinessView: View {
                         .frame(height: 44)
                         .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.purpleContainer.opacity(0.5)))
                     }
+                    .disabled(totalPhotoCount >= 10)
+                    .opacity(totalPhotoCount >= 10 ? 0.5 : 1)
                     .onChange(of: selectedPhotoItems) { _, newItems in
                         Task { await loadSelectedPhotos(newItems) }
                     }
 
+                    if !existingImageIds.isEmpty || !selectedImages.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 10) {
+                                if let existing = existingBusiness {
+                                    ForEach(existingImageIds, id: \.self) { imgId in
+                                        let isCover = selectedCoverNewIndex == nil && (primaryImageId == imgId || (primaryImageId.isEmpty && existingImageIds.first == imgId))
+                                        ZStack(alignment: .topTrailing) {
+                                            ZStack(alignment: .bottomLeading) {
+                                                AsyncImage(url: ImageUrlProvider.businessImageURL(businessId: existing.id, imageId: imgId)) { phase in
+                                                    switch phase {
+                                                    case .success(let img):
+                                                        img.resizable().scaledToFill()
+                                                    default:
+                                                        AppColors.inputBackground
+                                                    }
+                                                }
+                                                .frame(width: 76, height: 76)
+                                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                                .overlay(
+                                                    RoundedRectangle(cornerRadius: 10)
+                                                        .stroke(isCover ? AppColors.brandPrimary : AppColors.inputBorder, lineWidth: isCover ? 2 : 1)
+                                                )
+
+                                                if isCover {
+                                                    Text("Cover")
+                                                        .font(.system(size: 9, weight: .bold))
+                                                        .foregroundStyle(.white)
+                                                        .padding(.horizontal, 6)
+                                                        .padding(.vertical, 2)
+                                                        .background(Capsule().fill(AppColors.brandPrimary))
+                                                        .padding(4)
+                                                }
+                                            }
+                                            .contentShape(Rectangle())
+                                            .onTapGesture {
+                                                primaryImageId = imgId
+                                                selectedCoverNewIndex = nil
+                                            }
+
+                                            Button {
+                                                existingImageIds.removeAll { $0 == imgId }
+                                                if primaryImageId == imgId {
+                                                    primaryImageId = existingImageIds.first ?? ""
+                                                }
+                                            } label: {
+                                                Image(systemName: "xmark.circle.fill")
+                                                    .font(.system(size: 18))
+                                                    .foregroundStyle(.white, Color.black.opacity(0.65))
+                                            }
+                                            .buttonStyle(.plain)
+                                            .offset(x: 4, y: -4)
+                                        }
+                                        .padding(.top, 4)
+                                        .padding(.trailing, 4)
+                                    }
+                                }
+
+                                ForEach(Array(selectedImages.enumerated()), id: \.offset) { idx, image in
+                                    let isNewCover = selectedCoverNewIndex == idx || (selectedCoverNewIndex == nil && existingImageIds.isEmpty && idx == 0)
+                                    ZStack(alignment: .topTrailing) {
+                                        ZStack(alignment: .bottomLeading) {
+                                            Image(uiImage: image)
+                                                .resizable()
+                                                .scaledToFill()
+                                                .frame(width: 76, height: 76)
+                                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                                .overlay(
+                                                    RoundedRectangle(cornerRadius: 10)
+                                                        .stroke(isNewCover ? AppColors.brandPrimary : AppColors.inputBorder, lineWidth: isNewCover ? 2 : 1)
+                                                )
+
+                                            if isNewCover {
+                                                Text("Cover")
+                                                    .font(.system(size: 9, weight: .bold))
+                                                    .foregroundStyle(.white)
+                                                    .padding(.horizontal, 6)
+                                                    .padding(.vertical, 2)
+                                                    .background(Capsule().fill(AppColors.brandPrimary))
+                                                    .padding(4)
+                                            }
+                                        }
+                                        .contentShape(Rectangle())
+                                        .onTapGesture {
+                                            selectedCoverNewIndex = idx
+                                            primaryImageId = ""
+                                        }
+
+                                        Button {
+                                            selectedImages.remove(at: idx)
+                                            if let coverIdx = selectedCoverNewIndex {
+                                                if coverIdx == idx {
+                                                    selectedCoverNewIndex = nil
+                                                } else if coverIdx > idx {
+                                                    selectedCoverNewIndex = coverIdx - 1
+                                                }
+                                            }
+                                            if idx < selectedPhotoItems.count {
+                                                selectedPhotoItems.remove(at: idx)
+                                            }
+                                        } label: {
+                                            Image(systemName: "xmark.circle.fill")
+                                                .font(.system(size: 18))
+                                                .foregroundStyle(.white, Color.black.opacity(0.65))
+                                        }
+                                        .buttonStyle(.plain)
+                                        .offset(x: 4, y: -4)
+                                    }
+                                    .padding(.top, 4)
+                                    .padding(.trailing, 4)
+                                }
+                            }
+                        }
+                    }
+
                     AppTextField(text: $phone, placeholder: L10n.Owner.phone(languageManager), leadingSystemImage: "phone", keyboardType: .phonePad)
                     AppTextField(text: $whatsapp, placeholder: L10n.Owner.whatsapp(languageManager), leadingSystemImage: "message", keyboardType: .phonePad)
-                    AppTextField(text: $hours, placeholder: L10n.Owner.hours(languageManager), leadingSystemImage: "clock")
+                    timingsSection
                     AppTextField(text: $priceRange, placeholder: L10n.Owner.priceRange(languageManager), leadingSystemImage: "indianrupeesign")
-                    AppTextField(text: $descriptionText, placeholder: L10n.Owner.description(languageManager), leadingSystemImage: "text.alignleft")
+                    RichTextEditorView(
+                        text: $descriptionText,
+                        placeholder: L10n.Owner.description(languageManager),
+                        minHeight: 110
+                    )
+
+                    VStack(alignment: .leading, spacing: 10) {
+                        Toggle(isOn: $allowReviews) {
+                            Text(L10n.Reviews.allowReviewsTitle(languageManager))
+                                .font(AppTypography.fieldLabel)
+                                .foregroundStyle(AppColors.textPrimary)
+                        }
+                        .tint(AppColors.brandPrimary)
+
+                        if let existing = existingBusiness {
+                            NavigationLink {
+                                ManageReviewsView(business: existing) { allow, count, newRating in
+                                    allowReviews = allow
+                                    reviewsCount = count
+                                    rating = newRating
+                                }
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(L10n.Reviews.manageTitle(languageManager))
+                                            .font(AppTypography.fieldLabel)
+                                            .foregroundStyle(AppColors.brandPrimary)
+                                        Text(L10n.Reviews.summaryLine(reviewsCount, rating > 0 ? rating : 4.5, languageManager))
+                                            .font(AppTypography.caption)
+                                            .foregroundStyle(AppColors.textSecondary)
+                                    }
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(AppColors.textMuted)
+                                }
+                                .padding(12)
+                                .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.purpleContainer.opacity(0.35)))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.vertical, 4)
+
+                    teamAccessSection
+
+                    customTagsSection
 
                     if let feedbackMessage {
                         Text(feedbackMessage)
                             .font(AppTypography.subheader)
-                            .foregroundStyle(AppColors.verifiedGreen)
+                            .foregroundStyle(feedbackIsError ? AppColors.error : AppColors.verifiedGreen)
                     }
 
                     PrimaryButton(
@@ -190,9 +368,16 @@ struct AddBusinessView: View {
                 selectedCityId = existing.cityId.isEmpty ? selectedCityId : existing.cityId
                 phone = existing.phone
                 whatsapp = existing.whatsapp
-                hours = existing.hours
+                timings = existing.timings ?? BusinessTimings()
                 priceRange = existing.priceRange
                 descriptionText = existing.description
+                allowReviews = existing.allowReviews
+                reviewsCount = existing.reviewsCount
+                rating = existing.rating
+                teamMembers = existing.teamMembers
+                customTags = existing.customTags
+                existingImageIds = existing.imageIds
+                primaryImageId = existing.primaryImageId
                 latitude = existing.latitude
                 longitude = existing.longitude
             }
@@ -211,11 +396,335 @@ struct AddBusinessView: View {
             }
         }
         selectedImages = loaded
+        if let coverIdx = selectedCoverNewIndex, !loaded.indices.contains(coverIdx) {
+            selectedCoverNewIndex = nil
+        }
+    }
+
+    private var timingsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(L10n.Timings.sectionTitle(languageManager), systemImage: "clock")
+                .font(AppTypography.fieldLabel)
+                .foregroundStyle(AppColors.textPrimary)
+
+            timingRow(
+                label: L10n.Timings.monFri(languageManager),
+                isClosed: $timings.monFriClosed,
+                startTime: $timings.monFriStart,
+                endTime: $timings.monFriEnd,
+                defaultStart: "9:00 AM",
+                defaultEnd: "7:00 PM"
+            )
+            timingRow(
+                label: L10n.Timings.saturday(languageManager),
+                isClosed: $timings.satClosed,
+                startTime: $timings.satStart,
+                endTime: $timings.satEnd,
+                defaultStart: "9:30 AM",
+                defaultEnd: "2:00 PM"
+            )
+            timingRow(
+                label: L10n.Timings.sunday(languageManager),
+                isClosed: $timings.sunClosed,
+                startTime: $timings.sunStart,
+                endTime: $timings.sunEnd,
+                defaultStart: "10:00 AM",
+                defaultEnd: "2:00 PM"
+            )
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.inputBackground))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(AppColors.inputBorder, lineWidth: 1))
+    }
+
+    private func timingRow(
+        label: String,
+        isClosed: Binding<Bool>,
+        startTime: Binding<String>,
+        endTime: Binding<String>,
+        defaultStart: String,
+        defaultEnd: String
+    ) -> some View {
+        let isOpen = Binding<Bool>(
+            get: { !isClosed.wrappedValue },
+            set: { isClosed.wrappedValue = !$0 }
+        )
+        let startDate = Binding<Date>(
+            get: { BusinessTimings.date(from: startTime.wrappedValue, fallback: defaultStart) },
+            set: { startTime.wrappedValue = BusinessTimings.string(from: $0) }
+        )
+        let endDate = Binding<Date>(
+            get: { BusinessTimings.date(from: endTime.wrappedValue, fallback: defaultEnd) },
+            set: { endTime.wrappedValue = BusinessTimings.string(from: $0) }
+        )
+
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(label)
+                    .font(AppTypography.fieldLabel)
+                    .foregroundStyle(AppColors.textPrimary)
+                Spacer()
+                if isClosed.wrappedValue {
+                    Text(L10n.Timings.closed(languageManager))
+                        .font(AppTypography.badge)
+                        .foregroundStyle(AppColors.textSecondary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(AppColors.borderLight))
+                }
+                Toggle("", isOn: isOpen)
+                    .labelsHidden()
+                    .tint(AppColors.brandPrimary)
+            }
+
+            if !isClosed.wrappedValue {
+                HStack(spacing: 8) {
+                    DatePicker("", selection: startDate, displayedComponents: .hourAndMinute)
+                        .labelsHidden()
+                    Text("–")
+                        .foregroundStyle(AppColors.textSecondary)
+                    DatePicker("", selection: endDate, displayedComponents: .hourAndMinute)
+                        .labelsHidden()
+                    Spacer()
+                }
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var teamAccessSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(L10n.Team.sectionTitle(languageManager), systemImage: "person.2.fill")
+                .font(AppTypography.fieldLabel)
+                .foregroundStyle(AppColors.textPrimary)
+
+            Text(L10n.Team.subtitle(languageManager))
+                .font(AppTypography.caption)
+                .foregroundStyle(AppColors.textSecondary)
+
+            HStack(spacing: 8) {
+                TextField(
+                    "",
+                    text: $newMemberContact,
+                    prompt: Text(L10n.Team.contactHint(languageManager)).foregroundStyle(AppColors.textMuted)
+                )
+                .font(AppTypography.bodyInput)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .padding(.horizontal, 10)
+                .padding(.vertical, 9)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color.white))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(AppColors.inputBorder, lineWidth: 1))
+
+                Picker(L10n.Team.roleHint(languageManager), selection: $newMemberRole) {
+                    ForEach(TeamMember.allRoles, id: \.self) { role in
+                        Text(role).tag(role)
+                    }
+                }
+                .pickerStyle(.menu)
+                .tint(AppColors.brandPrimary)
+            }
+
+            if let teamError {
+                Text(teamError)
+                    .font(AppTypography.caption)
+                    .foregroundStyle(AppColors.error)
+            }
+
+            Button {
+                addTeamMember()
+            } label: {
+                Text(L10n.Team.addMember(languageManager))
+                    .font(AppTypography.badge)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.brandPrimary))
+            }
+            .buttonStyle(.plain)
+
+            if teamMembers.isEmpty {
+                Text(L10n.Team.empty(languageManager))
+                    .font(AppTypography.caption)
+                    .foregroundStyle(AppColors.textMuted)
+            } else {
+                VStack(spacing: 8) {
+                    ForEach(Array(teamMembers.enumerated()), id: \.element.id) { index, member in
+                        HStack(spacing: 10) {
+                            Text(member.initials)
+                                .font(AppTypography.badge)
+                                .foregroundStyle(index % 2 == 0 ? AppColors.verifiedGreen : AppColors.amberDarkText)
+                                .frame(width: 32, height: 32)
+                                .background(
+                                    Circle().fill(index % 2 == 0 ? AppColors.tealContainer : AppColors.amberSurfaceLight)
+                                )
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(member.displayLabel)
+                                    .font(AppTypography.fieldLabel)
+                                    .foregroundStyle(AppColors.textPrimary)
+                                    .lineLimit(1)
+                                if !member.name.isEmpty {
+                                    Text(member.contact)
+                                        .font(AppTypography.caption)
+                                        .foregroundStyle(AppColors.textSecondary)
+                                }
+                            }
+
+                            Spacer()
+
+                            Menu {
+                                ForEach(TeamMember.allRoles, id: \.self) { role in
+                                    Button(role) {
+                                        teamMembers[index].role = role
+                                    }
+                                }
+                            } label: {
+                                Text(member.role)
+                                    .font(AppTypography.badge)
+                                    .foregroundStyle(AppColors.brandPrimary)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
+                                    .background(Capsule().fill(AppColors.purpleContainer.opacity(0.6)))
+                            }
+
+                            Button {
+                                teamMembers.remove(at: index)
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(AppColors.textMuted)
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                        .padding(8)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Color.white))
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.inputBackground))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(AppColors.inputBorder, lineWidth: 1))
+    }
+
+    private func addTeamMember() {
+        teamError = nil
+        let trimmed = newMemberContact.trimmingCharacters(in: .whitespacesAndNewlines)
+        let normalized = TeamMember.normalizeContact(trimmed)
+        guard !normalized.isEmpty else {
+            teamError = L10n.Team.contactRequired(languageManager)
+            return
+        }
+        if teamMembers.contains(where: { TeamMember.normalizeContact($0.contact) == normalized }) {
+            teamError = L10n.Team.memberExists(languageManager)
+            return
+        }
+        teamMembers.append(TeamMember(contact: trimmed, role: newMemberRole))
+        newMemberContact = ""
+    }
+
+    private var customTagsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(L10n.Tags.sectionTitle(languageManager), systemImage: "tag.fill")
+                .font(AppTypography.fieldLabel)
+                .foregroundStyle(AppColors.textPrimary)
+
+            Text(L10n.Tags.subtitle(languageManager))
+                .font(AppTypography.caption)
+                .foregroundStyle(AppColors.textSecondary)
+
+            HStack(spacing: 8) {
+                TextField(
+                    "",
+                    text: $newTagText,
+                    prompt: Text(L10n.Tags.inputHint(languageManager)).foregroundStyle(AppColors.textMuted)
+                )
+                .font(AppTypography.bodyInput)
+                .submitLabel(.done)
+                .onSubmit { addCustomTag() }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 9)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color.white))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(AppColors.inputBorder, lineWidth: 1))
+
+                Button {
+                    addCustomTag()
+                } label: {
+                    Text(L10n.Tags.addBtn(languageManager))
+                        .font(AppTypography.badge)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 10)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.brandAccent))
+                }
+                .buttonStyle(.plain)
+            }
+
+            if let tagError {
+                Text(tagError)
+                    .font(AppTypography.caption)
+                    .foregroundStyle(AppColors.error)
+            }
+
+            if !customTags.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Array(customTags.enumerated()), id: \.offset) { index, tag in
+                            HStack(spacing: 6) {
+                                Text(tag)
+                                    .font(AppTypography.badge)
+                                    .foregroundStyle(AppColors.verifiedGreen)
+                                Button {
+                                    customTags.remove(at: index)
+                                } label: {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .font(.system(size: 13))
+                                        .foregroundStyle(AppColors.verifiedGreen)
+                                }
+                                .buttonStyle(.borderless)
+                            }
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(Capsule().fill(AppColors.tealContainer))
+                        }
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.inputBackground))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(AppColors.inputBorder, lineWidth: 1))
+    }
+
+    private func addCustomTag() {
+        tagError = nil
+        let trimmed = newTagText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        guard customTags.count < 10 else {
+            tagError = L10n.Tags.maxReached(languageManager)
+            return
+        }
+        if customTags.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) {
+            newTagText = ""
+            return
+        }
+        customTags.append(trimmed)
+        newTagText = ""
     }
 
     private func submitBusiness() async {
+        feedbackMessage = nil
+        feedbackIsError = false
+
         guard case .authenticated(let user) = sessionStore.sessionState else {
             sessionStore.requireAuthentication()
+            return
+        }
+
+        let phoneDigits = phone.filter(\.isNumber)
+        guard phoneDigits.count >= 10 else {
+            feedbackIsError = true
+            feedbackMessage = L10n.EditProfile.invalidMobile(languageManager)
             return
         }
 
@@ -224,6 +733,7 @@ struct AddBusinessView: View {
 
         #if canImport(FirebaseFirestore)
         guard FirebaseManager.shared.isConfigured else {
+            feedbackIsError = true
             feedbackMessage = L10n.Common.genericError(languageManager)
             return
         }
@@ -258,13 +768,28 @@ struct AddBusinessView: View {
             "longitude": longitude,
             "phone": phone.trimmingCharacters(in: .whitespacesAndNewlines),
             "whatsapp": whatsapp.trimmingCharacters(in: .whitespacesAndNewlines),
-            "hours": hours.trimmingCharacters(in: .whitespacesAndNewlines),
+            "hours": timings.toDisplaySummary(),
+            "timings": timings.firestoreDictionary,
             "priceRange": priceRange.trimmingCharacters(in: .whitespacesAndNewlines),
-            "imageIds": uploadedIds.isEmpty ? (existingBusiness?.imageIds ?? []) : uploadedIds,
-            "primaryImageId": uploadedIds.first ?? (existingBusiness?.primaryImageId ?? ""),
+            "imageIds": existingImageIds + uploadedIds,
+            "primaryImageId": {
+                let allIds = existingImageIds + uploadedIds
+                if let coverIdx = selectedCoverNewIndex, uploadedIds.indices.contains(coverIdx) {
+                    return uploadedIds[coverIdx]
+                }
+                if !primaryImageId.isEmpty && allIds.contains(primaryImageId) {
+                    return primaryImageId
+                }
+                return allIds.first ?? ""
+            }(),
             "status": existingBusiness?.status ?? Business.statusPending,
             "viewsCount": existingBusiness?.viewsCount ?? 1,
             "rating": existingBusiness?.rating ?? 4.5,
+            "allowReviews": allowReviews,
+            "reviewsCount": existingBusiness?.reviewsCount ?? 0,
+            "teamMembers": teamMembers.map(\.firestoreDictionary),
+            "memberContacts": TeamMember.syncMemberContacts(from: teamMembers),
+            "customTags": customTags,
             "isFeatured": existingBusiness?.isFeatured ?? false,
             "updatedAt": now
         ]
@@ -275,9 +800,11 @@ struct AddBusinessView: View {
             try? await Task.sleep(for: .seconds(1))
             dismiss()
         } catch {
+            feedbackIsError = true
             feedbackMessage = L10n.Common.genericError(languageManager)
         }
         #else
+        feedbackIsError = true
         feedbackMessage = L10n.Common.genericError(languageManager)
         #endif
     }
