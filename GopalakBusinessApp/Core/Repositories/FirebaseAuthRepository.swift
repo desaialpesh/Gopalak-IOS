@@ -43,8 +43,18 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
             return nil
         }
         do {
+            do {
+                try await fbUser.reload()
+            } catch {
+                let nsErr = error as NSError
+                if nsErr.domain == AuthErrorDomain,
+                   let code = AuthErrorCode(rawValue: nsErr.code),
+                   code == .userNotFound || code == .userDisabled || code == .userTokenExpired {
+                    return User(uid: fbUser.uid, email: fbUser.email ?? "", fullName: "", status: User.statusDeleted)
+                }
+            }
             let doc = try await Firestore.firestore()
-                .collection(AppConfig.FirestoreCollections.users)
+                .collection(Self.usersCollection)
                 .document(fbUser.uid)
                 .getDocument()
             guard doc.exists else {
@@ -88,7 +98,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
 
             let user: User
             do {
-                let snapshot = try await docRef.getDocument()
+                let snapshot = try await docRef.getDocument(source: .server)
                 if snapshot.exists {
                     if User.isDeletedStatus(snapshot.data()?["status"] as? String) {
                         logout()
@@ -102,7 +112,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
                     user = fetched
                 } else {
                     let created = User(uid: fbUser.uid, email: email, fullName: fallbackName)
-                    try await docRef.setData(from: created)
+                    try docRef.setData(from: created)
                     user = created
                 }
             } catch let authError as AuthError {
