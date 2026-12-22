@@ -36,3 +36,9 @@ Secrets.xcconfig
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Local Audit & Planning Docs
+CODEBASE_AUDIT_README.md
+JIRA_AUDIT_BACKLOG.md
+MASTER_ANALYSIS_PROMPT.md
+README_PENDING_ITEMS.md
