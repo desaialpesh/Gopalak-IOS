@@ -165,7 +165,7 @@ struct AddBusinessView: View {
                     if !existingImageIds.isEmpty || !selectedImages.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 10) {
-                                if let existing = existingBusiness {
+                                if let existing = existingBusiness, canModerateReviews {
                                     ForEach(existingImageIds, id: \.self) { imgId in
                                         let isCover = selectedCoverNewIndex == nil && (primaryImageId == imgId || (primaryImageId.isEmpty && existingImageIds.first == imgId))
                                         ZStack(alignment: .topTrailing) {
@@ -294,7 +294,7 @@ struct AddBusinessView: View {
                         }
                         .tint(AppColors.brandPrimary)
 
-                        if let existing = existingBusiness {
+                        if let existing = existingBusiness, canModerateReviews {
                             NavigationLink {
                                 ManageReviewsView(business: existing) { allow, count, newRating in
                                     allowReviews = allow
@@ -497,7 +497,15 @@ struct AddBusinessView: View {
     private var canManageTeamMembers: Bool {
         guard let existing = existingBusiness else { return true }
         if case .authenticated(let user) = sessionStore.sessionState {
-            return existing.isOwned(by: user.uid)
+            return existing.canManageTeam(uid: user.uid)
+        }
+        return false
+    }
+
+    private var canModerateReviews: Bool {
+        guard let existing = existingBusiness else { return false }
+        if case .authenticated(let user) = sessionStore.sessionState {
+            return existing.canModerateReviews(uid: user.uid, email: user.email, phone: user.mobileNumber)
         }
         return false
     }
@@ -618,6 +626,7 @@ struct AddBusinessView: View {
     }
 
     private func addTeamMember() {
+        guard canManageTeamMembers else { return }
         teamError = nil
         let trimmed = newMemberContact.trimmingCharacters(in: .whitespacesAndNewlines)
         let normalized = TeamMember.normalizeContact(trimmed)

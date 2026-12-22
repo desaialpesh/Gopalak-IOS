@@ -8,6 +8,7 @@ struct TeamMember: Codable, Identifiable, Hashable, Sendable {
     static let allRoles = [roleManager, roleEditor, roleViewer]
 
     var id: String
+    var uid: String
     var name: String
     var contact: String
     var role: String
@@ -18,6 +19,12 @@ struct TeamMember: Codable, Identifiable, Hashable, Sendable {
         return trimmedName.isEmpty ? contact : trimmedName
     }
 
+    /// Public-safe label for business detail pages (never exposes raw phone/email contacts).
+    var publicDisplayName: String {
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmedName.isEmpty ? role : trimmedName
+    }
+
     var initials: String {
         let parts = displayLabel.split(whereSeparator: \.isWhitespace)
         if parts.isEmpty { return "TM" }
@@ -26,23 +33,29 @@ struct TeamMember: Codable, Identifiable, Hashable, Sendable {
     }
 
     var firestoreDictionary: [String: Any] {
-        [
+        var dict: [String: Any] = [
             "id": id,
             "name": name,
             "contact": contact,
             "role": role,
             "addedAt": addedAt
         ]
+        if !uid.isEmpty {
+            dict["uid"] = uid
+        }
+        return dict
     }
 
     init(
         id: String = "tm_\(UUID().uuidString.prefix(6))",
+        uid: String = "",
         name: String = "",
         contact: String,
         role: String = TeamMember.roleEditor,
         addedAt: Int64 = Int64(Date().timeIntervalSince1970 * 1000)
     ) {
         self.id = id
+        self.uid = uid.trimmingCharacters(in: .whitespacesAndNewlines)
         self.name = name
         self.contact = contact.trimmingCharacters(in: .whitespacesAndNewlines)
         self.role = role
@@ -52,6 +65,7 @@ struct TeamMember: Codable, Identifiable, Hashable, Sendable {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decodeIfPresent(String.self, forKey: .id) ?? "tm_\(UUID().uuidString.prefix(6))"
+        uid = try c.decodeIfPresent(String.self, forKey: .uid) ?? ""
         name = try c.decodeIfPresent(String.self, forKey: .name) ?? ""
         contact = try c.decodeIfPresent(String.self, forKey: .contact) ?? ""
         role = try c.decodeIfPresent(String.self, forKey: .role) ?? Self.roleEditor

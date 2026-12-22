@@ -1013,7 +1013,7 @@ struct BusinessDetailView: View {
     private var managedByText: String? {
         let members = activeBusiness.teamMembers
         guard !members.isEmpty else { return nil }
-        let preview = members.prefix(2).map(\.displayLabel).joined(separator: " & ")
+        let preview = members.prefix(2).map(\.publicDisplayName).joined(separator: " & ")
         let extra = members.count > 2 ? " +\(members.count - 2)" : ""
         return L10n.Detail.managedBy("\(preview)\(extra)", languageManager)
     }

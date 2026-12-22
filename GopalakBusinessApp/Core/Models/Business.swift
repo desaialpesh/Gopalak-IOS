@@ -54,44 +54,41 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         !uid.isEmpty && ownerId == uid
     }
 
-    func resolvedRole(uid: String, email: String, phone: String, ownerLabel: String = "Owner") -> String {
-        if isOwned(by: uid) { return ownerLabel }
+    /// Only the business owner (admin) may view or modify team member permissions.
+    func canManageTeam(uid: String) -> Bool {
+        isOwned(by: uid)
+    }
+
+    private func matchedMember(uid: String, email: String, phone: String) -> TeamMember? {
+        let cleanUid = uid.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !cleanUid.isEmpty, let byUid = teamMembers.first(where: { !$0.uid.isEmpty && $0.uid == cleanUid }) {
+            return byUid
+        }
         let normEmail = TeamMember.normalizeContact(email)
         let normPhone = TeamMember.normalizeContact(phone)
-        for member in teamMembers {
+        return teamMembers.first { member in
+            guard member.uid.isEmpty else { return false }
             let mc = TeamMember.normalizeContact(member.contact)
-            if (!normEmail.isEmpty && normEmail == mc) || (!normPhone.isEmpty && normPhone == mc) {
-                return member.role
-            }
+            return (!normEmail.isEmpty && normEmail == mc) || (!normPhone.isEmpty && normPhone == mc)
         }
-        return TeamMember.roleViewer
+    }
+
+    func resolvedRole(uid: String, email: String, phone: String, ownerLabel: String = "Owner") -> String {
+        if isOwned(by: uid) { return ownerLabel }
+        return matchedMember(uid: uid, email: email, phone: phone)?.role ?? TeamMember.roleViewer
     }
 
     func canEdit(uid: String, email: String, phone: String) -> Bool {
         if isOwned(by: uid) { return true }
-        let normEmail = TeamMember.normalizeContact(email)
-        let normPhone = TeamMember.normalizeContact(phone)
-        for member in teamMembers {
-            let mc = TeamMember.normalizeContact(member.contact)
-            if (!normEmail.isEmpty && normEmail == mc) || (!normPhone.isEmpty && normPhone == mc) {
-                return member.role.caseInsensitiveCompare(TeamMember.roleManager) == .orderedSame
-                    || member.role.caseInsensitiveCompare(TeamMember.roleEditor) == .orderedSame
-            }
-        }
-        return false
+        guard let member = matchedMember(uid: uid, email: email, phone: phone) else { return false }
+        return member.role.caseInsensitiveCompare(TeamMember.roleManager) == .orderedSame
+            || member.role.caseInsensitiveCompare(TeamMember.roleEditor) == .orderedSame
     }
 
     func canModerateReviews(uid: String, email: String, phone: String) -> Bool {
         if isOwned(by: uid) { return true }
-        let normEmail = TeamMember.normalizeContact(email)
-        let normPhone = TeamMember.normalizeContact(phone)
-        for member in teamMembers {
-            let mc = TeamMember.normalizeContact(member.contact)
-            if (!normEmail.isEmpty && normEmail == mc) || (!normPhone.isEmpty && normPhone == mc) {
-                return member.role.caseInsensitiveCompare(TeamMember.roleManager) == .orderedSame
-            }
-        }
-        return false
+        guard let member = matchedMember(uid: uid, email: email, phone: phone) else { return false }
+        return member.role.caseInsensitiveCompare(TeamMember.roleManager) == .orderedSame
     }
 
     init(from decoder: Decoder) throws {

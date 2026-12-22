@@ -322,4 +322,32 @@ final class GopalakBusinessAppTests: XCTestCase {
         XCTAssertFalse(User.isDeletedStatus(""))
         XCTAssertFalse(User.isDeletedStatus(nil))
     }
+
+    func testBusinessOwnerOnlyTeamManagementAndPublicNameMasking() throws {
+        let json = """
+        {
+          "id": "biz_team",
+          "ownerId": "owner_1",
+          "name": "Gopalak",
+          "teamMembers": [
+            { "id": "tm_uid", "uid": "uid_mgr", "name": "", "contact": "secret@test.com", "role": "Manager" },
+            { "id": "tm_ed", "name": "Ravi", "contact": "9876543210", "role": "Editor" }
+          ]
+        }
+        """.data(using: .utf8)!
+        let biz = try JSONDecoder().decode(Business.self, from: json)
+
+        XCTAssertTrue(biz.canManageTeam(uid: "owner_1"))
+        XCTAssertFalse(biz.canManageTeam(uid: "uid_mgr"))
+        XCTAssertFalse(biz.canManageTeam(uid: "editor_uid"))
+
+        XCTAssertTrue(biz.canEdit(uid: "uid_mgr", email: "", phone: ""))
+        XCTAssertTrue(biz.canModerateReviews(uid: "uid_mgr", email: "", phone: ""))
+
+        XCTAssertTrue(biz.canEdit(uid: "editor_uid", email: "", phone: "9876543210"))
+        XCTAssertFalse(biz.canModerateReviews(uid: "editor_uid", email: "", phone: "9876543210"))
+
+        XCTAssertEqual(biz.teamMembers[0].publicDisplayName, "Manager")
+        XCTAssertEqual(biz.teamMembers[1].publicDisplayName, "Ravi")
+    }
 }
