@@ -202,8 +202,19 @@ struct BusinessDetailView: View {
         }
         .task {
             currentBusiness = business
+            let (uid, email, phone): (String?, String?, String?) = {
+                if case .authenticated(let user) = sessionStore.sessionState {
+                    return (user.uid, user.email, user.mobileNumber)
+                }
+                return (nil, nil, nil)
+            }()
+            guard business.isViewableBy(uid: uid, email: email, phone: phone),
+                  !moderationStore.isBlocked(userId: business.ownerId, businessId: business.id) else {
+                dismiss()
+                return
+            }
             #if canImport(FirebaseFirestore)
-            if FirebaseManager.shared.isConfigured && !business.id.isEmpty {
+            if FirebaseManager.shared.isConfigured && !business.id.isEmpty && business.isApproved {
                 try? await Firestore.firestore()
                     .collection(AppConfig.FirestoreCollections.businesses)
                     .document(business.id)

@@ -32,19 +32,51 @@ final class HomeViewModel {
         locationService.requestLocation()
 
         do {
-            var fetched = try await repository.fetchApprovedBusinesses()
-            if let coord = locationService.currentCoordinate {
-                fetched.sort { lhs, rhs in
-                    let d1 = lhs.distanceKm(from: coord.latitude, userLng: coord.longitude) ?? Double.greatestFiniteMagnitude
-                    let d2 = rhs.distanceKm(from: coord.latitude, userLng: coord.longitude) ?? Double.greatestFiniteMagnitude
-                    return d1 < d2
-                }
-            }
-            allBusinesses = fetched
+            let fetched = try await repository.fetchApprovedBusinesses()
+            allBusinesses = Self.rankBusinesses(fetched, coordinate: locationService.currentCoordinate)
             applyFilters()
         } catch {
             allBusinesses = []
             filteredBusinesses = []
+        }
+    }
+
+    /// Ranks businesses matching Android `GOPALAK-101`:
+    /// - With location: resolves nearest cityId, surfaces `isFeatured` businesses in that city first (by distance), then all others by distance.
+    /// - Without location: surfaces `isFeatured` businesses in fallback city (`deesa`) first (up to `featuredLimit`), then remaining Deesa/featured/directory listings.
+    static func rankBusinesses(_ businesses: [Business], coordinate: CLLocationCoordinate2D?) -> [Business] {
+        guard !businesses.isEmpty else { return [] }
+
+        if let coord = coordinate {
+            let byDistance = businesses.sorted { lhs, rhs in
+                let d1 = lhs.distanceKm(from: coord.latitude, userLng: coord.longitude) ?? Double.greatestFiniteMagnitude
+                let d2 = rhs.distanceKm(from: coord.latitude, userLng: coord.longitude) ?? Double.greatestFiniteMagnitude
+                return d1 < d2
+            }
+            let currentCityId = byDistance.first(where: { !$0.cityId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })?.cityId ?? ""
+            guard !currentCityId.isEmpty else { return byDistance }
+
+            let cityFeatured = byDistance.filter {
+                $0.isFeatured && $0.cityId.caseInsensitiveCompare(currentCityId) == .orderedSame
+            }
+            let featuredIds = Set(cityFeatured.map(\.id))
+            let rest = byDistance.filter { !featuredIds.contains($0.id) }
+            return cityFeatured + rest
+        } else {
+            let fallbackCity = AppConfig.Defaults.fallbackCity.lowercased()
+            let deesaFeatured = Array(businesses.filter {
+                $0.isFeatured && $0.cityId.caseInsensitiveCompare(fallbackCity) == .orderedSame
+            }.prefix(AppConfig.Defaults.featuredLimit))
+            let topIds = Set(deesaFeatured.map(\.id))
+
+            let deesaOther = businesses.filter {
+                !topIds.contains($0.id) && $0.cityId.caseInsensitiveCompare(fallbackCity) == .orderedSame
+            }
+            let deesaAndTopIds = topIds.union(deesaOther.map(\.id))
+
+            let otherFeatured = businesses.filter { !deesaAndTopIds.contains($0.id) && $0.isFeatured }
+            let remaining = businesses.filter { !deesaAndTopIds.contains($0.id) && !$0.isFeatured }
+            return deesaFeatured + deesaOther + otherFeatured + remaining
         }
     }
 

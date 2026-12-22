@@ -54,6 +54,28 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         !uid.isEmpty && ownerId == uid
     }
 
+    var isApproved: Bool {
+        status.caseInsensitiveCompare(Self.statusApproved) == .orderedSame
+    }
+
+    /// Enforces deep-link & detail visibility matching Android `GOPALAK-102`:
+    /// - `DELETED` is hidden from everyone.
+    /// - `approved` is visible to everyone.
+    /// - `pending` / `rejected` are visible only to the owner or an authorized team member.
+    func isViewableBy(uid: String?, email: String?, phone: String?) -> Bool {
+        let upper = status.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        if upper == Self.statusDeleted {
+            return false
+        }
+        if isApproved {
+            return true
+        }
+        guard let uid = uid?.trimmingCharacters(in: .whitespacesAndNewlines), !uid.isEmpty else {
+            return false
+        }
+        return isOwned(by: uid) || matchedMember(uid: uid, email: email ?? "", phone: phone ?? "") != nil
+    }
+
     /// Only the business owner (admin) may view or modify team member permissions.
     func canManageTeam(uid: String) -> Bool {
         isOwned(by: uid)

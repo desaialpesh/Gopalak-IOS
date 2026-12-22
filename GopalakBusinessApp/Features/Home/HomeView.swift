@@ -18,6 +18,7 @@ struct HomeView: View {
     @State private var showQRScanner = false
     @State private var pendingScannedCode: String? = nil
     @State private var scannedBusiness: Business? = nil
+    @State private var showUnavailableBusinessAlert = false
     @State private var notificationRepo = NotificationRepository()
     @State private var voiceSearch = VoiceSearchService()
 
@@ -87,6 +88,11 @@ struct HomeView: View {
             }
             .navigationDestination(item: $scannedBusiness) { business in
                 BusinessDetailView(business: business)
+            }
+            .alert(L10n.Common.appName(languageManager), isPresented: $showUnavailableBusinessAlert) {
+                Button(L10n.Common.ok(languageManager), role: .cancel) {}
+            } message: {
+                Text(L10n.Common.genericError(languageManager))
             }
             .confirmationDialog(
                 L10n.Common.selectLanguage(languageManager),
@@ -305,14 +311,29 @@ struct HomeView: View {
         .buttonStyle(.plain)
     }
 
+    private var selectedCityDisplayName: String {
+        if viewModel.selectedCityId.isEmpty {
+            return L10n.Home.allCities(languageManager)
+        }
+        if let key = GujaratLocationRepository.shared.cityNameKey(cityId: viewModel.selectedCityId) {
+            return L10n.Common.localized(key, languageManager)
+        }
+        return viewModel.selectedCityId.capitalized
+    }
+
+    private var businessesSectionHeaderTitle: String {
+        if !viewModel.selectedCityId.isEmpty {
+            return selectedCityDisplayName
+        }
+        return viewModel.userCoordinate != nil
+            ? L10n.Home.businessesNearYou(languageManager)
+            : L10n.Home.featuredDeesa(languageManager)
+    }
+
     private var businessesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(
-                    viewModel.userCoordinate != nil
-                    ? L10n.Home.businessesNearYou(languageManager)
-                    : L10n.Home.featuredDeesa(languageManager)
-                )
+                Text(businessesSectionHeaderTitle)
                 .font(AppTypography.sectionTitle)
                 .foregroundStyle(AppColors.textPrimary)
                 .lineLimit(1)
@@ -331,18 +352,9 @@ struct HomeView: View {
                         }
                     }
                 } label: {
-                    let cityLabel: String = {
-                        if viewModel.selectedCityId.isEmpty {
-                            return L10n.Home.allCities(languageManager)
-                        }
-                        if let key = GujaratLocationRepository.shared.cityNameKey(cityId: viewModel.selectedCityId) {
-                            return L10n.Common.localized(key, languageManager)
-                        }
-                        return viewModel.selectedCityId.capitalized
-                    }()
                     HStack(spacing: 4) {
                         Image(systemName: "mappin.circle")
-                        Text(cityLabel)
+                        Text(selectedCityDisplayName)
                     }
                     .font(AppTypography.badge)
                     .foregroundStyle(AppColors.brandPrimary)
@@ -408,9 +420,30 @@ struct HomeView: View {
     }
 
     private func handleScannedQR(_ code: String) {
-        guard let targetId = DeepLinkParser.businessId(from: code) else { return }
+        guard let targetId = DeepLinkParser.businessId(from: code) else {
+            showUnavailableBusinessAlert = true
+            return
+        }
+        let currentUid: String?
+        let currentEmail: String?
+        let currentPhone: String?
+        if case .authenticated(let user) = sessionStore.sessionState {
+            currentUid = user.uid
+            currentEmail = user.email
+            currentPhone = user.mobileNumber
+        } else {
+            currentUid = nil
+            currentEmail = nil
+            currentPhone = nil
+        }
+
         if let match = viewModel.allBusinesses.first(where: { $0.id == targetId }) {
-            scannedBusiness = match
+            if match.isViewableBy(uid: currentUid, email: currentEmail, phone: currentPhone),
+               !moderationStore.isBlocked(userId: match.ownerId, businessId: match.id) {
+                scannedBusiness = match
+            } else {
+                showUnavailableBusinessAlert = true
+            }
             return
         }
         Task {
@@ -423,7 +456,14 @@ struct HomeView: View {
                doc.exists,
                var fetched = try? doc.data(as: Business.self) {
                 if fetched.id.isEmpty { fetched.id = doc.documentID }
-                scannedBusiness = fetched
+                if fetched.isViewableBy(uid: currentUid, email: currentEmail, phone: currentPhone),
+                   !moderationStore.isBlocked(userId: fetched.ownerId, businessId: fetched.id) {
+                    scannedBusiness = fetched
+                } else {
+                    showUnavailableBusinessAlert = true
+                }
+            } else {
+                showUnavailableBusinessAlert = true
             }
             #endif
         }

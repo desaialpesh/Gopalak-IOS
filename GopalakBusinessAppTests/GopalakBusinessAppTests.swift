@@ -1,5 +1,6 @@
 import XCTest
 import MapKit
+import CoreLocation
 @testable import GopalakBusinessApp
 
 @MainActor
@@ -410,5 +411,50 @@ final class GopalakBusinessAppTests: XCTestCase {
         // Only User A is author on Business B (User B is NOT)
         XCTAssertTrue(postOnBByA.isAuthorizedAuthor(uid: "user_A", editableBusinessIds: editableForUserA))
         XCTAssertFalse(postOnBByA.isAuthorizedAuthor(uid: "user_B", editableBusinessIds: editableForUserB))
+    }
+
+    func testHomeViewModelFeaturedCityRanking() throws {
+        let regularNear = try JSONDecoder().decode(Business.self, from: """
+        { "id": "b1", "name": "Near", "cityId": "anand", "latitude": 22.56, "longitude": 72.95, "isFeatured": false }
+        """.data(using: .utf8)!)
+        let featuredAnand = try JSONDecoder().decode(Business.self, from: """
+        { "id": "b2", "name": "Feat Anand", "cityId": "anand", "latitude": 22.57, "longitude": 72.96, "isFeatured": true }
+        """.data(using: .utf8)!)
+        let featuredDeesa = try JSONDecoder().decode(Business.self, from: """
+        { "id": "b3", "name": "Feat Deesa", "cityId": "deesa", "latitude": 24.25, "longitude": 72.19, "isFeatured": true }
+        """.data(using: .utf8)!)
+
+        let rankedWithLocation = HomeViewModel.rankBusinesses(
+            [regularNear, featuredDeesa, featuredAnand],
+            coordinate: CLLocationCoordinate2D(latitude: 22.56, longitude: 72.95)
+        )
+        XCTAssertEqual(rankedWithLocation.map(\.id), ["b2", "b1", "b3"])
+
+        let rankedNoLocation = HomeViewModel.rankBusinesses([regularNear, featuredAnand, featuredDeesa], coordinate: nil)
+        XCTAssertEqual(rankedNoLocation.first?.id, "b3")
+    }
+
+    func testBusinessVisibilityAndDeepLinkValidation() throws {
+        let deletedBiz = try JSONDecoder().decode(Business.self, from: """
+        { "id": "b_del", "ownerId": "owner_1", "status": "DELETED" }
+        """.data(using: .utf8)!)
+        XCTAssertFalse(deletedBiz.isViewableBy(uid: "owner_1", email: "", phone: ""))
+        XCTAssertFalse(deletedBiz.isViewableBy(uid: nil, email: nil, phone: nil))
+
+        let pendingBiz = try JSONDecoder().decode(Business.self, from: """
+        {
+          "id": "b_pend", "ownerId": "owner_1", "status": "pending",
+          "teamMembers": [{ "id": "tm_1", "uid": "tm_uid", "contact": "tm@test.com", "role": "Editor" }]
+        }
+        """.data(using: .utf8)!)
+        XCTAssertFalse(pendingBiz.isViewableBy(uid: nil, email: nil, phone: nil))
+        XCTAssertFalse(pendingBiz.isViewableBy(uid: "random_user", email: "", phone: ""))
+        XCTAssertTrue(pendingBiz.isViewableBy(uid: "owner_1", email: "", phone: ""))
+        XCTAssertTrue(pendingBiz.isViewableBy(uid: "tm_uid", email: "", phone: ""))
+
+        XCTAssertNil(DeepLinkParser.businessId(from: "https://evil.com/not-a-business"))
+        XCTAssertNil(DeepLinkParser.businessId(from: "../users/abc"))
+        XCTAssertNil(DeepLinkParser.businessId(from: "hello world"))
+        XCTAssertEqual(DeepLinkParser.businessId(from: "biz_074bee40"), "biz_074bee40")
     }
 }
