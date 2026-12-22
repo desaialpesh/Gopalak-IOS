@@ -8,6 +8,10 @@ import FirebaseCore
 import FirebaseFirestore
 #endif
 
+#if canImport(FirebaseDatabase)
+import FirebaseDatabase
+#endif
+
 #if canImport(FirebaseCrashlytics)
 import FirebaseCrashlytics
 #endif
@@ -33,6 +37,9 @@ final class FirebaseManager {
         let settings = FirestoreSettings()
         settings.cacheSettings = PersistentCacheSettings(sizeBytes: NSNumber(value: 100 * 1024 * 1024))
         Firestore.firestore().settings = settings
+        #endif
+        #if canImport(FirebaseDatabase)
+        Database.database().isPersistenceEnabled = true
         #endif
         #endif
     }

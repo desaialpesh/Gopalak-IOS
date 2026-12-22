@@ -24,7 +24,7 @@ final class HomeViewModel {
         locationService.currentCoordinate
     }
 
-    func loadBusinesses() async {
+    func loadBusinesses(forceRefresh: Bool = false) async {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
@@ -32,7 +32,7 @@ final class HomeViewModel {
         locationService.requestLocation()
 
         do {
-            let fetched = try await repository.fetchApprovedBusinesses()
+            let fetched = try await repository.fetchApprovedBusinesses(forceRefresh: forceRefresh)
             allBusinesses = Self.rankBusinesses(fetched, coordinate: locationService.currentCoordinate)
             applyFilters()
         } catch {

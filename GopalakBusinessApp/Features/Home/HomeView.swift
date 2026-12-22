@@ -39,7 +39,7 @@ struct HomeView: View {
             .background(AppColors.bgApp.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .refreshable {
-                await viewModel.loadBusinesses()
+                await viewModel.loadBusinesses(forceRefresh: true)
             }
             .task {
                 if sessionStore.hasCompletedOnboarding && !sessionStore.showAuthSheet {

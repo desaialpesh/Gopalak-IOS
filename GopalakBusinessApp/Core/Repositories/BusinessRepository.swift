@@ -9,24 +9,76 @@ import FirebaseDatabase
 
 protocol BusinessRepositoryProtocol: Sendable {
     func fetchApprovedBusinesses() async throws -> [Business]
+    func fetchApprovedBusinesses(forceRefresh: Bool) async throws -> [Business]
+}
+
+extension BusinessRepositoryProtocol {
+    func fetchApprovedBusinesses(forceRefresh: Bool) async throws -> [Business] {
+        try await fetchApprovedBusinesses()
+    }
+}
+
+private actor ApprovedDirectoryCache {
+    static let shared = ApprovedDirectoryCache()
+    private let ttl: TimeInterval = 300
+    private var cached: [Business] = []
+    private var lastFetched: Date? = nil
+
+    func validItems(forceRefresh: Bool) -> [Business]? {
+        guard !forceRefresh, let lastFetched, Date().timeIntervalSince(lastFetched) < ttl, !cached.isEmpty else {
+            return nil
+        }
+        return cached
+    }
+
+    func store(_ items: [Business]) {
+        cached = items
+        lastFetched = Date()
+    }
+
+    func invalidate() {
+        lastFetched = nil
+    }
 }
 
 final class FirebaseBusinessRepository: BusinessRepositoryProtocol, @unchecked Sendable {
     func fetchApprovedBusinesses() async throws -> [Business] {
+        try await fetchApprovedBusinesses(forceRefresh: false)
+    }
+
+    func fetchApprovedBusinesses(forceRefresh: Bool) async throws -> [Business] {
         #if canImport(FirebaseFirestore)
         guard FirebaseManager.shared.isConfigured else { return [] }
-        let snapshot = try await Firestore.firestore()
+
+        if let hit = await ApprovedDirectoryCache.shared.validItems(forceRefresh: forceRefresh) {
+            return hit
+        }
+
+        let query = Firestore.firestore()
             .collection(AppConfig.FirestoreCollections.businesses)
             .whereField("status", isEqualTo: Business.statusApproved)
-            .getDocuments()
 
-        return snapshot.documents.compactMap { doc in
+        let snapshot: QuerySnapshot
+        do {
+            snapshot = try await query.getDocuments()
+        } catch {
+            // Offline fallback: read from Firestore persistent cache before surfacing error.
+            if let cachedSnap = try? await query.getDocuments(source: .cache), !cachedSnap.documents.isEmpty {
+                snapshot = cachedSnap
+            } else {
+                throw error
+            }
+        }
+
+        let items = snapshot.documents.compactMap { doc -> Business? in
             var business = try? doc.data(as: Business.self)
             if business?.id.isEmpty == true {
                 business?.id = doc.documentID
             }
             return business
         }
+        await ApprovedDirectoryCache.shared.store(items)
+        return items
         #else
         return []
         #endif
