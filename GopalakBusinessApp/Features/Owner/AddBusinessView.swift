@@ -48,6 +48,7 @@ struct AddBusinessView: View {
     @State private var tagError: String? = nil
 
     var existingBusiness: Business? = nil
+    var showsCancelButton: Bool = false
 
     private let categories = CategoryRepository.shared.categories
     private let districts = GujaratLocationRepository.shared.districts
@@ -357,6 +358,15 @@ struct AddBusinessView: View {
         .background(AppColors.bgApp.ignoresSafeArea())
         .navigationTitle(existingBusiness == nil ? L10n.Owner.registerBusiness(languageManager) : L10n.Owner.editBusiness(languageManager))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if showsCancelButton {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L10n.Common.cancel(languageManager)) {
+                        dismiss()
+                    }
+                }
+            }
+        }
         .hideBottomChrome()
         .onAppear {
             if let existing = existingBusiness {

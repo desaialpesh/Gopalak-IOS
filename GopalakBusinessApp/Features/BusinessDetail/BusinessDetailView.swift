@@ -134,7 +134,7 @@ struct BusinessDetailView: View {
             switch sheet {
             case .editBusiness:
                 NavigationStack {
-                    AddBusinessView(existingBusiness: activeBusiness)
+                    AddBusinessView(existingBusiness: activeBusiness, showsCancelButton: true)
                 }
             case .reportBusiness:
                 ReportAndBlockSheet(
