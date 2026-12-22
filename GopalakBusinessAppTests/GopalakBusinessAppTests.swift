@@ -186,4 +186,9 @@ final class GopalakBusinessAppTests: XCTestCase {
             .mandatory(storeVersion: "1.2")
         )
     }
+
+    func testFCMTopicNameSanitization() {
+        XCTAssertEqual(AppDelegate.topicName(prefix: "user_", id: "abc_123-XYZ"), "user_abc_123-XYZ")
+        XCTAssertEqual(AppDelegate.topicName(prefix: "business_", id: "biz/123?foo=bar"), "business_biz123foobar")
+    }
 }

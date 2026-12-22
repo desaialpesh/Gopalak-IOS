@@ -203,6 +203,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         #if canImport(FirebaseAuth)
         Task { @MainActor in
             FirebaseManager.shared.setCrashlyticsUserId("")
+            AppDelegate.unsubscribeUserTopics()
         }
         if FirebaseManager.shared.isConfigured {
             try? Auth.auth().signOut()

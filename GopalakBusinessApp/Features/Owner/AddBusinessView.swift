@@ -796,6 +796,7 @@ struct AddBusinessView: View {
 
         do {
             try await docRef.setData(payload, merge: true)
+            AppDelegate.syncUserTopics()
             feedbackMessage = L10n.Owner.submittedSuccess(languageManager)
             try? await Task.sleep(for: .seconds(1))
             dismiss()

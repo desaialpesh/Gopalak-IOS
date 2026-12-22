@@ -54,6 +54,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             if let token = Messaging.messaging().fcmToken, !token.isEmpty {
                 syncFcmToken(token)
             }
+            syncUserTopics()
         }
         #endif
     }
@@ -97,6 +98,64 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         completionHandler()
     }
 
+    private static let subscribedTopicsKey = "gopalak_subscribed_fcm_topics"
+
+    /// Builds a valid FCM topic name matching `[a-zA-Z0-9-_.~%]`.
+    static func topicName(prefix: String, id: String) -> String {
+        let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.~%")
+        let cleaned = String(id.unicodeScalars.filter { allowed.contains($0) })
+        return "\(prefix)\(cleaned)"
+    }
+
+    @MainActor
+    static func syncUserTopics() {
+        #if canImport(FirebaseMessaging) && canImport(FirebaseAuth)
+        guard FirebaseManager.shared.isConfigured else { return }
+        let messaging = Messaging.messaging()
+        messaging.subscribe(toTopic: "all_users")
+
+        guard let user = Auth.auth().currentUser, !user.uid.isEmpty else { return }
+        var topics = Set<String>(UserDefaults.standard.stringArray(forKey: subscribedTopicsKey) ?? [])
+
+        let userTopic = topicName(prefix: "user_", id: user.uid)
+        if !userTopic.isEmpty {
+            messaging.subscribe(toTopic: userTopic)
+            topics.insert(userTopic)
+        }
+        UserDefaults.standard.set(Array(topics), forKey: subscribedTopicsKey)
+
+        let uid = user.uid
+        let email = user.email ?? ""
+        let phone = user.phoneNumber ?? ""
+        Task {
+            let businesses = await FirebaseBusinessRepository().fetchBusinessesForUser(ownerId: uid, userEmail: email, userPhone: phone)
+            await MainActor.run {
+                var updated = Set<String>(UserDefaults.standard.stringArray(forKey: subscribedTopicsKey) ?? [])
+                for biz in businesses where !biz.id.isEmpty {
+                    let bizTopic = topicName(prefix: "business_", id: biz.id)
+                    messaging.subscribe(toTopic: bizTopic)
+                    updated.insert(bizTopic)
+                }
+                UserDefaults.standard.set(Array(updated), forKey: subscribedTopicsKey)
+            }
+        }
+        #endif
+    }
+
+    @MainActor
+    static func unsubscribeUserTopics() {
+        #if canImport(FirebaseMessaging)
+        let saved = UserDefaults.standard.stringArray(forKey: subscribedTopicsKey) ?? []
+        if FirebaseManager.shared.isConfigured {
+            let messaging = Messaging.messaging()
+            for topic in saved {
+                messaging.unsubscribe(fromTopic: topic)
+            }
+        }
+        UserDefaults.standard.removeObject(forKey: subscribedTopicsKey)
+        #endif
+    }
+
     @MainActor
     private static func syncFcmToken(_ token: String) {
         #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)
@@ -118,8 +177,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 extension AppDelegate: MessagingDelegate {
     nonisolated func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
         guard let token = fcmToken, !token.isEmpty else { return }
+        messaging.subscribe(toTopic: "all_users")
         Task { @MainActor in
             AppDelegate.syncFcmToken(token)
+            AppDelegate.syncUserTopics()
         }
     }
 }
