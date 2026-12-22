@@ -381,6 +381,7 @@ struct BusinessDetailView: View {
                     Label(managedByText, systemImage: "person.2.fill")
                         .font(AppTypography.caption)
                         .foregroundStyle(AppColors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Divider()
@@ -1014,12 +1015,27 @@ struct BusinessDetailView: View {
         return raw
     }
 
+    private var resolvedOwnerName: String {
+        let stored = activeBusiness.ownerName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !stored.isEmpty { return stored }
+        if case .authenticated(let user) = sessionStore.sessionState,
+           activeBusiness.isOwned(by: user.uid) {
+            return user.fullName.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return ""
+    }
+
     private var managedByText: String? {
-        let members = activeBusiness.teamMembers
-        guard !members.isEmpty else { return nil }
-        let preview = members.prefix(2).map(\.publicDisplayName).joined(separator: " & ")
-        let extra = members.count > 2 ? " +\(members.count - 2)" : ""
-        return L10n.Detail.managedBy("\(preview)\(extra)", languageManager)
+        var parts: [String] = []
+        let owner = resolvedOwnerName
+        if !owner.isEmpty {
+            parts.append("\(owner) (\(L10n.Team.roleOwner(languageManager)))")
+        }
+        for member in activeBusiness.teamMembers {
+            parts.append("\(member.publicDisplayName) (\(member.role))")
+        }
+        guard !parts.isEmpty else { return nil }
+        return L10n.Detail.managedBy(parts.joined(separator: ", "), languageManager)
     }
 
     private func plainDescription(_ raw: String) -> String {

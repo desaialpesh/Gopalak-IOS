@@ -973,6 +973,7 @@ struct AddBusinessView: View {
                     teamMembers: teamMembers,
                     customTags: customTags,
                     includeTeamMembers: existing.isOwned(by: user.uid),
+                    ownerName: existing.isOwned(by: user.uid) ? user.fullName : nil,
                     updatedAt: now
                 )
                 try await docRef.updateData(patch)
@@ -980,6 +981,7 @@ struct AddBusinessView: View {
                 let payload = Business.buildCreatePayload(
                     businessId: businessId,
                     ownerId: user.uid,
+                    ownerName: user.fullName,
                     name: name.trimmingCharacters(in: .whitespacesAndNewlines),
                     category: catName,
                     categoryId: selectedCategoryId,

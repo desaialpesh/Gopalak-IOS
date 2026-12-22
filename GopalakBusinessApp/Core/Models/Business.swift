@@ -10,6 +10,7 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
 
     var id: String
     var ownerId: String
+    var ownerName: String
     var name: String
     var category: String
     var subcategory: String
@@ -116,6 +117,7 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decodeIfPresent(String.self, forKey: .id) ?? ""
         ownerId = try c.decodeIfPresent(String.self, forKey: .ownerId) ?? ""
+        ownerName = try c.decodeIfPresent(String.self, forKey: .ownerName) ?? ""
         name = try c.decodeIfPresent(String.self, forKey: .name) ?? ""
         category = try c.decodeIfPresent(String.self, forKey: .category) ?? ""
         subcategory = try c.decodeIfPresent(String.self, forKey: .subcategory) ?? ""
@@ -149,6 +151,7 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
     static func buildCreatePayload(
         businessId: String,
         ownerId: String,
+        ownerName: String = "",
         name: String,
         category: String,
         categoryId: String,
@@ -193,6 +196,7 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         )
         payload["id"] = businessId
         payload["ownerId"] = ownerId
+        payload["ownerName"] = ownerName
         payload["status"] = Self.statusPending
         payload["viewsCount"] = 1
         payload["rating"] = 0.0
@@ -227,6 +231,7 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         teamMembers: [TeamMember],
         customTags: [String],
         includeTeamMembers: Bool,
+        ownerName: String? = nil,
         updatedAt: Int64
     ) -> [String: Any] {
         var patch = editableFields(
@@ -253,6 +258,9 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         if includeTeamMembers {
             patch["teamMembers"] = teamMembers.map(\.firestoreDictionary)
             patch["memberContacts"] = TeamMember.syncMemberContacts(from: teamMembers)
+        }
+        if let ownerName, !ownerName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            patch["ownerName"] = ownerName.trimmingCharacters(in: .whitespacesAndNewlines)
         }
         return patch
     }
