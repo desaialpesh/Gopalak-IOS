@@ -31,7 +31,7 @@ final class AppUpdateService {
         let results: [Result]
     }
 
-    private static let fallbackSearchURL = URL(string: "https://apps.apple.com/search?term=Gopalak+Business+App")!
+    private static let fallbackSearchURL = URL(string: "https://apps.apple.com/in/app/id6846729804")!
 
     func checkForUpdateIfNeeded(manualCheck: Bool = false) async {
         guard !isChecking else { return }

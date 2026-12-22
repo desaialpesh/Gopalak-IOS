@@ -191,4 +191,11 @@ final class GopalakBusinessAppTests: XCTestCase {
         XCTAssertEqual(AppDelegate.topicName(prefix: "user_", id: "abc_123-XYZ"), "user_abc_123-XYZ")
         XCTAssertEqual(AppDelegate.topicName(prefix: "business_", id: "biz/123?foo=bar"), "business_biz123foobar")
     }
+
+    func testDeepLinkParserHostFallbackAndWebLink() {
+        XCTAssertEqual(DeepLinkParser.businessId(from: "gopalakbiz://business/biz_074bee40"), "biz_074bee40")
+        XCTAssertEqual(DeepLinkParser.businessId(from: "gopalakbiz://biz_074bee40"), "biz_074bee40")
+        XCTAssertEqual(DeepLinkParser.businessId(from: "https://gopalak-business-app-prod.web.app/business/biz_074bee40"), "biz_074bee40")
+        XCTAssertEqual(DeepLinkParser.businessId(from: "gopalakbiz://business?id=biz_074bee40"), "biz_074bee40")
+    }
 }

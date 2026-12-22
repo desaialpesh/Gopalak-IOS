@@ -84,6 +84,7 @@
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_TESTABILITY[config=Debug]": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "AppInfo.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Gopalak Business App",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.business",
         "INFOPLIST_KEY_NSCameraUsageDescription": "Gopalak Business App uses the camera to scan business QR codes.",

@@ -739,7 +739,8 @@ struct AddBusinessView: View {
         }
 
         let db = Firestore.firestore().collection(AppConfig.FirestoreCollections.businesses)
-        let docRef = existingBusiness.map { db.document($0.id) } ?? db.document()
+        let newBizId = "biz_\(UUID().uuidString.lowercased().prefix(8))"
+        let docRef = db.document(existingBusiness?.id ?? newBizId)
         let businessId = docRef.documentID
 
         let uploadedIds = (try? await imageUploadService.uploadImages(

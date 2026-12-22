@@ -19808,19 +19808,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gopalak Business App (com.gopalakbusinessapp), developed by Alpesh Desai, is committed to protecting your privacy. This policy explains what information we collect, why we collect it, and how you can manage or delete your data."
+            "value" : "Gopalak Business App (com.alpesh.GopalakBusinessApp), developed by Alpesh Desai, is committed to protecting your privacy. This policy explains what information we collect, why we collect it, and how you can manage or delete your data."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ગોપાલક બિઝનેસ એપ (com.gopalakbusinessapp), અલ્પેશ દેસાઈ દ્વારા વિકસિત, તમારી ગોપનીયતાની સુરક્ષા માટે પ્રતિબદ્ધ છે. આ નીતિ સમજાવે છે કે અમે કઈ માહિતી એકત્રિત કરીએ છીએ, તેનો ઉપયોગ કેવી રીતે થાય છે અને તમે તમારો ડેટા કેવી રીતે મેનેજ અથવા ડિલીટ કરી શકો છો."
+            "value" : "ગોપાલક બિઝનેસ એપ (com.alpesh.GopalakBusinessApp), અલ્પેશ દેસાઈ દ્વારા વિકસિત, તમારી ગોપનીયતાની સુરક્ષા માટે પ્રતિબદ્ધ છે. આ નીતિ સમજાવે છે કે અમે કઈ માહિતી એકત્રિત કરીએ છીએ, તેનો ઉપયોગ કેવી રીતે થાય છે અને તમે તમારો ડેટા કેવી રીતે મેનેજ અથવા ડિલીટ કરી શકો છો."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "गोपालक बिजनेस ऐप (com.gopalakbusinessapp), अल्पेश देसाई द्वारा विकसित, आपकी गोपनीयता की रक्षा के लिए प्रतिबद्ध है। यह नीति बताती है कि हम कौन-सी जानकारी एकत्र करते हैं, उसका उपयोग कैसे होता है, और आप अपना डेटा कैसे प्रबंधित या हटा सकते हैं।"
+            "value" : "गोपालक बिजनेस ऐप (com.alpesh.GopalakBusinessApp), अल्पेश देसाई द्वारा विकसित, आपकी गोपनीयता की रक्षा के लिए प्रतिबद्ध है। यह नीति बताती है कि हम कौन-सी जानकारी एकत्र करते हैं, उसका उपयोग कैसे होता है, और आप अपना डेटा कैसे प्रबंधित या हटा सकते हैं।"
           }
         }
       }
@@ -21904,7 +21904,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "dharmesh@gopalak.com"
+            "value" : "name@example.com"
           }
         }
       }
@@ -26896,19 +26896,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "By accessing or using Gopalak Business App (com.gopalakbusinessapp), you agree to be bound by these Terms & Conditions and our Privacy Policy. If you do not agree, please discontinue use of the app."
+            "value" : "By accessing or using Gopalak Business App (com.alpesh.GopalakBusinessApp), you agree to be bound by these Terms & Conditions and our Privacy Policy. If you do not agree, please discontinue use of the app."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ગોપાલક બિઝનેસ એપ (com.gopalakbusinessapp) નો ઉપયોગ કરીને, તમે આ નિયમો અને શરતો તથા અમારી ગોપનીયતા નીતિ સાથે સંમત થાઓ છો. જો તમે સંમત ન હો, તો કૃપા કરીને એપનો ઉપયોગ બંધ કરો."
+            "value" : "ગોપાલક બિઝનેસ એપ (com.alpesh.GopalakBusinessApp) નો ઉપયોગ કરીને, તમે આ નિયમો અને શરતો તથા અમારી ગોપનીયતા નીતિ સાથે સંમત થાઓ છો. જો તમે સંમત ન હો, તો કૃપા કરીને એપનો ઉપયોગ બંધ કરો."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "गोपालक बिजनेस ऐप (com.gopalakbusinessapp) का उपयोग करके, आप इन नियमों और शर्तों तथा हमारी गोपनीयता नीति से सहमत होते हैं। यदि आप सहमत नहीं हैं, तो कृपया ऐप का उपयोग बंद कर दें।"
+            "value" : "गोपालक बिजनेस ऐप (com.alpesh.GopalakBusinessApp) का उपयोग करके, आप इन नियमों और शर्तों तथा हमारी गोपनीयता नीति से सहमत होते हैं। यदि आप सहमत नहीं हैं, तो कृपया ऐप का उपयोग बंद कर दें।"
           }
         }
       }
