@@ -324,7 +324,9 @@ struct AddBusinessView: View {
                     }
                     .padding(.vertical, 4)
 
-                    teamAccessSection
+                    if canManageTeamMembers {
+                        teamAccessSection
+                    }
 
                     customTagsSection
 
@@ -490,6 +492,14 @@ struct AddBusinessView: View {
             }
         }
         .padding(.vertical, 4)
+    }
+
+    private var canManageTeamMembers: Bool {
+        guard let existing = existingBusiness else { return true }
+        if case .authenticated(let user) = sessionStore.sessionState {
+            return existing.isOwned(by: user.uid)
+        }
+        return false
     }
 
     private var teamAccessSection: some View {
@@ -753,50 +763,72 @@ struct AddBusinessView: View {
         let catName = selectedCat.map { L10n.Home.categoryName($0.nameKey, languageManager) } ?? selectedCategoryId
         let now = Int64(Date().timeIntervalSince1970 * 1000)
 
-        let payload: [String: Any] = [
-            "id": businessId,
-            "ownerId": user.uid,
-            "name": name.trimmingCharacters(in: .whitespacesAndNewlines),
-            "category": catName,
-            "categoryId": selectedCategoryId,
-            "subcategory": subcategory.trimmingCharacters(in: .whitespacesAndNewlines),
-            "subcategoryId": selectedSubcategoryId,
-            "description": descriptionText.trimmingCharacters(in: .whitespacesAndNewlines),
-            "address": address.trimmingCharacters(in: .whitespacesAndNewlines),
-            "districtId": selectedDistrictId,
-            "cityId": selectedCityId,
-            "latitude": latitude,
-            "longitude": longitude,
-            "phone": phone.trimmingCharacters(in: .whitespacesAndNewlines),
-            "whatsapp": whatsapp.trimmingCharacters(in: .whitespacesAndNewlines),
-            "hours": timings.toDisplaySummary(),
-            "timings": timings.firestoreDictionary,
-            "priceRange": priceRange.trimmingCharacters(in: .whitespacesAndNewlines),
-            "imageIds": existingImageIds + uploadedIds,
-            "primaryImageId": {
-                let allIds = existingImageIds + uploadedIds
-                if let coverIdx = selectedCoverNewIndex, uploadedIds.indices.contains(coverIdx) {
-                    return uploadedIds[coverIdx]
-                }
-                if !primaryImageId.isEmpty && allIds.contains(primaryImageId) {
-                    return primaryImageId
-                }
-                return allIds.first ?? ""
-            }(),
-            "status": existingBusiness?.status ?? Business.statusPending,
-            "viewsCount": existingBusiness?.viewsCount ?? 1,
-            "rating": existingBusiness?.rating ?? 4.5,
-            "allowReviews": allowReviews,
-            "reviewsCount": existingBusiness?.reviewsCount ?? 0,
-            "teamMembers": teamMembers.map(\.firestoreDictionary),
-            "memberContacts": TeamMember.syncMemberContacts(from: teamMembers),
-            "customTags": customTags,
-            "isFeatured": existingBusiness?.isFeatured ?? false,
-            "updatedAt": now
-        ]
+        let finalImageIds = existingImageIds + uploadedIds
+        let finalPrimaryImageId: String = {
+            if let coverIdx = selectedCoverNewIndex, uploadedIds.indices.contains(coverIdx) {
+                return uploadedIds[coverIdx]
+            }
+            if !primaryImageId.isEmpty && finalImageIds.contains(primaryImageId) {
+                return primaryImageId
+            }
+            return finalImageIds.first ?? ""
+        }()
 
         do {
-            try await docRef.setData(payload, merge: true)
+            if let existing = existingBusiness {
+                let patch = Business.buildEditPatch(
+                    name: name.trimmingCharacters(in: .whitespacesAndNewlines),
+                    category: catName,
+                    categoryId: selectedCategoryId,
+                    subcategory: subcategory.trimmingCharacters(in: .whitespacesAndNewlines),
+                    subcategoryId: selectedSubcategoryId,
+                    description: descriptionText.trimmingCharacters(in: .whitespacesAndNewlines),
+                    address: address.trimmingCharacters(in: .whitespacesAndNewlines),
+                    districtId: selectedDistrictId,
+                    cityId: selectedCityId,
+                    latitude: latitude,
+                    longitude: longitude,
+                    phone: phone.trimmingCharacters(in: .whitespacesAndNewlines),
+                    whatsapp: whatsapp.trimmingCharacters(in: .whitespacesAndNewlines),
+                    timings: timings,
+                    priceRange: priceRange.trimmingCharacters(in: .whitespacesAndNewlines),
+                    imageIds: finalImageIds,
+                    primaryImageId: finalPrimaryImageId,
+                    allowReviews: allowReviews,
+                    teamMembers: teamMembers,
+                    customTags: customTags,
+                    includeTeamMembers: existing.isOwned(by: user.uid),
+                    updatedAt: now
+                )
+                try await docRef.updateData(patch)
+            } else {
+                let payload = Business.buildCreatePayload(
+                    businessId: businessId,
+                    ownerId: user.uid,
+                    name: name.trimmingCharacters(in: .whitespacesAndNewlines),
+                    category: catName,
+                    categoryId: selectedCategoryId,
+                    subcategory: subcategory.trimmingCharacters(in: .whitespacesAndNewlines),
+                    subcategoryId: selectedSubcategoryId,
+                    description: descriptionText.trimmingCharacters(in: .whitespacesAndNewlines),
+                    address: address.trimmingCharacters(in: .whitespacesAndNewlines),
+                    districtId: selectedDistrictId,
+                    cityId: selectedCityId,
+                    latitude: latitude,
+                    longitude: longitude,
+                    phone: phone.trimmingCharacters(in: .whitespacesAndNewlines),
+                    whatsapp: whatsapp.trimmingCharacters(in: .whitespacesAndNewlines),
+                    timings: timings,
+                    priceRange: priceRange.trimmingCharacters(in: .whitespacesAndNewlines),
+                    imageIds: finalImageIds,
+                    primaryImageId: finalPrimaryImageId,
+                    allowReviews: allowReviews,
+                    teamMembers: teamMembers,
+                    customTags: customTags,
+                    updatedAt: now
+                )
+                try await docRef.setData(payload)
+            }
             AppDelegate.syncUserTopics()
             feedbackMessage = L10n.Owner.submittedSuccess(languageManager)
             try? await Task.sleep(for: .seconds(1))

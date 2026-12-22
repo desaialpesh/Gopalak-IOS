@@ -127,4 +127,167 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         allowReviews = try c.decodeIfPresent(Bool.self, forKey: .allowReviews) ?? true
         reviewsCount = try c.decodeIfPresent(Int.self, forKey: .reviewsCount) ?? 0
     }
+
+    /// Builds the full Firestore payload for creating a new business listing.
+    static func buildCreatePayload(
+        businessId: String,
+        ownerId: String,
+        name: String,
+        category: String,
+        categoryId: String,
+        subcategory: String,
+        subcategoryId: String,
+        description: String,
+        address: String,
+        districtId: String,
+        cityId: String,
+        latitude: Double,
+        longitude: Double,
+        phone: String,
+        whatsapp: String,
+        timings: BusinessTimings,
+        priceRange: String,
+        imageIds: [String],
+        primaryImageId: String,
+        allowReviews: Bool,
+        teamMembers: [TeamMember],
+        customTags: [String],
+        updatedAt: Int64
+    ) -> [String: Any] {
+        var payload = editableFields(
+            name: name,
+            category: category,
+            categoryId: categoryId,
+            subcategory: subcategory,
+            subcategoryId: subcategoryId,
+            description: description,
+            address: address,
+            districtId: districtId,
+            cityId: cityId,
+            latitude: latitude,
+            longitude: longitude,
+            phone: phone,
+            whatsapp: whatsapp,
+            timings: timings,
+            priceRange: priceRange,
+            imageIds: imageIds,
+            primaryImageId: primaryImageId,
+            allowReviews: allowReviews,
+            customTags: customTags,
+            updatedAt: updatedAt
+        )
+        payload["id"] = businessId
+        payload["ownerId"] = ownerId
+        payload["status"] = Self.statusPending
+        payload["viewsCount"] = 1
+        payload["rating"] = 4.5
+        payload["reviewsCount"] = 0
+        payload["isFeatured"] = false
+        payload["teamMembers"] = teamMembers.map(\.firestoreDictionary)
+        payload["memberContacts"] = TeamMember.syncMemberContacts(from: teamMembers)
+        return payload
+    }
+
+    /// Builds a field-limited Firestore update patch for editing an existing business,
+    /// preserving server-managed fields (`ownerId`, `status`, `isFeatured`, `viewsCount`,
+    /// `rating`, `reviewsCount`) and restricting `teamMembers` updates to the owner.
+    static func buildEditPatch(
+        name: String,
+        category: String,
+        categoryId: String,
+        subcategory: String,
+        subcategoryId: String,
+        description: String,
+        address: String,
+        districtId: String,
+        cityId: String,
+        latitude: Double,
+        longitude: Double,
+        phone: String,
+        whatsapp: String,
+        timings: BusinessTimings,
+        priceRange: String,
+        imageIds: [String],
+        primaryImageId: String,
+        allowReviews: Bool,
+        teamMembers: [TeamMember],
+        customTags: [String],
+        includeTeamMembers: Bool,
+        updatedAt: Int64
+    ) -> [String: Any] {
+        var patch = editableFields(
+            name: name,
+            category: category,
+            categoryId: categoryId,
+            subcategory: subcategory,
+            subcategoryId: subcategoryId,
+            description: description,
+            address: address,
+            districtId: districtId,
+            cityId: cityId,
+            latitude: latitude,
+            longitude: longitude,
+            phone: phone,
+            whatsapp: whatsapp,
+            timings: timings,
+            priceRange: priceRange,
+            imageIds: imageIds,
+            primaryImageId: primaryImageId,
+            allowReviews: allowReviews,
+            customTags: customTags,
+            updatedAt: updatedAt
+        )
+        if includeTeamMembers {
+            patch["teamMembers"] = teamMembers.map(\.firestoreDictionary)
+            patch["memberContacts"] = TeamMember.syncMemberContacts(from: teamMembers)
+        }
+        return patch
+    }
+
+    private static func editableFields(
+        name: String,
+        category: String,
+        categoryId: String,
+        subcategory: String,
+        subcategoryId: String,
+        description: String,
+        address: String,
+        districtId: String,
+        cityId: String,
+        latitude: Double,
+        longitude: Double,
+        phone: String,
+        whatsapp: String,
+        timings: BusinessTimings,
+        priceRange: String,
+        imageIds: [String],
+        primaryImageId: String,
+        allowReviews: Bool,
+        customTags: [String],
+        updatedAt: Int64
+    ) -> [String: Any] {
+        [
+            "name": name,
+            "category": category,
+            "categoryId": categoryId,
+            "subcategory": subcategory,
+            "subcategoryId": subcategoryId,
+            "description": description,
+            "address": address,
+            "districtId": districtId,
+            "cityId": cityId,
+            "latitude": latitude,
+            "longitude": longitude,
+            "phone": phone,
+            "whatsapp": whatsapp,
+            "hours": timings.toDisplaySummary(),
+            "timings": timings.firestoreDictionary,
+            "priceRange": priceRange,
+            "imageIds": imageIds,
+            "primaryImageId": primaryImageId,
+            "allowReviews": allowReviews,
+            "customTags": customTags,
+            "updatedAt": updatedAt
+        ]
+    }
 }

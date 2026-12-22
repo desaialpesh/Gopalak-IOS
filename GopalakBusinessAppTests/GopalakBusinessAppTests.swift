@@ -198,4 +198,101 @@ final class GopalakBusinessAppTests: XCTestCase {
         XCTAssertEqual(DeepLinkParser.businessId(from: "https://gopalak-business-app-prod.web.app/business/biz_074bee40"), "biz_074bee40")
         XCTAssertEqual(DeepLinkParser.businessId(from: "gopalakbiz://business?id=biz_074bee40"), "biz_074bee40")
     }
+
+    func testBusinessCreateAndEditPayloadPreservesOwnership() {
+        let members = [TeamMember(contact: "mgr@test.com", role: TeamMember.roleManager)]
+        let create = Business.buildCreatePayload(
+            businessId: "biz_12345678",
+            ownerId: "owner_1",
+            name: "Gopalak Dairy",
+            category: "Dairy",
+            categoryId: "dairy",
+            subcategory: "Milk",
+            subcategoryId: "milk",
+            description: "Fresh milk",
+            address: "Main Road",
+            districtId: "banaskantha",
+            cityId: "deesa",
+            latitude: 24.25,
+            longitude: 72.19,
+            phone: "9876543210",
+            whatsapp: "9876543210",
+            timings: BusinessTimings(),
+            priceRange: "₹100",
+            imageIds: ["img1"],
+            primaryImageId: "img1",
+            allowReviews: true,
+            teamMembers: members,
+            customTags: ["milk"],
+            updatedAt: 1000
+        )
+        XCTAssertEqual(create["id"] as? String, "biz_12345678")
+        XCTAssertEqual(create["ownerId"] as? String, "owner_1")
+        XCTAssertEqual(create["status"] as? String, Business.statusPending)
+        XCTAssertNotNil(create["teamMembers"])
+        XCTAssertNotNil(create["memberContacts"])
+
+        let teamEdit = Business.buildEditPatch(
+            name: "Gopalak Dairy Updated",
+            category: "Dairy",
+            categoryId: "dairy",
+            subcategory: "Milk",
+            subcategoryId: "milk",
+            description: "Fresh milk",
+            address: "New Road",
+            districtId: "banaskantha",
+            cityId: "deesa",
+            latitude: 24.25,
+            longitude: 72.19,
+            phone: "9876543210",
+            whatsapp: "9876543210",
+            timings: BusinessTimings(),
+            priceRange: "₹100",
+            imageIds: ["img1"],
+            primaryImageId: "img1",
+            allowReviews: true,
+            teamMembers: members,
+            customTags: ["milk"],
+            includeTeamMembers: false,
+            updatedAt: 2000
+        )
+        XCTAssertNil(teamEdit["id"])
+        XCTAssertNil(teamEdit["ownerId"])
+        XCTAssertNil(teamEdit["status"])
+        XCTAssertNil(teamEdit["isFeatured"])
+        XCTAssertNil(teamEdit["viewsCount"])
+        XCTAssertNil(teamEdit["rating"])
+        XCTAssertNil(teamEdit["reviewsCount"])
+        XCTAssertNil(teamEdit["teamMembers"])
+        XCTAssertNil(teamEdit["memberContacts"])
+        XCTAssertEqual(teamEdit["address"] as? String, "New Road")
+
+        let ownerEdit = Business.buildEditPatch(
+            name: "Gopalak Dairy Updated",
+            category: "Dairy",
+            categoryId: "dairy",
+            subcategory: "Milk",
+            subcategoryId: "milk",
+            description: "Fresh milk",
+            address: "New Road",
+            districtId: "banaskantha",
+            cityId: "deesa",
+            latitude: 24.25,
+            longitude: 72.19,
+            phone: "9876543210",
+            whatsapp: "9876543210",
+            timings: BusinessTimings(),
+            priceRange: "₹100",
+            imageIds: ["img1"],
+            primaryImageId: "img1",
+            allowReviews: true,
+            teamMembers: members,
+            customTags: ["milk"],
+            includeTeamMembers: true,
+            updatedAt: 2000
+        )
+        XCTAssertNil(ownerEdit["ownerId"])
+        XCTAssertNotNil(ownerEdit["teamMembers"])
+        XCTAssertNotNil(ownerEdit["memberContacts"])
+    }
 }
