@@ -11,6 +11,21 @@ import FirebaseFirestore
 /// Firebase-backed implementation of `AuthRepositoryProtocol` matching Android `AuthRepository.java`.
 final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable {
     private static let usersCollection = "users"
+    private let cacheLock = NSLock()
+    private var cachedProfileUser: User?
+
+    private func getCachedUser(uid: String) -> User? {
+        cacheLock.withLock {
+            guard let cached = cachedProfileUser, cached.uid == uid else { return nil }
+            return cached
+        }
+    }
+
+    private func setCachedUser(_ user: User?) {
+        cacheLock.withLock {
+            cachedProfileUser = user
+        }
+    }
 
     var isUserLoggedIn: Bool {
         #if canImport(FirebaseAuth)
@@ -24,7 +39,11 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         #if canImport(FirebaseAuth)
         guard FirebaseManager.shared.isConfigured,
               let fbUser = Auth.auth().currentUser else {
+            setCachedUser(nil)
             return nil
+        }
+        if let cached = getCachedUser(uid: fbUser.uid) {
+            return cached
         }
         let email = fbUser.email ?? ""
         let fallbackName = (fbUser.displayName?.isEmpty == false)
@@ -40,7 +59,11 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)
         guard FirebaseManager.shared.isConfigured,
               let fbUser = Auth.auth().currentUser else {
+            setCachedUser(nil)
             return nil
+        }
+        if let cached = getCachedUser(uid: fbUser.uid) {
+            return cached
         }
         do {
             do {
@@ -68,6 +91,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
             }
             if user.uid.isEmpty { user.uid = fbUser.uid }
             if user.email.isEmpty { user.email = fbUser.email ?? "" }
+            setCachedUser(user)
             return user
         } catch {
             return nil
@@ -128,6 +152,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
             }
 
             await syncAuthDisplayName(user.fullName)
+            setCachedUser(user)
             return user
         } catch let authError as AuthError {
             throw authError
@@ -157,6 +182,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
                 .collection(Self.usersCollection)
                 .document(fbUser.uid)
             try? docRef.setData(from: user)
+            setCachedUser(user)
             return user
         } catch {
             await FirebaseManager.shared.recordNonFatal(context: "FirebaseAuthRepository.register", error: error)
@@ -202,6 +228,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
             .document(updated.uid)
             .setData(patch, merge: true)
         await syncAuthDisplayName(updated.fullName)
+        setCachedUser(updated)
         return updated
         #else
         throw AuthError.serviceUnavailable
@@ -258,6 +285,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
     }
 
     func logout() {
+        setCachedUser(nil)
         #if canImport(FirebaseAuth)
         let outgoingUid = FirebaseManager.shared.isConfigured ? Auth.auth().currentUser?.uid : nil
         Task { @MainActor in
