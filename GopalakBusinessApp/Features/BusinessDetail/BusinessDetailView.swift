@@ -128,13 +128,17 @@ struct BusinessDetailView: View {
                 }
             }
         }
-        .sheet(item: $activeSheet, onDismiss: {
-            Task { await refreshBusiness() }
-        }) { sheet in
+        .sheet(item: $activeSheet) { sheet in
             switch sheet {
             case .editBusiness:
                 NavigationStack {
-                    AddBusinessView(existingBusiness: activeBusiness, showsCancelButton: true)
+                    AddBusinessView(
+                        existingBusiness: activeBusiness,
+                        showsCancelButton: true,
+                        onSaved: {
+                            Task { await refreshBusiness() }
+                        }
+                    )
                 }
             case .reportBusiness:
                 ReportAndBlockSheet(

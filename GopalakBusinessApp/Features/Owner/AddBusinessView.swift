@@ -52,6 +52,7 @@ struct AddBusinessView: View {
 
     var existingBusiness: Business? = nil
     var showsCancelButton: Bool = false
+    var onSaved: (() -> Void)? = nil
 
     private let categories = CategoryRepository.shared.categories
     private let districts = GujaratLocationRepository.shared.districts
@@ -1005,6 +1006,8 @@ struct AddBusinessView: View {
                 )
                 try await docRef.setData(payload)
             }
+            await FirebaseBusinessRepository.invalidateBusinessCaches(ownerId: user.uid, businessId: businessId)
+            onSaved?()
             AppDelegate.syncUserTopics()
             feedbackMessage = L10n.Owner.submittedSuccess(languageManager)
             try? await Task.sleep(for: .seconds(1))

@@ -293,6 +293,10 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         #if canImport(FirebaseAuth)
         let outgoingUid = FirebaseManager.shared.isConfigured ? Auth.auth().currentUser?.uid : nil
         Task { @MainActor in
+            await LocalDataCache.shared.invalidatePrefix("my_businesses_")
+            await LocalDataCache.shared.invalidatePrefix("owner_posts_")
+            await LocalDataCache.shared.invalidatePrefix("feed_likes_")
+            await LocalDataCache.shared.invalidatePrefix("support_tickets_")
             FirebaseManager.shared.setCrashlyticsUserId("")
             await AppDelegate.clearDeviceNotificationAssociation(for: outgoingUid)
             if FirebaseManager.shared.isConfigured,

@@ -105,10 +105,16 @@ struct PostManagementView: View {
         }
     }
 
-    private func loadMyPosts() async {
+    private func loadMyPosts(forceRefresh: Bool = false) async {
         guard case .authenticated(let user) = sessionStore.sessionState else { return }
         #if canImport(FirebaseFirestore)
         guard FirebaseManager.shared.isConfigured else { return }
+        let cacheKey = "owner_posts_\(user.uid)"
+        if !forceRefresh,
+           let cached = await LocalDataCache.shared.load(cacheKey, as: [FeedPostItem].self, ttl: CacheTTL.feedPosts) {
+            myPosts = cached
+            return
+        }
         isLoading = true
         defer { isLoading = false }
 
@@ -147,6 +153,7 @@ struct PostManagementView: View {
         collect(ownSnap)
 
         myPosts = byId.values.sorted { $0.timestamp > $1.timestamp }
+        await LocalDataCache.shared.save(cacheKey, value: myPosts)
         #endif
     }
 
@@ -158,6 +165,8 @@ struct PostManagementView: View {
             .document(post.id)
             .updateData(["status": User.statusDeleted])
         myPosts.removeAll { $0.id == post.id }
+        await LocalDataCache.shared.invalidate("feed_posts_page1")
+        await LocalDataCache.shared.invalidatePrefix("owner_posts_")
         #endif
     }
 }

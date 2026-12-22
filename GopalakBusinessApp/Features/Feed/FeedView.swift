@@ -307,7 +307,7 @@ struct FeedView: View {
                 switch sheet {
                 case .createPost:
                     CreatePostView {
-                        Task { await loadPosts() }
+                        Task { await loadPosts(forceRefresh: true) }
                     }
                 case .comments(let post):
                     CommentsSheetView(postId: post.id, postAuthorOwnerId: post.authorOwnerId) {
@@ -339,12 +339,12 @@ struct FeedView: View {
             }
             .refreshable {
                 await loadEditableBusinesses()
-                await loadPosts()
+                await loadPosts(forceRefresh: true)
             }
             .task {
                 await loadEditableBusinesses()
                 if posts.isEmpty {
-                    await loadPosts()
+                    await loadPosts(forceRefresh: false)
                 }
             }
         }
@@ -400,9 +400,23 @@ struct FeedView: View {
         }
     }
 
-    private func loadPosts() async {
+    private func loadPosts(forceRefresh: Bool = false) async {
         #if canImport(FirebaseFirestore)
         guard FirebaseManager.shared.isConfigured else { return }
+        let postsCacheKey = "feed_posts_page1"
+        if !forceRefresh,
+           let cachedPosts = await LocalDataCache.shared.load(postsCacheKey, as: [FeedPostItem].self, ttl: CacheTTL.feedPosts) {
+            posts = cachedPosts
+            hasMorePosts = cachedPosts.count == pageSize
+            if case .authenticated(let user) = sessionStore.sessionState,
+               let cachedLikes = await LocalDataCache.shared.load("feed_likes_\(user.uid)", as: [String].self, ttl: CacheTTL.feedPosts) {
+                likedPostIds = Set(cachedLikes)
+            } else {
+                await loadLikedStates(for: cachedPosts.map(\.id), reset: true)
+            }
+            return
+        }
+
         isLoading = true
         defer { isLoading = false }
         lastPostDocument = nil
@@ -419,11 +433,16 @@ struct FeedView: View {
                 return item?.status.uppercased() == User.statusDeleted ? nil : item
             }
             posts = loaded
+            await LocalDataCache.shared.save(postsCacheKey, value: loaded)
             lastPostDocument = snapshot.documents.last
             hasMorePosts = snapshot.documents.count == pageSize
             await loadLikedStates(for: loaded.map(\.id), reset: true)
         } catch {
-            posts = []
+            if let stale = await LocalDataCache.shared.loadStale(postsCacheKey, as: [FeedPostItem].self) {
+                posts = stale
+            } else {
+                posts = []
+            }
             hasMorePosts = false
         }
         #endif
@@ -523,6 +542,7 @@ struct FeedView: View {
             }
         }
         likedPostIds = liked
+        await LocalDataCache.shared.save("feed_likes_\(user.uid)", value: Array(liked))
         #endif
     }
 

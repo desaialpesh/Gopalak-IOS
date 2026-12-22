@@ -294,6 +294,8 @@ struct CreatePostView: View {
                 ]
                 try await docRef.setData(payload)
             }
+            await LocalDataCache.shared.invalidate("feed_posts_page1")
+            await LocalDataCache.shared.invalidatePrefix("owner_posts_")
             onPublished()
             dismiss()
         } catch {

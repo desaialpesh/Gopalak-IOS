@@ -60,6 +60,7 @@ final class SupportRepository: @unchecked Sendable {
             .collection(AppConfig.FirestoreCollections.supportTickets)
             .document(shortId)
             .setData(from: ticket)
+        await LocalDataCache.shared.invalidatePrefix("support_tickets_")
         return ticket
         #else
         throw AuthError.serviceUnavailable

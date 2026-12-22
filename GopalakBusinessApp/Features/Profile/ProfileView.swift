@@ -58,7 +58,7 @@ struct ProfileView: View {
             .background(AppColors.authSurface.ignoresSafeArea())
             .navigationBarHidden(true)
             .refreshable {
-                await loadMyBusiness()
+                await loadMyBusiness(forceRefresh: true)
             }
             .confirmationDialog(
                 L10n.Common.selectLanguage(languageManager),
@@ -92,7 +92,7 @@ struct ProfileView: View {
                 Text(L10n.Profile.investorPrompt(languageManager))
             }
             .task(id: isAuthenticated) {
-                await loadMyBusiness()
+                await loadMyBusiness(forceRefresh: false)
             }
         }
     }
@@ -623,7 +623,7 @@ struct ProfileView: View {
         }
     }
 
-    private func loadMyBusiness() async {
+    private func loadMyBusiness(forceRefresh: Bool = false) async {
         guard case .authenticated(let user) = sessionStore.sessionState else {
             myBusinesses = []
             return
@@ -631,7 +631,8 @@ struct ProfileView: View {
         myBusinesses = await businessRepository.fetchBusinessesForUser(
             ownerId: user.uid,
             userEmail: user.email,
-            userPhone: user.mobileNumber
+            userPhone: user.mobileNumber,
+            forceRefresh: forceRefresh
         )
     }
 
