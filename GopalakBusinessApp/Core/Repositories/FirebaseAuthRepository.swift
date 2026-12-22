@@ -259,12 +259,14 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
 
     func logout() {
         #if canImport(FirebaseAuth)
+        let outgoingUid = FirebaseManager.shared.isConfigured ? Auth.auth().currentUser?.uid : nil
         Task { @MainActor in
             FirebaseManager.shared.setCrashlyticsUserId("")
-            AppDelegate.unsubscribeUserTopics()
-        }
-        if FirebaseManager.shared.isConfigured {
-            try? Auth.auth().signOut()
+            await AppDelegate.clearDeviceNotificationAssociation(for: outgoingUid)
+            if FirebaseManager.shared.isConfigured,
+               outgoingUid == nil || Auth.auth().currentUser?.uid == outgoingUid {
+                try? Auth.auth().signOut()
+            }
         }
         #endif
     }

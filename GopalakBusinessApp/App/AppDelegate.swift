@@ -156,6 +156,38 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         #endif
     }
 
+    /// Clears Firestore `fcmToken`, unsubscribes user/business topics, and rotates the FCM token
+    /// while the outgoing user is still authenticated so another account won't receive their pushes.
+    @MainActor
+    static func clearDeviceNotificationAssociation(for uid: String?) async {
+        unsubscribeUserTopics()
+        #if canImport(FirebaseFirestore)
+        if FirebaseManager.shared.isConfigured, let uid, !uid.isEmpty {
+            try? await Firestore.firestore()
+                .collection(AppConfig.FirestoreCollections.users)
+                .document(uid)
+                .updateData(["fcmToken": FieldValue.delete()])
+        }
+        #endif
+        #if canImport(FirebaseMessaging)
+        if FirebaseManager.shared.isConfigured {
+            try? await Messaging.messaging().deleteToken()
+        }
+        #endif
+    }
+
+    /// Syncs FCM token and user/business topic subscriptions immediately after sign-in.
+    @MainActor
+    static func syncCurrentSessionNotifications() {
+        #if canImport(FirebaseMessaging)
+        guard FirebaseManager.shared.isConfigured else { return }
+        if let token = Messaging.messaging().fcmToken, !token.isEmpty {
+            syncFcmToken(token)
+        }
+        syncUserTopics()
+        #endif
+    }
+
     @MainActor
     private static func syncFcmToken(_ token: String) {
         #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)

@@ -71,6 +71,9 @@ final class AppSessionStore {
     func setAuthenticated(_ user: User) {
         sessionState = .authenticated(user)
         showAuthSheet = false
+        Task { @MainActor in
+            AppDelegate.syncCurrentSessionNotifications()
+        }
     }
 
     @MainActor
