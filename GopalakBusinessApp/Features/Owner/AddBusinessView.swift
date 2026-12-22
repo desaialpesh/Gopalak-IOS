@@ -762,11 +762,20 @@ struct AddBusinessView: View {
         let docRef = db.document(existingBusiness?.id ?? newBizId)
         let businessId = docRef.documentID
 
-        let uploadedIds = (try? await imageUploadService.uploadImages(
-            selectedImages,
-            type: "BUSINESS",
-            ownerId: businessId
-        )) ?? []
+        var uploadedIds: [String] = []
+        if !selectedImages.isEmpty {
+            do {
+                uploadedIds = try await imageUploadService.uploadImages(
+                    selectedImages,
+                    type: "BUSINESS",
+                    ownerId: businessId
+                )
+            } catch {
+                feedbackIsError = true
+                feedbackMessage = L10n.Common.genericError(languageManager)
+                return
+            }
+        }
 
         let selectedCat = categories.first { $0.id == selectedCategoryId }
         let catName = selectedCat.map { L10n.Home.categoryName($0.nameKey, languageManager) } ?? selectedCategoryId
