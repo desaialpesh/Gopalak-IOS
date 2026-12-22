@@ -295,4 +295,23 @@ final class GopalakBusinessAppTests: XCTestCase {
         XCTAssertNotNil(ownerEdit["teamMembers"])
         XCTAssertNotNil(ownerEdit["memberContacts"])
     }
+
+    func testUserProfilePatchPreservesServerFields() {
+        let patch = User.buildProfilePatch(
+            fullName: "Alpesh Desai",
+            mobileNumber: "9876543210",
+            whatsappNumber: "9876543210",
+            profilePhoto: "img_profile_1",
+            updatedAt: 5000
+        )
+        XCTAssertEqual(patch["fullName"] as? String, "Alpesh Desai")
+        XCTAssertEqual(patch["mobileNumber"] as? String, "9876543210")
+        XCTAssertEqual(patch["whatsappNumber"] as? String, "9876543210")
+        XCTAssertEqual(patch["profilePhoto"] as? String, "img_profile_1")
+        XCTAssertEqual(patch["updatedAt"] as? Int64, 5000)
+        XCTAssertNil(patch["fcmToken"])
+        XCTAssertNil(patch["createdAt"])
+        XCTAssertNil(patch["status"])
+        XCTAssertNil(patch["deletedAt"])
+    }
 }

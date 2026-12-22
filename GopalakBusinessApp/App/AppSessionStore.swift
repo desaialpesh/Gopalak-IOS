@@ -45,6 +45,20 @@ final class AppSessionStore {
         showAuthSheet = false
     }
 
+    @MainActor
+    func refreshUserProfile() async {
+        guard authRepository.isUserLoggedIn,
+              let fetched = await authRepository.fetchCurrentUserProfile() else {
+            return
+        }
+        if fetched.isDeleted {
+            authRepository.logout()
+            sessionState = .guest
+            return
+        }
+        sessionState = .authenticated(fetched)
+    }
+
     func continueAsGuest() {
         sessionState = .guest
         showAuthSheet = false

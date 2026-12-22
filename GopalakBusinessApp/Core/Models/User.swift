@@ -59,4 +59,22 @@ struct User: Codable, Identifiable, Sendable, Equatable {
         self.updatedAt = try container.decodeIfPresent(Int64.self, forKey: .updatedAt) ?? 0
         self.deletedAt = try container.decodeIfPresent(Int64.self, forKey: .deletedAt) ?? 0
     }
+
+    /// Builds a field-limited Firestore patch for profile edits so server-managed or
+    /// unrelated fields (`fcmToken`, `createdAt`, `status`, `deletedAt`) are preserved.
+    static func buildProfilePatch(
+        fullName: String,
+        mobileNumber: String,
+        whatsappNumber: String,
+        profilePhoto: String,
+        updatedAt: Int64
+    ) -> [String: Any] {
+        [
+            "fullName": fullName,
+            "mobileNumber": mobileNumber,
+            "whatsappNumber": whatsappNumber,
+            "profilePhoto": profilePhoto,
+            "updatedAt": updatedAt
+        ]
+    }
 }

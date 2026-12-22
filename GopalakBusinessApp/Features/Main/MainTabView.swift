@@ -42,6 +42,7 @@ struct MainTabView: View {
             }
         }
         .task {
+            await sessionStore.refreshUserProfile()
             await updateService.checkForUpdateIfNeeded()
         }
         .appUpdatePrompt(service: updateService, languageManager: languageManager)

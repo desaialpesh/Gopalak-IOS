@@ -36,6 +36,31 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         #endif
     }
 
+    func fetchCurrentUserProfile() async -> User? {
+        #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured,
+              let fbUser = Auth.auth().currentUser else {
+            return nil
+        }
+        do {
+            let doc = try await Firestore.firestore()
+                .collection(AppConfig.FirestoreCollections.users)
+                .document(fbUser.uid)
+                .getDocument()
+            guard doc.exists, var user = try? doc.data(as: User.self) else {
+                return nil
+            }
+            if user.uid.isEmpty { user.uid = fbUser.uid }
+            if user.email.isEmpty { user.email = fbUser.email ?? "" }
+            return user
+        } catch {
+            return nil
+        }
+        #else
+        return nil
+        #endif
+    }
+
     func login(email: String, password: String) async throws -> User {
         #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)
         guard FirebaseManager.shared.isConfigured else {
@@ -139,10 +164,17 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         }
         var updated = user
         updated.updatedAt = Int64(Date().timeIntervalSince1970 * 1000)
-        try Firestore.firestore()
+        let patch = User.buildProfilePatch(
+            fullName: updated.fullName,
+            mobileNumber: updated.mobileNumber,
+            whatsappNumber: updated.whatsappNumber,
+            profilePhoto: updated.profilePhoto,
+            updatedAt: updated.updatedAt
+        )
+        try await Firestore.firestore()
             .collection(AppConfig.FirestoreCollections.users)
             .document(updated.uid)
-            .setData(from: updated)
+            .setData(patch, merge: true)
         await syncAuthDisplayName(updated.fullName)
         return updated
         #else

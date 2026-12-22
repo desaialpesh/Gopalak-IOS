@@ -141,6 +141,15 @@ struct EditProfileView: View {
                 isWhatsappDifferent = !user.whatsappNumber.isEmpty && user.whatsappNumber != user.mobileNumber
             }
         }
+        .task {
+            if let hydrated = await authRepository.fetchCurrentUserProfile() {
+                sessionStore.setAuthenticated(hydrated)
+                fullName = hydrated.fullName
+                mobileNumber = hydrated.mobileNumber
+                whatsappNumber = hydrated.whatsappNumber
+                isWhatsappDifferent = !hydrated.whatsappNumber.isEmpty && hydrated.whatsappNumber != hydrated.mobileNumber
+            }
+        }
         .alert(L10n.EditProfile.deleteAccount(languageManager), isPresented: $showDeletePrompt) {
             SecureField(L10n.Auth.placeholderPassword(languageManager), text: $deletePassword)
             Button(L10n.EditProfile.deleteAccount(languageManager), role: .destructive) {
@@ -174,6 +183,10 @@ struct EditProfileView: View {
         }
 
         guard case .authenticated(var currentUser) = sessionStore.sessionState else { return }
+        if currentUser.profilePhoto.isEmpty, selectedPhotoImage == nil,
+           let hydrated = await authRepository.fetchCurrentUserProfile() {
+            currentUser = hydrated
+        }
         currentUser.fullName = trimmedName
         currentUser.mobileNumber = cleanMobile
         currentUser.whatsappNumber = cleanWhatsapp
