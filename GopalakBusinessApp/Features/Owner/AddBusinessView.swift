@@ -36,6 +36,7 @@ struct AddBusinessView: View {
     @State private var isSubmitting = false
     @State private var feedbackMessage: String? = nil
     @State private var feedbackIsError = false
+    @State private var hasLoadedExisting = false
     @State private var allowReviews: Bool = true
     @State private var reviewsCount: Int = 0
     @State private var rating: Double = 0.0
@@ -79,7 +80,8 @@ struct AddBusinessView: View {
                     .pickerStyle(.menu)
                     .tint(AppColors.brandPrimary)
                     .onChange(of: selectedCategoryId) { _, _ in
-                        if let firstSub = subcategoriesForSelectedCategory.first {
+                        if !subcategoriesForSelectedCategory.contains(where: { $0.id == selectedSubcategoryId }),
+                           let firstSub = subcategoriesForSelectedCategory.first {
                             selectedSubcategoryId = firstSub.id
                             subcategory = L10n.Common.localized(firstSub.nameKey, languageManager)
                         }
@@ -112,7 +114,8 @@ struct AddBusinessView: View {
                     .pickerStyle(.menu)
                     .tint(AppColors.brandPrimary)
                     .onChange(of: selectedDistrictId) { _, _ in
-                        if let firstCity = citiesForSelectedDistrict.first {
+                        if !citiesForSelectedDistrict.contains(where: { $0.id == selectedCityId }),
+                           let firstCity = citiesForSelectedDistrict.first {
                             selectedCityId = firstCity.id
                         }
                     }
@@ -358,13 +361,9 @@ struct AddBusinessView: View {
         .navigationBarTitleDisplayMode(.inline)
         .hideBottomChrome()
         .onAppear {
-            if selectedSubcategoryId.isEmpty, let firstSub = subcategoriesForSelectedCategory.first {
-                selectedSubcategoryId = firstSub.id
-                if subcategory.isEmpty {
-                    subcategory = L10n.Common.localized(firstSub.nameKey, languageManager)
-                }
-            }
-            if let existing = existingBusiness, name.isEmpty {
+            if let existing = existingBusiness {
+                guard !hasLoadedExisting else { return }
+                hasLoadedExisting = true
                 name = existing.name
                 selectedCategoryId = existing.categoryId.isEmpty ? selectedCategoryId : existing.categoryId
                 selectedSubcategoryId = existing.subcategoryId
@@ -386,6 +385,11 @@ struct AddBusinessView: View {
                 primaryImageId = existing.primaryImageId
                 latitude = existing.latitude
                 longitude = existing.longitude
+            } else if selectedSubcategoryId.isEmpty, let firstSub = subcategoriesForSelectedCategory.first {
+                selectedSubcategoryId = firstSub.id
+                if subcategory.isEmpty {
+                    subcategory = L10n.Common.localized(firstSub.nameKey, languageManager)
+                }
             }
         }
         .sheet(isPresented: $showLocationPicker) {
