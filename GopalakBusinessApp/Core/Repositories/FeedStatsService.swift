@@ -68,7 +68,7 @@ enum FeedStatsService {
         guard FirebaseManager.shared.isConfigured, !cleanId.isEmpty else { return nil }
         let ref = Database.database().reference(withPath: AppConfig.RealtimeDBNodes.postStats).child(cleanId)
         return await withCheckedContinuation { continuation in
-            ref.observeSingleEvent(of: .value) { snapshot in
+            ref.observeSingleEvent(of: .value, with: { snapshot in
                 guard let dict = snapshot.value as? [String: Any] else {
                     continuation.resume(returning: nil)
                     return
@@ -80,7 +80,9 @@ enum FeedStatsService {
                     sharesCount: (dict["sharesCount"] as? NSNumber)?.intValue ?? 0
                 )
                 continuation.resume(returning: stats)
-            }
+            }, withCancel: { _ in
+                continuation.resume(returning: nil)
+            })
         }
         #else
         return nil

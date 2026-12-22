@@ -15,7 +15,13 @@ struct FeedView: View {
     @State private var viewedPostIds: Set<String> = []
     @State private var selectedFilter: FeedFilter = .all
     @State private var isLoading = false
+    @State private var isLoadingMore = false
+    @State private var hasMorePosts = true
     @State private var editableBusinessIds: Set<String> = []
+    #if canImport(FirebaseFirestore)
+    @State private var lastPostDocument: DocumentSnapshot? = nil
+    #endif
+    private let pageSize = 20
 
     private enum FeedFilter: String, CaseIterable, Identifiable {
         case all, offer, stock, announcement, timings
@@ -266,6 +272,15 @@ struct FeedView: View {
                                     }
                                 }
                             }
+
+                            if hasMorePosts {
+                                ProgressView()
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 12)
+                                    .onAppear {
+                                        Task { await loadMorePosts() }
+                                    }
+                            }
                         }
                     }
                 }
@@ -390,20 +405,61 @@ struct FeedView: View {
         guard FirebaseManager.shared.isConfigured else { return }
         isLoading = true
         defer { isLoading = false }
+        lastPostDocument = nil
+        hasMorePosts = false
         do {
             let snapshot = try await Firestore.firestore()
                 .collection(AppConfig.FirestoreCollections.feedPosts)
                 .order(by: "timestamp", descending: true)
-                .limit(to: 30)
+                .limit(to: pageSize)
                 .getDocuments()
-            posts = snapshot.documents.compactMap { doc in
+            let loaded = snapshot.documents.compactMap { doc -> FeedPostItem? in
                 var item = try? doc.data(as: FeedPostItem.self)
                 if item?.id.isEmpty == true { item?.id = doc.documentID }
-                return item?.status.uppercased() == "DELETED" ? nil : item
+                return item?.status.uppercased() == User.statusDeleted ? nil : item
             }
-            await loadLikedStates()
+            posts = loaded
+            lastPostDocument = snapshot.documents.last
+            hasMorePosts = snapshot.documents.count == pageSize
+            await loadLikedStates(for: loaded.map(\.id), reset: true)
         } catch {
             posts = []
+            hasMorePosts = false
+        }
+        #endif
+    }
+
+    private func loadMorePosts() async {
+        #if canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured,
+              !isLoading,
+              !isLoadingMore,
+              hasMorePosts,
+              let lastPostDocument else { return }
+        isLoadingMore = true
+        defer { isLoadingMore = false }
+        do {
+            let snapshot = try await Firestore.firestore()
+                .collection(AppConfig.FirestoreCollections.feedPosts)
+                .order(by: "timestamp", descending: true)
+                .start(afterDocument: lastPostDocument)
+                .limit(to: pageSize)
+                .getDocuments()
+            let existingIds = Set(posts.map(\.id))
+            let newItems = snapshot.documents.compactMap { doc -> FeedPostItem? in
+                var item = try? doc.data(as: FeedPostItem.self)
+                if item?.id.isEmpty == true { item?.id = doc.documentID }
+                guard let valid = item,
+                      valid.status.uppercased() != User.statusDeleted,
+                      !existingIds.contains(valid.id) else { return nil }
+                return valid
+            }
+            posts.append(contentsOf: newItems)
+            self.lastPostDocument = snapshot.documents.last ?? lastPostDocument
+            hasMorePosts = snapshot.documents.count == pageSize
+            await loadLikedStates(for: newItems.map(\.id), reset: false)
+        } catch {
+            // Keep existing posts on pagination error
         }
         #endif
     }
@@ -441,16 +497,17 @@ struct FeedView: View {
         #endif
     }
 
-    private func loadLikedStates() async {
+    private func loadLikedStates(for ids: [String], reset: Bool) async {
         guard case .authenticated(let user) = sessionStore.sessionState else {
             likedPostIds = []
             return
         }
         #if canImport(FirebaseFirestore)
         guard FirebaseManager.shared.isConfigured else { return }
+        if reset { likedPostIds = [] }
+        guard !ids.isEmpty else { return }
         let db = Firestore.firestore().collection(AppConfig.FirestoreCollections.feedPosts)
-        let ids = posts.map(\.id)
-        var liked: Set<String> = []
+        var liked: Set<String> = reset ? [] : likedPostIds
         await withTaskGroup(of: String?.self) { group in
             for postId in ids {
                 group.addTask {
