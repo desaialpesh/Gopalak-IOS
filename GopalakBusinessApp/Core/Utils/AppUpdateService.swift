@@ -51,31 +51,33 @@ final class AppUpdateService {
         var remoteMessage = ""
 
         #if canImport(FirebaseRemoteConfig)
-        let rc = RemoteConfig.remoteConfig()
-        let settings = RemoteConfigSettings()
-        #if DEBUG
-        settings.minimumFetchInterval = 0
-        #else
-        settings.minimumFetchInterval = 3600
-        #endif
-        rc.configSettings = settings
-        rc.setDefaults([
-            "ios_minimum_version": currentVersion as NSString,
-            "ios_latest_version": currentVersion as NSString,
-            "ios_force_update": NSNumber(value: false),
-            "force_update": NSNumber(value: false),
-            "ios_store_url": "" as NSString,
-            "update_title": "Update Available" as NSString,
-            "update_message": "A new version of Gopalak Business App is available. Please update to continue." as NSString
-        ])
+        if FirebaseManager.shared.isConfigured {
+            let rc = RemoteConfig.remoteConfig()
+            let settings = RemoteConfigSettings()
+            #if DEBUG
+            settings.minimumFetchInterval = 0
+            #else
+            settings.minimumFetchInterval = 3600
+            #endif
+            rc.configSettings = settings
+            rc.setDefaults([
+                "ios_minimum_version": currentVersion as NSString,
+                "ios_latest_version": currentVersion as NSString,
+                "ios_force_update": NSNumber(value: false),
+                "force_update": NSNumber(value: false),
+                "ios_store_url": "" as NSString,
+                "update_title": "Update Available" as NSString,
+                "update_message": "A new version of Gopalak Business App is available. Please update to continue." as NSString
+            ])
 
-        _ = try? await rc.fetchAndActivate()
-        minVersion = rc.configValue(forKey: "ios_minimum_version").stringValue
-        latestVersion = rc.configValue(forKey: "ios_latest_version").stringValue
-        remoteForce = rc.configValue(forKey: "ios_force_update").boolValue || rc.configValue(forKey: "force_update").boolValue
-        remoteStoreURLString = rc.configValue(forKey: "ios_store_url").stringValue
-        remoteTitle = rc.configValue(forKey: "update_title").stringValue
-        remoteMessage = rc.configValue(forKey: "update_message").stringValue
+            _ = try? await rc.fetchAndActivate()
+            minVersion = rc.configValue(forKey: "ios_minimum_version").stringValue
+            latestVersion = rc.configValue(forKey: "ios_latest_version").stringValue
+            remoteForce = rc.configValue(forKey: "ios_force_update").boolValue || rc.configValue(forKey: "force_update").boolValue
+            remoteStoreURLString = rc.configValue(forKey: "ios_store_url").stringValue
+            remoteTitle = rc.configValue(forKey: "update_title").stringValue
+            remoteMessage = rc.configValue(forKey: "update_message").stringValue
+        }
         #endif
 
         let lookupResult = await fetchAppStoreLookup()
