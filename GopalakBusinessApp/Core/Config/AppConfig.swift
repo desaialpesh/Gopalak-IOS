@@ -4,6 +4,7 @@ import Foundation
 enum AppConfig {
     enum FirestoreCollections {
         static let users = "users"
+        static let userDirectory = "user_directory"
         static let businesses = "businesses"
         static let feedPosts = "feed_posts"
         static let likes = "likes"

@@ -11,6 +11,7 @@ struct User: Codable, Identifiable, Sendable, Equatable {
     var mobileNumber: String
     var whatsappNumber: String
     var profilePhoto: String
+    var allowNumberSearch: Bool
     var status: String
     var createdAt: Int64
     var updatedAt: Int64
@@ -35,6 +36,7 @@ struct User: Codable, Identifiable, Sendable, Equatable {
         mobileNumber: String = "",
         whatsappNumber: String = "",
         profilePhoto: String = "",
+        allowNumberSearch: Bool = false,
         status: String = User.statusActive,
         createdAt: Int64 = Int64(Date().timeIntervalSince1970 * 1000),
         updatedAt: Int64 = Int64(Date().timeIntervalSince1970 * 1000),
@@ -46,6 +48,7 @@ struct User: Codable, Identifiable, Sendable, Equatable {
         self.mobileNumber = mobileNumber
         self.whatsappNumber = whatsappNumber
         self.profilePhoto = profilePhoto
+        self.allowNumberSearch = allowNumberSearch
         self.status = status
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -60,6 +63,7 @@ struct User: Codable, Identifiable, Sendable, Equatable {
         self.mobileNumber = try container.decodeIfPresent(String.self, forKey: .mobileNumber) ?? ""
         self.whatsappNumber = try container.decodeIfPresent(String.self, forKey: .whatsappNumber) ?? ""
         self.profilePhoto = try container.decodeIfPresent(String.self, forKey: .profilePhoto) ?? ""
+        self.allowNumberSearch = try container.decodeIfPresent(Bool.self, forKey: .allowNumberSearch) ?? false
         self.status = try container.decodeIfPresent(String.self, forKey: .status) ?? Self.statusActive
         self.createdAt = try container.decodeIfPresent(Int64.self, forKey: .createdAt) ?? 0
         self.updatedAt = try container.decodeIfPresent(Int64.self, forKey: .updatedAt) ?? 0
@@ -73,6 +77,7 @@ struct User: Codable, Identifiable, Sendable, Equatable {
         mobileNumber: String,
         whatsappNumber: String,
         profilePhoto: String,
+        allowNumberSearch: Bool,
         updatedAt: Int64
     ) -> [String: Any] {
         [
@@ -80,6 +85,7 @@ struct User: Codable, Identifiable, Sendable, Equatable {
             "mobileNumber": mobileNumber,
             "whatsappNumber": whatsappNumber,
             "profilePhoto": profilePhoto,
+            "allowNumberSearch": allowNumberSearch,
             "updatedAt": updatedAt
         ]
     }

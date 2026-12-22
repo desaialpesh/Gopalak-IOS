@@ -28,6 +28,8 @@ struct ProfileView: View {
 
                     if !isAuthenticated {
                         guestOwnerPromoCard
+                    } else if !myBusinesses.isEmpty {
+                        myBusinessSection
                     }
 
                     businessOwnersSection
@@ -283,6 +285,25 @@ struct ProfileView: View {
         .buttonStyle(.plain)
     }
 
+    // MARK: - My Business Section (Separate Card per Business)
+
+    private var myBusinessSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L10n.Profile.myBusinessSection(languageManager))
+                .font(AppTypography.sectionTitle)
+                .foregroundStyle(AppColors.textPrimary)
+                .padding(.top, 4)
+
+            ForEach(Array(myBusinesses.enumerated()), id: \.element.id) { idx, biz in
+                AppCard {
+                    VStack(spacing: 14) {
+                        businessManagementSection(for: biz, at: idx)
+                    }
+                }
+            }
+        }
+    }
+
     // MARK: - Business Owners & Services Section
 
     private var businessOwnersSection: some View {
@@ -295,42 +316,21 @@ struct ProfileView: View {
             AppCard {
                 VStack(spacing: 14) {
                     if isAuthenticated {
-                        if myBusinesses.isEmpty {
-                            // Register My Business
-                            NavigationLink {
-                                AddBusinessView()
-                            } label: {
-                                actionRow(
-                                    icon: "storefront.fill",
-                                    iconColor: AppColors.brandPrimary,
-                                    title: L10n.Owner.registerBusiness(languageManager),
-                                    subtitle: L10n.Profile.registerBusinessDesc(languageManager)
-                                )
-                            }
-                            .buttonStyle(.plain)
-                        } else {
-                            ForEach(Array(myBusinesses.enumerated()), id: \.element.id) { idx, biz in
-                                if idx > 0 { Divider() }
-                                businessManagementSection(for: biz, at: idx)
-                            }
-
-                            Divider()
-                            NavigationLink {
-                                AddBusinessView()
-                            } label: {
-                                actionRow(
-                                    icon: "plus.circle.fill",
-                                    iconColor: AppColors.brandAccent,
-                                    title: L10n.Owner.registerBusiness(languageManager),
-                                    subtitle: L10n.Profile.registerBusinessDesc(languageManager)
-                                )
-                            }
-                            .buttonStyle(.plain)
+                        NavigationLink {
+                            AddBusinessView()
+                        } label: {
+                            actionRow(
+                                icon: myBusinesses.isEmpty ? "storefront.fill" : "plus.circle.fill",
+                                iconColor: myBusinesses.isEmpty ? AppColors.brandPrimary : AppColors.brandAccent,
+                                title: L10n.Owner.registerBusiness(languageManager),
+                                subtitle: L10n.Profile.registerBusinessDesc(languageManager)
+                            )
                         }
+                        .buttonStyle(.plain)
 
                         Divider()
 
-                        // 4. Register as Investor
+                        // Register as Investor
                         Button {
                             investorInterestText = ""
                             showInvestorDialog = true

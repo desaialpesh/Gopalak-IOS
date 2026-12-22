@@ -10,6 +10,7 @@ import FirebaseFirestore
 
 /// Firebase-backed implementation of `AuthRepositoryProtocol` matching Android `AuthRepository.java`.
 final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable {
+    static let shared = FirebaseAuthRepository()
     private static let usersCollection = "users"
     private let cacheLock = NSLock()
     private var cachedProfileUser: User?
@@ -221,6 +222,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
             mobileNumber: updated.mobileNumber,
             whatsappNumber: updated.whatsappNumber,
             profilePhoto: updated.profilePhoto,
+            allowNumberSearch: updated.allowNumberSearch,
             updatedAt: updated.updatedAt
         )
         try await Firestore.firestore()
@@ -228,6 +230,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
             .document(updated.uid)
             .setData(patch, merge: true)
         await syncAuthDisplayName(updated.fullName)
+        await syncUserDirectory(for: updated)
         setCachedUser(updated)
         return updated
         #else
@@ -277,6 +280,7 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         ], forDocument: db.collection(AppConfig.FirestoreCollections.users).document(uid), merge: true)
 
         try await batch.commit()
+        try? await db.collection(AppConfig.FirestoreCollections.userDirectory).document(uid).delete()
         try await fbUser.delete()
         logout()
         #else
@@ -298,6 +302,95 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         }
         #endif
     }
+
+    // MARK: - User Lookup & Privacy
+
+    /// Updates whether other business owners can find this user by searching their mobile number.
+    func updateAllowNumberSearch(_ allowed: Bool) async throws -> User {
+        #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured,
+              let current = currentUser() else {
+            throw AuthError.serviceUnavailable
+        }
+        var updated = current
+        updated.allowNumberSearch = allowed
+        updated.updatedAt = Int64(Date().timeIntervalSince1970 * 1000)
+
+        try await Firestore.firestore()
+            .collection(AppConfig.FirestoreCollections.users)
+            .document(updated.uid)
+            .setData([
+                "allowNumberSearch": allowed,
+                "updatedAt": updated.updatedAt
+            ], merge: true)
+        await syncUserDirectory(for: updated)
+        setCachedUser(updated)
+        return updated
+        #else
+        throw AuthError.serviceUnavailable
+        #endif
+    }
+
+    /// Searches `user_directory` by normalized 10-digit mobile number (supporting `9876543210`, `+919876543210`, `919876543210`),
+    /// returning the first active `User` who has opted in (`allowNumberSearch == true`), or `nil` if not found.
+    func findUserByMobileNumber(_ rawNumber: String) async throws -> User? {
+        #if canImport(FirebaseFirestore)
+        guard FirebaseManager.shared.isConfigured else {
+            throw AuthError.serviceUnavailable
+        }
+        let normalized = TeamMember.normalizeContact(rawNumber)
+        let digitsOnly = normalized.filter(\.isNumber)
+        guard digitsOnly.count >= 10 else {
+            return nil
+        }
+        let candidates = Array(Set([digitsOnly, "+91" + digitsOnly, "91" + digitsOnly]))
+        let snap = try await Firestore.firestore()
+            .collection(AppConfig.FirestoreCollections.userDirectory)
+            .whereField("mobileNumber", in: candidates)
+            .limit(to: 5)
+            .getDocuments()
+
+        for doc in snap.documents {
+            let data = doc.data()
+            let allowSearch = (data["allowNumberSearch"] as? Bool) ?? false
+            guard allowSearch else { continue }
+            let uid = (data["uid"] as? String) ?? doc.documentID
+            let fullName = (data["fullName"] as? String) ?? ""
+            let mobile = (data["mobileNumber"] as? String) ?? digitsOnly
+            return User(
+                uid: uid,
+                email: "",
+                fullName: fullName,
+                mobileNumber: mobile,
+                allowNumberSearch: true
+            )
+        }
+        return nil
+        #else
+        throw AuthError.serviceUnavailable
+        #endif
+    }
+
+    #if canImport(FirebaseFirestore)
+    private func syncUserDirectory(for user: User) async {
+        guard FirebaseManager.shared.isConfigured, !user.uid.isEmpty else { return }
+        let ref = Firestore.firestore()
+            .collection(AppConfig.FirestoreCollections.userDirectory)
+            .document(user.uid)
+        let normalizedMobile = TeamMember.normalizeContact(user.mobileNumber).filter(\.isNumber)
+        if user.allowNumberSearch && !user.isDeleted && normalizedMobile.count >= 10 {
+            try? await ref.setData([
+                "uid": user.uid,
+                "fullName": user.fullName,
+                "mobileNumber": normalizedMobile,
+                "allowNumberSearch": true,
+                "updatedAt": user.updatedAt
+            ], merge: true)
+        } else {
+            try? await ref.delete()
+        }
+    }
+    #endif
 
     // MARK: - Helpers
 

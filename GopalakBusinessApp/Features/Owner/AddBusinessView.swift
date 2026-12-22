@@ -43,6 +43,9 @@ struct AddBusinessView: View {
     @State private var newMemberContact: String = ""
     @State private var newMemberRole: String = TeamMember.roleManager
     @State private var teamError: String? = nil
+    @State private var isSearchingMember = false
+    @State private var searchedMemberUser: User? = nil
+    @State private var memberSearchNotFound = false
     @State private var customTags: [String] = []
     @State private var newTagText: String = ""
     @State private var tagError: String? = nil
@@ -535,6 +538,7 @@ struct AddBusinessView: View {
                 .font(AppTypography.caption)
                 .foregroundStyle(AppColors.textSecondary)
 
+            // 1. Search by mobile number or email
             HStack(spacing: 8) {
                 TextField(
                     "",
@@ -544,18 +548,86 @@ struct AddBusinessView: View {
                 .font(AppTypography.bodyInput)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
+                .submitLabel(.search)
+                .onSubmit {
+                    Task { await searchMemberByMobile() }
+                }
+                .onChange(of: newMemberContact) { _, _ in
+                    searchedMemberUser = nil
+                    memberSearchNotFound = false
+                    teamError = nil
+                }
                 .padding(.horizontal, 10)
                 .padding(.vertical, 9)
                 .background(RoundedRectangle(cornerRadius: 10).fill(Color.white))
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(AppColors.inputBorder, lineWidth: 1))
 
-                Picker(L10n.Team.roleHint(languageManager), selection: $newMemberRole) {
-                    ForEach(TeamMember.allRoles, id: \.self) { role in
-                        Text(role).tag(role)
+                Button {
+                    Task { await searchMemberByMobile() }
+                } label: {
+                    HStack(spacing: 5) {
+                        if isSearchingMember {
+                            ProgressView()
+                                .controlSize(.small)
+                                .tint(.white)
+                        } else {
+                            Image(systemName: "magnifyingglass")
+                                .font(.system(size: 13, weight: .semibold))
+                        }
+                        Text(L10n.Team.searchBtn(languageManager))
+                            .font(AppTypography.badge)
                     }
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.brandPrimary))
                 }
-                .pickerStyle(.menu)
-                .tint(AppColors.brandPrimary)
+                .buttonStyle(.plain)
+                .disabled(isSearchingMember || newMemberContact.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+
+            // 2. Search Result Preview / Error
+            if let foundUser = searchedMemberUser {
+                HStack(spacing: 10) {
+                    let displayName = foundUser.fullName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        ? foundUser.email
+                        : foundUser.fullName
+                    let initials = displayName
+                        .split(whereSeparator: \.isWhitespace)
+                        .prefix(2)
+                        .compactMap { $0.first.map(String.init) }
+                        .joined()
+                        .uppercased()
+
+                    Text(initials.isEmpty ? "U" : initials)
+                        .font(AppTypography.badge)
+                        .foregroundStyle(AppColors.verifiedGreen)
+                        .frame(width: 32, height: 32)
+                        .background(Circle().fill(AppColors.tealContainer))
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(displayName)
+                            .font(AppTypography.fieldLabel)
+                            .foregroundStyle(AppColors.textPrimary)
+                        if !foundUser.mobileNumber.isEmpty {
+                            Text(foundUser.mobileNumber)
+                                .font(AppTypography.caption)
+                                .foregroundStyle(AppColors.textSecondary)
+                        }
+                    }
+
+                    Spacer()
+
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(AppColors.verifiedGreen)
+                }
+                .padding(10)
+                .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.tealContainer.opacity(0.35)))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(AppColors.verifiedGreen.opacity(0.5), lineWidth: 1))
+            } else if memberSearchNotFound {
+                Text(L10n.Team.userNotFound(languageManager))
+                    .font(AppTypography.caption)
+                    .foregroundStyle(AppColors.amberDarkText)
             }
 
             if let teamError {
@@ -564,17 +636,47 @@ struct AddBusinessView: View {
                     .foregroundStyle(AppColors.error)
             }
 
-            Button {
-                addTeamMember()
-            } label: {
-                Text(L10n.Team.addMember(languageManager))
-                    .font(AppTypography.badge)
-                    .foregroundStyle(.white)
+            // 3. Role selection + Add Member action row
+            HStack(spacing: 10) {
+                Menu {
+                    ForEach(TeamMember.allRoles, id: \.self) { role in
+                        Button(role) {
+                            newMemberRole = role
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        Text("\(L10n.Team.roleHint(languageManager)): \(newMemberRole)")
+                            .font(AppTypography.badge)
+                            .foregroundStyle(AppColors.textPrimary)
+                            .lineLimit(1)
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(AppColors.textSecondary)
+                    }
+                    .fixedSize(horizontal: true, vertical: false)
                     .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.brandPrimary))
+                    .padding(.vertical, 10)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.white))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(AppColors.inputBorder, lineWidth: 1))
+                }
+
+                Spacer()
+
+                Button {
+                    addTeamMember()
+                } label: {
+                    Text(L10n.Team.addMember(languageManager))
+                        .font(AppTypography.badge)
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.brandPrimary))
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
 
             if teamMembers.isEmpty {
                 Text(L10n.Team.empty(languageManager))
@@ -653,8 +755,49 @@ struct AddBusinessView: View {
             teamError = L10n.Team.memberExists(languageManager)
             return
         }
-        teamMembers.append(TeamMember(contact: trimmed, role: newMemberRole))
+        if let foundUser = searchedMemberUser,
+           TeamMember.normalizeContact(foundUser.mobileNumber) == normalized || TeamMember.normalizeContact(trimmed) == normalized {
+            teamMembers.append(
+                TeamMember(
+                    uid: foundUser.uid,
+                    name: foundUser.fullName,
+                    contact: normalized,
+                    role: newMemberRole
+                )
+            )
+        } else {
+            teamMembers.append(TeamMember(contact: trimmed, role: newMemberRole))
+        }
         newMemberContact = ""
+        searchedMemberUser = nil
+        memberSearchNotFound = false
+    }
+
+    private func searchMemberByMobile() async {
+        guard canManageTeamMembers else { return }
+        teamError = nil
+        memberSearchNotFound = false
+        searchedMemberUser = nil
+
+        let normalized = TeamMember.normalizeContact(newMemberContact)
+        let digitsOnly = normalized.filter(\.isNumber)
+        guard digitsOnly.count >= 10 else {
+            teamError = L10n.Team.invalidMobile(languageManager)
+            return
+        }
+
+        isSearchingMember = true
+        defer { isSearchingMember = false }
+
+        do {
+            if let user = try await FirebaseAuthRepository.shared.findUserByMobileNumber(digitsOnly) {
+                searchedMemberUser = user
+            } else {
+                memberSearchNotFound = true
+            }
+        } catch {
+            teamError = error.localizedDescription
+        }
     }
 
     private var customTagsSection: some View {

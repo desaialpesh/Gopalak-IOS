@@ -17,6 +17,16 @@
         }
       }
     },
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "%lld" : {
 
     },
@@ -1053,6 +1063,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्रोफ़ाइल सहेजें"
+          }
+        }
+      }
+    },
+    "btn_search_member" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "શોધો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोजें"
           }
         }
       }
@@ -9225,6 +9258,29 @@
         }
       }
     },
+    "err_team_invalid_mobile" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a valid 10-digit mobile number to search"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "શોધવા માટે માન્ય 10-અંકનો મોબાઇલ નંબર દાખલ કરો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोजने के लिए मान्य 10-अंकीय मोबाइल नंबर दर्ज करें"
+          }
+        }
+      }
+    },
     "err_team_member_exists" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9244,6 +9300,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इस टीम सदस्य के पास पहले से ही एक्सेस है"
+          }
+        }
+      }
+    },
+    "err_team_user_not_found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No registered user found with this mobile number"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "આ મોબાઇલ નંબર સાથે કોઈ રજિસ્ટર્ડ યુઝર મળ્યો નથી"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस मोबाइल नंबर से कोई पंजीकृत उपयोगकर्ता नहीं मिला"
           }
         }
       }
@@ -13190,6 +13269,52 @@
         }
       }
     },
+    "profile_allow_number_search" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow search by mobile number"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "મોબાઇલ નંબર દ્વારા શોધવાની મંજૂરી આપો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मोबाइल नंबर से खोज की अनुमति दें"
+          }
+        }
+      }
+    },
+    "profile_allow_number_search_desc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let business owners find your name by mobile number when adding team members"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ટીમ સભ્યો ઉમેરતી વખતે બિઝનેસ માલિકોને તમારા મોબાઇલ નંબરથી તમારું નામ શોધવા દો"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टीम सदस्य जोड़ते समय बिज़नेस मालिकों को आपके मोबाइल नंबर से आपका नाम खोजने दें"
+          }
+        }
+      }
+    },
     "profile_delete_account" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -13347,6 +13472,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मेरा व्यवसाय: %@"
+          }
+        }
+      }
+    },
+    "profile_my_business_section" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Business"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "મારો બિઝનેસ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरा बिज़नेस"
           }
         }
       }

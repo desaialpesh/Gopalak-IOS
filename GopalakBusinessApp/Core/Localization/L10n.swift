@@ -159,6 +159,9 @@ enum L10n {
         static func registerBusinessDesc(_ lm: LanguageManager) -> String { tr("sub_register_business_desc", lm) }
         static func editBusiness(_ lm: LanguageManager) -> String { tr("btn_edit_business", lm) }
         static func editBusinessDesc(_ lm: LanguageManager) -> String { tr("sub_edit_business_desc", lm) }
+        static func allowNumberSearch(_ lm: LanguageManager) -> String { tr("profile_allow_number_search", lm) }
+        static func allowNumberSearchDesc(_ lm: LanguageManager) -> String { tr("profile_allow_number_search_desc", lm) }
+        static func myBusinessSection(_ lm: LanguageManager) -> String { tr("profile_my_business_section", lm) }
         static func managePosts(_ lm: LanguageManager) -> String { tr("btn_manage_posts", lm) }
         static func managePostsSub(_ lm: LanguageManager) -> String { tr("profile_manage_posts_sub", lm) }
         static func applyLoan(_ lm: LanguageManager) -> String { tr("title_apply_business_loan", lm) }
@@ -440,6 +443,9 @@ enum L10n {
         static func memberExists(_ lm: LanguageManager) -> String { tr("err_team_member_exists", lm) }
         static func addMember(_ lm: LanguageManager) -> String { tr("btn_add_member", lm) }
         static func roleOwner(_ lm: LanguageManager) -> String { tr("role_owner", lm) }
+        static func searchBtn(_ lm: LanguageManager) -> String { tr("btn_search_member", lm) }
+        static func userNotFound(_ lm: LanguageManager) -> String { tr("err_team_user_not_found", lm) }
+        static func invalidMobile(_ lm: LanguageManager) -> String { tr("err_team_invalid_mobile", lm) }
     }
 
     enum Tags {

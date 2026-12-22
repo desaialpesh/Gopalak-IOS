@@ -10,6 +10,7 @@ struct EditProfileView: View {
     @State private var mobileNumber: String = ""
     @State private var whatsappNumber: String = ""
     @State private var isWhatsappDifferent: Bool = false
+    @State private var allowNumberSearch: Bool = false
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var selectedPhotoImage: UIImage? = nil
     @State private var isSaving: Bool = false
@@ -103,6 +104,21 @@ struct EditProfileView: View {
                             )
                         }
 
+                        Divider()
+                            .padding(.vertical, 2)
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Toggle(L10n.Profile.allowNumberSearch(languageManager), isOn: $allowNumberSearch)
+                                .font(AppTypography.fieldLabel)
+                                .foregroundStyle(AppColors.textPrimary)
+                                .tint(AppColors.brandPrimary)
+
+                            Text(L10n.Profile.allowNumberSearchDesc(languageManager))
+                                .font(AppTypography.caption)
+                                .foregroundStyle(AppColors.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+
                         PrimaryButton(
                             title: L10n.EditProfile.save(languageManager),
                             trailingSystemImage: nil,
@@ -139,6 +155,7 @@ struct EditProfileView: View {
                 mobileNumber = user.mobileNumber
                 whatsappNumber = user.whatsappNumber
                 isWhatsappDifferent = !user.whatsappNumber.isEmpty && user.whatsappNumber != user.mobileNumber
+                allowNumberSearch = user.allowNumberSearch
             }
         }
         .task {
@@ -148,6 +165,7 @@ struct EditProfileView: View {
                 mobileNumber = hydrated.mobileNumber
                 whatsappNumber = hydrated.whatsappNumber
                 isWhatsappDifferent = !hydrated.whatsappNumber.isEmpty && hydrated.whatsappNumber != hydrated.mobileNumber
+                allowNumberSearch = hydrated.allowNumberSearch
             }
         }
         .alert(L10n.EditProfile.deleteAccount(languageManager), isPresented: $showDeletePrompt) {
@@ -190,6 +208,7 @@ struct EditProfileView: View {
         currentUser.fullName = trimmedName
         currentUser.mobileNumber = cleanMobile
         currentUser.whatsappNumber = cleanWhatsapp
+        currentUser.allowNumberSearch = allowNumberSearch
 
         isSaving = true
         defer { isSaving = false }
