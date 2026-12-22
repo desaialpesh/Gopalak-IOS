@@ -134,7 +134,7 @@ enum L10n {
         static func directions(_ lm: LanguageManager) -> String { tr("detail_directions", lm) }
         static func aboutHighlights(_ lm: LanguageManager) -> String { tr("title_about_business_highlights", lm) }
         static func hoursNotSpecified(_ lm: LanguageManager) -> String { tr("detail_hours_na", lm) }
-        static func save(_ lm: LanguageManager) -> String { tr("detail_save", lm) }
+        static func save(_ lm: LanguageManager) -> String { tr("btn_save", lm) }
         static func saved(_ lm: LanguageManager) -> String { tr("detail_saved", lm) }
         static func managedBy(_ names: String, _ lm: LanguageManager) -> String {
             String(format: tr("fmt_managed_by", lm), names)
@@ -187,7 +187,7 @@ enum L10n {
         static func createPost(_ lm: LanguageManager) -> String { tr("feed_create_post", lm) }
         static func postPlaceholder(_ lm: LanguageManager) -> String { tr("feed_post_placeholder", lm) }
         static func publishBtn(_ lm: LanguageManager) -> String { tr("feed_publish_btn", lm) }
-        static func commentsTitle(_ lm: LanguageManager) -> String { tr("feed_comments_title", lm) }
+        static func commentsTitle(_ lm: LanguageManager) -> String { tr("feed_comments", lm) }
         static func commentPlaceholder(_ lm: LanguageManager) -> String { tr("feed_comment_placeholder", lm) }
         static func postStats(_ lm: LanguageManager) -> String { tr("feed_post_stats", lm) }
         static func views(_ lm: LanguageManager) -> String { tr("feed_views", lm) }
@@ -239,8 +239,8 @@ enum L10n {
         static func privacyOpenOnline(_ lm: LanguageManager) -> String { tr("btn_privacy_open_online", lm) }
         static func privacyContactBtn(_ lm: LanguageManager) -> String { tr("btn_privacy_contact", lm) }
         static func privacyEmailSubject(_ lm: LanguageManager) -> String { tr("privacy_email_subject", lm) }
-        static func termsHeroTitle(_ lm: LanguageManager) -> String { tr("terms_hero_title", lm) }
-        static func termsEffectiveDate(_ lm: LanguageManager) -> String { tr("terms_effective_date", lm) }
+        static func termsHeroTitle(_ lm: LanguageManager) -> String { tr("label_terms", lm) }
+        static func termsEffectiveDate(_ lm: LanguageManager) -> String { tr("privacy_effective_date", lm) }
         static func termsIntroBody(_ lm: LanguageManager) -> String { tr("terms_intro_body", lm) }
         static func termsActionsTitle(_ lm: LanguageManager) -> String { tr("terms_actions_title", lm) }
         static func termsOpenOnlineBtn(_ lm: LanguageManager) -> String { tr("btn_terms_open_online", lm) }
@@ -260,7 +260,7 @@ enum L10n {
         static func typeBug(_ lm: LanguageManager) -> String { tr("ticket_type_bug", lm) }
         static func typeFeature(_ lm: LanguageManager) -> String { tr("ticket_type_feature", lm) }
         static func typeListing(_ lm: LanguageManager) -> String { tr("ticket_type_listing", lm) }
-        static func typeOther(_ lm: LanguageManager) -> String { tr("ticket_type_other", lm) }
+        static func typeOther(_ lm: LanguageManager) -> String { tr("mod_reason_other", lm) }
     }
 
     enum About {
@@ -312,7 +312,7 @@ enum L10n {
         static func address(_ lm: LanguageManager) -> String { tr("hint_street_address", lm) }
         static func city(_ lm: LanguageManager) -> String { tr("hint_city", lm) }
         static func phone(_ lm: LanguageManager) -> String { tr("hint_phone_number", lm) }
-        static func whatsapp(_ lm: LanguageManager) -> String { tr("hint_whatsapp", lm) }
+        static func whatsapp(_ lm: LanguageManager) -> String { tr("btn_whatsapp", lm) }
         static func hours(_ lm: LanguageManager) -> String { tr("hint_opening_hours", lm) }
         static func priceRange(_ lm: LanguageManager) -> String { tr("hint_price_range", lm) }
         static func description(_ lm: LanguageManager) -> String { tr("hint_description_highlights", lm) }
@@ -364,7 +364,7 @@ enum L10n {
         static func typePost(_ lm: LanguageManager) -> String { tr("mod_type_post", lm) }
         static func typeComment(_ lm: LanguageManager) -> String { tr("mod_type_comment", lm) }
         static func typeBusiness(_ lm: LanguageManager) -> String { tr("mod_type_business", lm) }
-        static func typeReview(_ lm: LanguageManager) -> String { tr("mod_type_review", lm) }
+        static func typeReview(_ lm: LanguageManager) -> String { tr("detail_write_review", lm) }
         static func reportSubmittedTitle(_ lm: LanguageManager) -> String { tr("mod_report_submitted_title", lm) }
         static func reportSubmittedMessage(_ lm: LanguageManager) -> String { tr("mod_report_submitted_message", lm) }
         static func blockedAccountsTitle(_ lm: LanguageManager) -> String { tr("mod_blocked_accounts_title", lm) }
@@ -389,12 +389,12 @@ enum L10n {
         static func removeAction(_ lm: LanguageManager) -> String { tr("rev_remove_action", lm) }
         static func removeConfirm(_ lm: LanguageManager) -> String { tr("rev_remove_confirm", lm) }
         static func totalLabel(_ count: Int, _ lm: LanguageManager) -> String {
-            String(format: tr("rev_total_label_fmt", lm), count)
+            String(format: tr("rev_count_label_fmt", lm), count)
         }
         static func statTotal(_ lm: LanguageManager) -> String { tr("rev_stat_total", lm) }
         static func statNeedsReply(_ lm: LanguageManager) -> String { tr("rev_stat_needs_reply", lm) }
-        static func statReplied(_ lm: LanguageManager) -> String { tr("rev_stat_replied", lm) }
-        static func statFiveStar(_ lm: LanguageManager) -> String { tr("rev_stat_five_star", lm) }
+        static func statReplied(_ lm: LanguageManager) -> String { tr("rev_filter_replied", lm) }
+        static func statFiveStar(_ lm: LanguageManager) -> String { tr("rev_filter_five_star", lm) }
         static func searchHint(_ lm: LanguageManager) -> String { tr("rev_search_hint", lm) }
         static func filterAll(_ lm: LanguageManager) -> String { tr("rev_filter_all", lm) }
         static func filterReplied(_ lm: LanguageManager) -> String { tr("rev_filter_replied", lm) }
