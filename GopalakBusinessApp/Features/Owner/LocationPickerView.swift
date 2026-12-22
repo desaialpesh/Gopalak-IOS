@@ -12,6 +12,11 @@ struct LocationPickerView: View {
     @State private var visibleRegion: MKCoordinateRegion
     @State private var selectedCoordinate: CLLocationCoordinate2D
 
+    @State private var searchQuery: String = ""
+    @State private var searchResults: [MKMapItem] = []
+    @State private var isSearching = false
+    @State private var searchTask: Task<Void, Never>? = nil
+
     init(latitude: Binding<Double>, longitude: Binding<Double>) {
         self._latitude = latitude
         self._longitude = longitude
@@ -26,7 +31,7 @@ struct LocationPickerView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottomTrailing) {
+            ZStack {
                 MapReader { proxy in
                     Map(position: $cameraPosition) {
                         Marker(
@@ -43,18 +48,37 @@ struct LocationPickerView: View {
                         visibleRegion = context.region
                     }
                     .onTapGesture { point in
+                        searchResults = []
                         if let coord = proxy.convert(point, from: .local) {
                             selectedCoordinate = coord
                         }
                     }
                 }
 
-                MapZoomControls(
-                    onZoomIn: { zoomMap(factor: 0.5) },
-                    onZoomOut: { zoomMap(factor: 2.0) }
-                )
-                .padding(.trailing, 14)
-                .padding(.bottom, 24)
+                // Floating Search Bar & Results Dropdown
+                VStack(spacing: 8) {
+                    searchBar
+                    if !searchResults.isEmpty {
+                        resultsDropdown
+                    }
+                    Spacer()
+                }
+                .padding(.horizontal, 14)
+                .padding(.top, 10)
+
+                // Floating Zoom Controls
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        MapZoomControls(
+                            onZoomIn: { zoomMap(factor: 0.5) },
+                            onZoomOut: { zoomMap(factor: 2.0) }
+                        )
+                    }
+                    .padding(.trailing, 14)
+                    .padding(.bottom, 24)
+                }
             }
             .navigationTitle(L10n.Owner.pickLocation(languageManager))
             .navigationBarTitleDisplayMode(.inline)
@@ -71,6 +95,156 @@ struct LocationPickerView: View {
                     .fontWeight(.bold)
                 }
             }
+        }
+    }
+
+    private var searchBar: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(AppColors.textMuted)
+
+            TextField(
+                "",
+                text: $searchQuery,
+                prompt: Text(L10n.Home.searchPlaceholder(languageManager)).foregroundStyle(AppColors.textMuted)
+            )
+            .font(AppTypography.bodyInput)
+            .foregroundStyle(AppColors.textPrimary)
+            .submitLabel(.search)
+            .onSubmit {
+                searchTask?.cancel()
+                Task { await performSearch(query: searchQuery) }
+            }
+            .onChange(of: searchQuery) { _, newValue in
+                searchTask?.cancel()
+                let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard trimmed.count >= 2 else {
+                    searchResults = []
+                    return
+                }
+                searchTask = Task {
+                    try? await Task.sleep(for: .milliseconds(350))
+                    guard !Task.isCancelled else { return }
+                    await performSearch(query: trimmed)
+                }
+            }
+
+            if isSearching {
+                ProgressView()
+                    .controlSize(.small)
+            } else if !searchQuery.isEmpty {
+                Button {
+                    searchQuery = ""
+                    searchResults = []
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 16))
+                        .foregroundStyle(AppColors.textMuted)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(.regularMaterial)
+                .shadow(color: Color.black.opacity(0.12), radius: 6, y: 2)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(AppColors.inputBorder.opacity(0.7), lineWidth: 1)
+        )
+    }
+
+    private var resultsDropdown: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(searchResults.prefix(5).enumerated()), id: \.offset) { index, item in
+                    Button {
+                        selectSearchResult(item)
+                    } label: {
+                        HStack(alignment: .top, spacing: 10) {
+                            Image(systemName: "mappin.circle.fill")
+                                .font(.system(size: 18))
+                                .foregroundStyle(AppColors.brandPrimary)
+                                .padding(.top, 2)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.name ?? L10n.Owner.locationSelected(languageManager))
+                                    .font(AppTypography.fieldLabel)
+                                    .foregroundStyle(AppColors.textPrimary)
+                                    .lineLimit(1)
+
+                                if let subtitle = item.placemark.title, !subtitle.isEmpty {
+                                    Text(subtitle)
+                                        .font(AppTypography.caption)
+                                        .foregroundStyle(AppColors.textSecondary)
+                                        .lineLimit(2)
+                                }
+                            }
+                            Spacer()
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 10)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    if index < min(searchResults.count, 5) - 1 {
+                        Divider().padding(.leading, 40)
+                    }
+                }
+            }
+        }
+        .frame(maxHeight: 220)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(.regularMaterial)
+                .shadow(color: Color.black.opacity(0.12), radius: 8, y: 3)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(AppColors.inputBorder.opacity(0.7), lineWidth: 1)
+        )
+    }
+
+    private func performSearch(query: String) async {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            searchResults = []
+            return
+        }
+        isSearching = true
+        defer { isSearching = false }
+
+        let request = MKLocalSearch.Request()
+        request.naturalLanguageQuery = trimmed
+        request.region = visibleRegion
+
+        let search = MKLocalSearch(request: request)
+        if let response = try? await search.start() {
+            searchResults = response.mapItems
+        }
+    }
+
+    private func selectSearchResult(_ item: MKMapItem) {
+        let coord = item.placemark.coordinate
+        selectedCoordinate = coord
+        searchResults = []
+        if let name = item.name, !name.isEmpty {
+            searchQuery = name
+        }
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+
+        let target = MKCoordinateRegion(
+            center: coord,
+            span: MKCoordinateSpan(latitudeDelta: 0.015, longitudeDelta: 0.015)
+        )
+        visibleRegion = target
+        withAnimation(.easeInOut(duration: 0.3)) {
+            cameraPosition = .region(target)
         }
     }
 

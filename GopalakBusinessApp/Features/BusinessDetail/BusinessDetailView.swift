@@ -548,7 +548,7 @@ struct BusinessDetailView: View {
                     .foregroundStyle(AppColors.textSecondary)
                 }
 
-                if !activeBusiness.phone.isEmpty || !activeBusiness.whatsapp.isEmpty || !activeBusiness.priceRange.isEmpty {
+                if !activeBusiness.phone.isEmpty || !activeBusiness.whatsapp.isEmpty {
                     Divider()
                 }
 
@@ -560,12 +560,6 @@ struct BusinessDetailView: View {
 
                 if !activeBusiness.whatsapp.isEmpty {
                     Text(L10n.Detail.whatsapp(activeBusiness.whatsapp, languageManager))
-                        .font(AppTypography.subheader)
-                        .foregroundStyle(AppColors.textSecondary)
-                }
-
-                if !activeBusiness.priceRange.isEmpty {
-                    Text(L10n.Detail.priceRange(activeBusiness.priceRange, languageManager))
                         .font(AppTypography.subheader)
                         .foregroundStyle(AppColors.textSecondary)
                 }

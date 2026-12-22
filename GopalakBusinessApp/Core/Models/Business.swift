@@ -22,7 +22,6 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
     var phone: String
     var whatsapp: String
     var hours: String
-    var priceRange: String
     var status: String
     var viewsCount: Int
     var latitude: Double
@@ -129,7 +128,6 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         phone = try c.decodeIfPresent(String.self, forKey: .phone) ?? ""
         whatsapp = try c.decodeIfPresent(String.self, forKey: .whatsapp) ?? ""
         hours = try c.decodeIfPresent(String.self, forKey: .hours) ?? ""
-        priceRange = try c.decodeIfPresent(String.self, forKey: .priceRange) ?? ""
         status = try c.decodeIfPresent(String.self, forKey: .status) ?? Self.statusPending
         viewsCount = try c.decodeIfPresent(Int.self, forKey: .viewsCount) ?? 1
         latitude = try c.decodeIfPresent(Double.self, forKey: .latitude) ?? 0.0
@@ -165,7 +163,6 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         phone: String,
         whatsapp: String,
         timings: BusinessTimings,
-        priceRange: String,
         imageIds: [String],
         primaryImageId: String,
         allowReviews: Bool,
@@ -188,7 +185,6 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
             phone: phone,
             whatsapp: whatsapp,
             timings: timings,
-            priceRange: priceRange,
             imageIds: imageIds,
             primaryImageId: primaryImageId,
             allowReviews: allowReviews,
@@ -225,7 +221,6 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         phone: String,
         whatsapp: String,
         timings: BusinessTimings,
-        priceRange: String,
         imageIds: [String],
         primaryImageId: String,
         allowReviews: Bool,
@@ -249,7 +244,6 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
             phone: phone,
             whatsapp: whatsapp,
             timings: timings,
-            priceRange: priceRange,
             imageIds: imageIds,
             primaryImageId: primaryImageId,
             allowReviews: allowReviews,
@@ -278,7 +272,6 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
         phone: String,
         whatsapp: String,
         timings: BusinessTimings,
-        priceRange: String,
         imageIds: [String],
         primaryImageId: String,
         allowReviews: Bool,
@@ -301,7 +294,6 @@ struct Business: Codable, Identifiable, Hashable, Sendable {
             "whatsapp": whatsapp,
             "hours": timings.toDisplaySummary(),
             "timings": timings.firestoreDictionary,
-            "priceRange": priceRange,
             "imageIds": imageIds,
             "primaryImageId": primaryImageId,
             "allowReviews": allowReviews,

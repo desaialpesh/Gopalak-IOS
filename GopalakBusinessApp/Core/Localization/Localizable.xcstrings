@@ -1,12 +1,8 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
-    "–" : {
-
-    },
+    "" : {},
+    "–" : {},
     "%@ – %@" : {
       "localizations" : {
         "en" : {
@@ -17,9 +13,7 @@
         }
       }
     },
-    "%lld" : {
-
-    },
+    "%lld" : {},
     "%lld / %lld" : {
       "localizations" : {
         "en" : {
@@ -30,21 +24,11 @@
         }
       }
     },
-    "%lld / 10" : {
-
-    },
-    "%lld★" : {
-
-    },
-    "|" : {
-
-    },
-    "💬 +91 %@" : {
-
-    },
-    "📞 +91 %@" : {
-
-    },
+    "%lld / 10" : {},
+    "%lld★" : {},
+    "|" : {},
+    "💬 +91 %@" : {},
+    "📞 +91 %@" : {},
     "action_cancel" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7635,9 +7619,7 @@
         }
       }
     },
-    "Cover" : {
-
-    },
+    "Cover" : {},
     "create_post_intent_announcement" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8025,29 +8007,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़ोटो"
-          }
-        }
-      }
-    },
-    "detail_price_range" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Price Range: %@"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ભાવ શ્રેણી: %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मूल्य सीमा: %@"
           }
         }
       }
@@ -8903,9 +8862,7 @@
         }
       }
     },
-    "Edit" : {
-
-    },
+    "Edit" : {},
     "empty_support_tickets" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9504,9 +9461,7 @@
         }
       }
     },
-    "FEATURED" : {
-
-    },
+    "FEATURED" : {},
     "feed_author_badge" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10105,9 +10060,7 @@
         }
       }
     },
-    "Hide password" : {
-
-    },
+    "Hide password" : {},
     "hint_add_specialty_tag" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10265,29 +10218,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़ोन नंबर *"
-          }
-        }
-      }
-    },
-    "hint_price_range" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Price Range *"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "કિંમત શ્રેણી *"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मूल्य सीमा *"
           }
         }
       }
@@ -12500,9 +12430,7 @@
         }
       }
     },
-    "Open Settings" : {
-
-    },
+    "Open Settings" : {},
     "owner_add_photos" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -12756,9 +12684,7 @@
         }
       }
     },
-    "Preview" : {
-
-    },
+    "Preview" : {},
     "privacy_actions_title" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14461,9 +14387,7 @@
         }
       }
     },
-    "Show password" : {
-
-    },
+    "Show password" : {},
     "status_active_verified" : {
       "extractionState" : "stale",
       "localizations" : {

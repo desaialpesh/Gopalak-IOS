@@ -128,9 +128,6 @@ enum L10n {
         static func callShop(_ lm: LanguageManager) -> String { tr("btn_call_shop", lm) }
         static func whatsappBtn(_ lm: LanguageManager) -> String { tr("btn_whatsapp", lm) }
         static func share(_ lm: LanguageManager) -> String { tr("btn_share", lm) }
-        static func priceRange(_ value: String, _ lm: LanguageManager) -> String {
-            String(format: tr("detail_price_range", lm), value)
-        }
         static func directions(_ lm: LanguageManager) -> String { tr("detail_directions", lm) }
         static func aboutHighlights(_ lm: LanguageManager) -> String { tr("title_about_business_highlights", lm) }
         static func hoursNotSpecified(_ lm: LanguageManager) -> String { tr("detail_hours_na", lm) }
@@ -314,7 +311,6 @@ enum L10n {
         static func phone(_ lm: LanguageManager) -> String { tr("hint_phone_number", lm) }
         static func whatsapp(_ lm: LanguageManager) -> String { tr("btn_whatsapp", lm) }
         static func hours(_ lm: LanguageManager) -> String { tr("hint_opening_hours", lm) }
-        static func priceRange(_ lm: LanguageManager) -> String { tr("hint_price_range", lm) }
         static func description(_ lm: LanguageManager) -> String { tr("hint_description_highlights", lm) }
         static func submitBtn(_ lm: LanguageManager) -> String { tr("btn_submit_business_listing", lm) }
         static func submittedSuccess(_ lm: LanguageManager) -> String { tr("add_business_success", lm) }

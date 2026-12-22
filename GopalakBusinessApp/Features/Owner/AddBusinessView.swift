@@ -20,7 +20,6 @@ struct AddBusinessView: View {
     @State private var phone: String = ""
     @State private var whatsapp: String = ""
     @State private var timings = BusinessTimings()
-    @State private var priceRange: String = ""
     @State private var descriptionText: String = ""
 
     @State private var latitude: Double = 0.0
@@ -282,7 +281,6 @@ struct AddBusinessView: View {
                     AppTextField(text: $phone, placeholder: L10n.Owner.phone(languageManager), leadingSystemImage: "phone", keyboardType: .phonePad)
                     AppTextField(text: $whatsapp, placeholder: L10n.Owner.whatsapp(languageManager), leadingSystemImage: "message", keyboardType: .phonePad)
                     timingsSection
-                    AppTextField(text: $priceRange, placeholder: L10n.Owner.priceRange(languageManager), leadingSystemImage: "indianrupeesign")
                     RichTextEditorView(
                         text: $descriptionText,
                         placeholder: L10n.Owner.description(languageManager),
@@ -374,7 +372,6 @@ struct AddBusinessView: View {
                 phone = existing.phone
                 whatsapp = existing.whatsapp
                 timings = existing.timings ?? BusinessTimings()
-                priceRange = existing.priceRange
                 descriptionText = existing.description
                 allowReviews = existing.allowReviews
                 reviewsCount = existing.reviewsCount
@@ -817,7 +814,6 @@ struct AddBusinessView: View {
                     phone: phone.trimmingCharacters(in: .whitespacesAndNewlines),
                     whatsapp: whatsapp.trimmingCharacters(in: .whitespacesAndNewlines),
                     timings: timings,
-                    priceRange: priceRange.trimmingCharacters(in: .whitespacesAndNewlines),
                     imageIds: finalImageIds,
                     primaryImageId: finalPrimaryImageId,
                     allowReviews: allowReviews,
@@ -845,7 +841,6 @@ struct AddBusinessView: View {
                     phone: phone.trimmingCharacters(in: .whitespacesAndNewlines),
                     whatsapp: whatsapp.trimmingCharacters(in: .whitespacesAndNewlines),
                     timings: timings,
-                    priceRange: priceRange.trimmingCharacters(in: .whitespacesAndNewlines),
                     imageIds: finalImageIds,
                     primaryImageId: finalPrimaryImageId,
                     allowReviews: allowReviews,
