@@ -9,12 +9,13 @@ struct MapView: View {
     @State private var viewModel = HomeViewModel()
     @State private var selectedBusiness: Business?
     @State private var detailBusiness: Business?
-    @State private var cameraPosition: MapCameraPosition = .region(
-        MKCoordinateRegion(
-            center: CLLocationCoordinate2D(latitude: 24.2585, longitude: 72.1907),
-            span: MKCoordinateSpan(latitudeDelta: 0.35, longitudeDelta: 0.35)
-        )
+    private static let initialRegion = MKCoordinateRegion(
+        center: CLLocationCoordinate2D(latitude: 24.2585, longitude: 72.1907),
+        span: MKCoordinateSpan(latitudeDelta: 0.35, longitudeDelta: 0.35)
     )
+
+    @State private var cameraPosition: MapCameraPosition = .region(initialRegion)
+    @State private var visibleRegion: MKCoordinateRegion = initialRegion
 
     var body: some View {
         NavigationStack {
@@ -38,6 +39,9 @@ struct MapView: View {
                     MapScaleView()
                     MapUserLocationButton()
                 }
+                .onMapCameraChange(frequency: .continuous) { context in
+                    visibleRegion = context.region
+                }
 
                 // Category Filter Strip
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -51,6 +55,20 @@ struct MapView: View {
                     .padding(.vertical, 8)
                 }
                 .background(.ultraThinMaterial)
+
+                // Floating Zoom In / Zoom Out Controls (matching MapFragment.java)
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        MapZoomControls(
+                            onZoomIn: { zoomMap(factor: 0.5) },
+                            onZoomOut: { zoomMap(factor: 2.0) }
+                        )
+                    }
+                    .padding(.trailing, 14)
+                    .padding(.bottom, selectedBusiness == nil ? 24 : 168)
+                }
 
                 // Selected Business Bottom Preview Card (matching MapFragment.java)
                 if let business = selectedBusiness {
@@ -74,6 +92,14 @@ struct MapView: View {
             .navigationDestination(item: $detailBusiness) { business in
                 BusinessDetailView(business: business)
             }
+        }
+    }
+
+    private func zoomMap(factor: Double) {
+        let target = MapZoomControls.adjustedRegion(visibleRegion, factor: factor)
+        visibleRegion = target
+        withAnimation(.easeInOut(duration: 0.25)) {
+            cameraPosition = .region(target)
         }
     }
 

@@ -1,4 +1,5 @@
 import XCTest
+import MapKit
 @testable import GopalakBusinessApp
 
 @MainActor
@@ -127,5 +128,23 @@ final class GopalakBusinessAppTests: XCTestCase {
         XCTAssertNotNil(poster)
         XCTAssertEqual(poster?.size.width, 1364)
         XCTAssertEqual(poster?.size.height, 2048)
+    }
+
+    func testMapZoomControlsAdjustedRegionClamping() {
+        let base = MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 24.25, longitude: 72.19),
+            span: MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
+        )
+        let zoomedIn = MapZoomControls.adjustedRegion(base, factor: 0.5)
+        XCTAssertEqual(zoomedIn.span.latitudeDelta, 0.05, accuracy: 0.0001)
+
+        let zoomedOut = MapZoomControls.adjustedRegion(base, factor: 2.0)
+        XCTAssertEqual(zoomedOut.span.latitudeDelta, 0.2, accuracy: 0.0001)
+
+        let minClamped = MapZoomControls.adjustedRegion(base, factor: 0.0001)
+        XCTAssertEqual(minClamped.span.latitudeDelta, 0.002, accuracy: 0.0001)
+
+        let maxClamped = MapZoomControls.adjustedRegion(base, factor: 1000.0)
+        XCTAssertEqual(maxClamped.span.latitudeDelta, 60.0, accuracy: 0.0001)
     }
 }

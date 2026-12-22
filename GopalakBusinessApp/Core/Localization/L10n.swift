@@ -177,6 +177,8 @@ enum L10n {
     enum Map {
         static func title(_ lm: LanguageManager) -> String { tr("map_title", lm) }
         static func viewProfile(_ lm: LanguageManager) -> String { tr("map_view_profile", lm) }
+        static func zoomIn(_ lm: LanguageManager) -> String { tr("cd_zoom_in", lm) }
+        static func zoomOut(_ lm: LanguageManager) -> String { tr("cd_zoom_out", lm) }
     }
 
     enum Feed {
