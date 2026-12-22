@@ -44,15 +44,6 @@ struct MainTabView: View {
         .task {
             await updateService.checkForUpdateIfNeeded()
         }
-        .alert(L10n.Common.updateTitle(languageManager), isPresented: $updateService.showUpdatePrompt) {
-            Button(L10n.Common.updateNow(languageManager)) {
-                if let url = updateService.availableStoreURL {
-                    openURL(url)
-                }
-            }
-            Button(L10n.Common.cancel(languageManager), role: .cancel) {}
-        } message: {
-            Text(L10n.Common.updateMessage(languageManager))
-        }
+        .appUpdatePrompt(service: updateService, languageManager: languageManager)
     }
 }

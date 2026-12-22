@@ -147,4 +147,43 @@ final class GopalakBusinessAppTests: XCTestCase {
         let maxClamped = MapZoomControls.adjustedRegion(base, factor: 1000.0)
         XCTAssertEqual(maxClamped.span.latitudeDelta, 60.0, accuracy: 0.0001)
     }
+
+    func testAppUpdatePolicyEvaluation() {
+        XCTAssertEqual(
+            AppUpdateService.evaluateUpdate(
+                currentVersion: "1.1",
+                minimumVersion: "1.1",
+                latestVersion: "1.1",
+                forceUpdate: false
+            ),
+            .upToDate
+        )
+        XCTAssertEqual(
+            AppUpdateService.evaluateUpdate(
+                currentVersion: "1.1",
+                minimumVersion: "1.1",
+                latestVersion: "1.2",
+                forceUpdate: false
+            ),
+            .optional(storeVersion: "1.2")
+        )
+        XCTAssertEqual(
+            AppUpdateService.evaluateUpdate(
+                currentVersion: "1.0",
+                minimumVersion: "1.1",
+                latestVersion: "1.2",
+                forceUpdate: false
+            ),
+            .mandatory(storeVersion: "1.2")
+        )
+        XCTAssertEqual(
+            AppUpdateService.evaluateUpdate(
+                currentVersion: "1.1",
+                minimumVersion: "1.0",
+                latestVersion: "1.2",
+                forceUpdate: true
+            ),
+            .mandatory(storeVersion: "1.2")
+        )
+    }
 }

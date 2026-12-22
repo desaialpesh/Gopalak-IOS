@@ -13,6 +13,7 @@ struct AboutHelpView: View {
     @State private var feedbackMessage: String? = nil
     @State private var feedbackIsError = false
     @State private var updateService = AppUpdateService()
+    @State private var showUpToDateAlert = false
 
     private let supportRepository = SupportRepository()
 
@@ -52,15 +53,12 @@ struct AboutHelpView: View {
         .task {
             tickets = await supportRepository.fetchVisibleTickets(userId: currentUserId)
         }
-        .alert(L10n.Common.updateTitle(languageManager), isPresented: $updateService.showUpdatePrompt) {
-            Button(L10n.Common.updateNow(languageManager)) {
-                if let url = updateService.availableStoreURL {
-                    openURL(url)
-                }
-            }
-            Button(L10n.Common.cancel(languageManager), role: .cancel) {}
+        .appUpdatePrompt(service: updateService, languageManager: languageManager)
+        .alert(L10n.About.checkUpdatesBtn(languageManager), isPresented: $showUpToDateAlert) {
+            Button(L10n.Common.ok(languageManager), role: .cancel) {}
         } message: {
-            Text(L10n.Common.updateMessage(languageManager))
+            let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+            Text(L10n.About.appVersion(version, languageManager))
         }
     }
 
@@ -426,8 +424,19 @@ struct AboutHelpView: View {
                 .font(AppTypography.subheader)
                 .foregroundStyle(AppColors.textSecondary)
 
-            OutlinedButton(title: L10n.About.checkUpdatesBtn(languageManager)) {
-                Task { await updateService.checkForUpdateIfNeeded() }
+            if updateService.isChecking {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 44)
+            } else {
+                OutlinedButton(title: L10n.About.checkUpdatesBtn(languageManager)) {
+                    Task {
+                        await updateService.checkForUpdateIfNeeded(manualCheck: true)
+                        if !updateService.showUpdatePrompt {
+                            showUpToDateAlert = true
+                        }
+                    }
+                }
             }
 
             HStack(spacing: 16) {
