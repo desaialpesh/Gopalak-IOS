@@ -16,11 +16,13 @@ struct MapView: View {
 
     @State private var cameraPosition: MapCameraPosition = .region(initialRegion)
     @State private var visibleRegion: MKCoordinateRegion = initialRegion
+    @State private var isSatellite = false
 
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
                 Map(position: $cameraPosition, selection: $selectedBusiness) {
+                    UserAnnotation()
                     ForEach(viewModel.filteredBusinesses.filter { $0.hasValidCoordinates && !moderationStore.isBlocked(userId: $0.ownerId, businessId: $0.id) }) { business in
                         Marker(
                             business.name,
@@ -34,10 +36,10 @@ struct MapView: View {
                         .tag(business)
                     }
                 }
+                .mapStyle(isSatellite ? .hybrid(elevation: .realistic) : .standard)
                 .mapControls {
                     MapCompass()
                     MapScaleView()
-                    MapUserLocationButton()
                 }
                 .onMapCameraChange(frequency: .continuous) { context in
                     visibleRegion = context.region
@@ -63,7 +65,9 @@ struct MapView: View {
                         Spacer()
                         MapZoomControls(
                             onZoomIn: { zoomMap(factor: 0.5) },
-                            onZoomOut: { zoomMap(factor: 2.0) }
+                            onZoomOut: { zoomMap(factor: 2.0) },
+                            isSatellite: $isSatellite,
+                            onCurrentLocation: centerOnCurrentLocation
                         )
                     }
                     .padding(.trailing, 14)
@@ -100,6 +104,24 @@ struct MapView: View {
         visibleRegion = target
         withAnimation(.easeInOut(duration: 0.25)) {
             cameraPosition = .region(target)
+        }
+    }
+
+    private func centerOnCurrentLocation() {
+        viewModel.locationService.requestLocation()
+        if let coord = viewModel.locationService.currentCoordinate {
+            let target = MKCoordinateRegion(
+                center: coord,
+                span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+            )
+            visibleRegion = target
+            withAnimation(.easeInOut(duration: 0.35)) {
+                cameraPosition = .region(target)
+            }
+        } else {
+            withAnimation(.easeInOut(duration: 0.35)) {
+                cameraPosition = .userLocation(fallback: .region(visibleRegion))
+            }
         }
     }
 

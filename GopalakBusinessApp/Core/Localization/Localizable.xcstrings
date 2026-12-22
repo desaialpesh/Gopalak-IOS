@@ -7717,6 +7717,9 @@
         }
       }
     },
+    "Current Location" : {
+
+    },
     "day_mon_fri" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11886,6 +11889,9 @@
         }
       }
     },
+    "Normal Map" : {
+
+    },
     "notifications_empty" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14556,6 +14562,9 @@
           }
         }
       }
+    },
+    "Satellite Map" : {
+
     },
     "Show password" : {
 

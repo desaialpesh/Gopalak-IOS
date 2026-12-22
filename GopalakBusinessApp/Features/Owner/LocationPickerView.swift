@@ -16,6 +16,9 @@ struct LocationPickerView: View {
     @State private var searchResults: [MKMapItem] = []
     @State private var isSearching = false
     @State private var searchTask: Task<Void, Never>? = nil
+    @State private var isSatellite = false
+    @State private var locationService = LocationService()
+    @State private var pendingCenterOnLocation = false
 
     init(latitude: Binding<Double>, longitude: Binding<Double>) {
         self._latitude = latitude
@@ -34,15 +37,16 @@ struct LocationPickerView: View {
             ZStack {
                 MapReader { proxy in
                     Map(position: $cameraPosition) {
+                        UserAnnotation()
                         Marker(
                             L10n.Owner.locationSelected(languageManager),
                             coordinate: selectedCoordinate
                         )
                         .tint(AppColors.brandPrimary)
                     }
+                    .mapStyle(isSatellite ? .hybrid(elevation: .realistic) : .standard)
                     .mapControls {
                         MapCompass()
-                        MapUserLocationButton()
                     }
                     .onMapCameraChange(frequency: .continuous) { context in
                         visibleRegion = context.region
@@ -73,7 +77,9 @@ struct LocationPickerView: View {
                         Spacer()
                         MapZoomControls(
                             onZoomIn: { zoomMap(factor: 0.5) },
-                            onZoomOut: { zoomMap(factor: 2.0) }
+                            onZoomOut: { zoomMap(factor: 2.0) },
+                            isSatellite: $isSatellite,
+                            onCurrentLocation: centerOnCurrentLocation
                         )
                     }
                     .padding(.trailing, 14)
@@ -82,6 +88,12 @@ struct LocationPickerView: View {
             }
             .navigationTitle(L10n.Owner.pickLocation(languageManager))
             .navigationBarTitleDisplayMode(.inline)
+            .onChange(of: locationService.currentCoordinate?.latitude) { _, _ in
+                if pendingCenterOnLocation, let coord = locationService.currentCoordinate {
+                    pendingCenterOnLocation = false
+                    movePinAndCenter(to: coord)
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L10n.Common.cancel(languageManager)) { dismiss() }
@@ -252,6 +264,27 @@ struct LocationPickerView: View {
         let target = MapZoomControls.adjustedRegion(visibleRegion, factor: factor)
         visibleRegion = target
         withAnimation(.easeInOut(duration: 0.25)) {
+            cameraPosition = .region(target)
+        }
+    }
+
+    private func centerOnCurrentLocation() {
+        if let coord = locationService.currentCoordinate {
+            movePinAndCenter(to: coord)
+        } else {
+            pendingCenterOnLocation = true
+            locationService.requestLocation()
+        }
+    }
+
+    private func movePinAndCenter(to coord: CLLocationCoordinate2D) {
+        selectedCoordinate = coord
+        let target = MKCoordinateRegion(
+            center: coord,
+            span: MKCoordinateSpan(latitudeDelta: 0.015, longitudeDelta: 0.015)
+        )
+        visibleRegion = target
+        withAnimation(.easeInOut(duration: 0.3)) {
             cameraPosition = .region(target)
         }
     }
