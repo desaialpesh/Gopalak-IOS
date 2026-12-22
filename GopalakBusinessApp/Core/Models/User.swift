@@ -19,7 +19,13 @@ struct User: Codable, Identifiable, Sendable, Equatable {
     var id: String { uid }
 
     var isDeleted: Bool {
-        status.caseInsensitiveCompare(Self.statusDeleted) == .orderedSame
+        Self.isDeletedStatus(status)
+    }
+
+    static func isDeletedStatus(_ rawStatus: String?) -> Bool {
+        guard let rawStatus else { return false }
+        return rawStatus.trimmingCharacters(in: .whitespacesAndNewlines)
+            .caseInsensitiveCompare(statusDeleted) == .orderedSame
     }
 
     init(

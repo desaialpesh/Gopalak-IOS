@@ -1,6 +1,10 @@
 import Foundation
 import Observation
 
+#if canImport(FirebaseAuth)
+import FirebaseAuth
+#endif
+
 enum SessionState: Equatable {
     case unauthenticated
     case guest
@@ -24,6 +28,9 @@ final class AppSessionStore {
     var isBottomChromeHidden: Bool = false
 
     private let authRepository: AuthRepositoryProtocol
+    #if canImport(FirebaseAuth)
+    private var authStateHandle: AuthStateDidChangeListenerHandle?
+    #endif
 
     init(authRepository: AuthRepositoryProtocol = FirebaseAuthRepository()) {
         self.authRepository = authRepository
@@ -34,6 +41,27 @@ final class AppSessionStore {
         } else {
             self.sessionState = .guest
         }
+
+        #if canImport(FirebaseAuth)
+        if FirebaseManager.shared.isConfigured {
+            self.authStateHandle = Auth.auth().addStateDidChangeListener { [weak self] _, fbUser in
+                guard let self else { return }
+                Task { @MainActor in
+                    if fbUser == nil, case .authenticated = self.sessionState {
+                        self.sessionState = .guest
+                    }
+                }
+            }
+        }
+        #endif
+    }
+
+    deinit {
+        #if canImport(FirebaseAuth)
+        if let handle = authStateHandle {
+            Auth.auth().removeStateDidChangeListener(handle)
+        }
+        #endif
     }
 
     func completeOnboarding() {

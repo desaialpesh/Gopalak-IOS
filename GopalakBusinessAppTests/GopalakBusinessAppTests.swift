@@ -314,4 +314,12 @@ final class GopalakBusinessAppTests: XCTestCase {
         XCTAssertNil(patch["status"])
         XCTAssertNil(patch["deletedAt"])
     }
+
+    func testUserDeletedStatusHelper() {
+        XCTAssertTrue(User.isDeletedStatus("DELETED"))
+        XCTAssertTrue(User.isDeletedStatus(" deleted "))
+        XCTAssertFalse(User.isDeletedStatus("ACTIVE"))
+        XCTAssertFalse(User.isDeletedStatus(""))
+        XCTAssertFalse(User.isDeletedStatus(nil))
+    }
 }

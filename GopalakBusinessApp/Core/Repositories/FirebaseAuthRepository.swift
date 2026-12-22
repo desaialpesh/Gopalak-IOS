@@ -47,7 +47,13 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
                 .collection(AppConfig.FirestoreCollections.users)
                 .document(fbUser.uid)
                 .getDocument()
-            guard doc.exists, var user = try? doc.data(as: User.self) else {
+            guard doc.exists else {
+                return nil
+            }
+            if User.isDeletedStatus(doc.data()?["status"] as? String) {
+                return User(uid: fbUser.uid, email: fbUser.email ?? "", fullName: "", status: User.statusDeleted)
+            }
+            guard var user = try? doc.data(as: User.self) else {
                 return nil
             }
             if user.uid.isEmpty { user.uid = fbUser.uid }
@@ -83,17 +89,27 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
             let user: User
             do {
                 let snapshot = try await docRef.getDocument()
-                if snapshot.exists, var fetched = try? snapshot.data(as: User.self) {
+                if snapshot.exists {
+                    if User.isDeletedStatus(snapshot.data()?["status"] as? String) {
+                        logout()
+                        throw AuthError.accountDeleted
+                    }
+                    guard var fetched = try? snapshot.data(as: User.self) else {
+                        logout()
+                        throw AuthError.unknown
+                    }
                     if fetched.uid.isEmpty { fetched.uid = fbUser.uid }
                     user = fetched
                 } else {
                     let created = User(uid: fbUser.uid, email: email, fullName: fallbackName)
-                    try? docRef.setData(from: created)
+                    try await docRef.setData(from: created)
                     user = created
                 }
+            } catch let authError as AuthError {
+                throw authError
             } catch {
-                // Offline fallback matching Android AuthRepository
-                user = User(uid: fbUser.uid, email: email, fullName: fallbackName)
+                logout()
+                throw mapFirebaseError(error)
             }
 
             if user.isDeleted {
