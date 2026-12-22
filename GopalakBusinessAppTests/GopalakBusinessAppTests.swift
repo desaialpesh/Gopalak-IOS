@@ -350,4 +350,65 @@ final class GopalakBusinessAppTests: XCTestCase {
         XCTAssertEqual(biz.teamMembers[0].publicDisplayName, "Manager")
         XCTAssertEqual(biz.teamMembers[1].publicDisplayName, "Ravi")
     }
+
+    func testImageUploadResponseDecodingAndroidAndLegacy() throws {
+        let androidJSON = """
+        {
+          "images": [
+            { "id": "img_ok_1", "success": true },
+            { "id": "img_fail", "success": false },
+            { "id": "img_ok_2", "success": true }
+          ]
+        }
+        """.data(using: .utf8)!
+        XCTAssertEqual(try ImageUploadService.decodeSuccessfulIds(from: androidJSON), ["img_ok_1", "img_ok_2"])
+
+        let legacyJSON = """
+        { "imageIds": ["legacy_1"] }
+        """.data(using: .utf8)!
+        XCTAssertEqual(try ImageUploadService.decodeSuccessfulIds(from: legacyJSON), ["legacy_1"])
+
+        let failedJSON = """
+        { "images": [{ "id": "x", "success": false }], "error": "Too large" }
+        """.data(using: .utf8)!
+        XCTAssertThrowsError(try ImageUploadService.decodeSuccessfulIds(from: failedJSON))
+    }
+
+    func testBusinessScopedPostAuthorshipForMultipleTeams() throws {
+        let bizA = try JSONDecoder().decode(Business.self, from: """
+        {
+          "id": "biz_A", "ownerId": "user_A", "name": "Business A",
+          "teamMembers": [{ "id": "tm_1", "uid": "user_B", "contact": "b@test.com", "role": "Editor" }]
+        }
+        """.data(using: .utf8)!)
+        let bizB = try JSONDecoder().decode(Business.self, from: """
+        { "id": "biz_B", "ownerId": "user_A", "name": "Business B", "teamMembers": [] }
+        """.data(using: .utf8)!)
+        let bizC = try JSONDecoder().decode(Business.self, from: """
+        { "id": "biz_C", "ownerId": "user_B", "name": "Business C", "teamMembers": [] }
+        """.data(using: .utf8)!)
+
+        let editableForUserA: Set<String> = Set([bizA, bizB, bizC].filter { $0.canEdit(uid: "user_A", email: "", phone: "") }.map(\.id))
+        let editableForUserB: Set<String> = Set([bizA, bizB, bizC].filter { $0.canEdit(uid: "user_B", email: "", phone: "") }.map(\.id))
+
+        let postOnAByB = FeedPostItem(
+            id: "p1", authorBusinessId: "biz_A", authorBusinessName: "Business A", authorBusinessLogo: "",
+            authorOwnerId: "user_B", htmlContent: "Hi", imageUrl: "", imageIds: [],
+            likesCount: 0, commentsCount: 0, sharesCount: 0, viewsCount: 0,
+            postCategory: "offer", productTitle: "", whatsappOrderEnabled: false, timestamp: 1, status: "ACTIVE"
+        )
+        let postOnBByA = FeedPostItem(
+            id: "p2", authorBusinessId: "biz_B", authorBusinessName: "Business B", authorBusinessLogo: "",
+            authorOwnerId: "user_A", htmlContent: "Hi", imageUrl: "", imageIds: [],
+            likesCount: 0, commentsCount: 0, sharesCount: 0, viewsCount: 0,
+            postCategory: "offer", productTitle: "", whatsappOrderEnabled: false, timestamp: 1, status: "ACTIVE"
+        )
+
+        // Both User A and User B are authors on Business A
+        XCTAssertTrue(postOnAByB.isAuthorizedAuthor(uid: "user_A", editableBusinessIds: editableForUserA))
+        XCTAssertTrue(postOnAByB.isAuthorizedAuthor(uid: "user_B", editableBusinessIds: editableForUserB))
+        // Only User A is author on Business B (User B is NOT)
+        XCTAssertTrue(postOnBByA.isAuthorizedAuthor(uid: "user_A", editableBusinessIds: editableForUserA))
+        XCTAssertFalse(postOnBByA.isAuthorizedAuthor(uid: "user_B", editableBusinessIds: editableForUserB))
+    }
 }

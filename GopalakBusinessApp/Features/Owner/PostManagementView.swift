@@ -111,16 +111,42 @@ struct PostManagementView: View {
         guard FirebaseManager.shared.isConfigured else { return }
         isLoading = true
         defer { isLoading = false }
-        if let snapshot = try? await Firestore.firestore()
-            .collection(AppConfig.FirestoreCollections.feedPosts)
-            .whereField("authorOwnerId", isEqualTo: user.uid)
-            .getDocuments() {
-            myPosts = snapshot.documents.compactMap { doc in
-                var item = try? doc.data(as: FeedPostItem.self)
-                if item?.id.isEmpty == true { item?.id = doc.documentID }
-                return item?.status.uppercased() == "DELETED" ? nil : item
+
+        let businesses = await FirebaseBusinessRepository().fetchBusinessesForUser(
+            ownerId: user.uid,
+            userEmail: user.email,
+            userPhone: user.mobileNumber
+        )
+        let editableBusinessIds = businesses
+            .filter { $0.canEdit(uid: user.uid, email: user.email, phone: user.mobileNumber) }
+            .map(\.id)
+            .filter { !$0.isEmpty }
+
+        let db = Firestore.firestore().collection(AppConfig.FirestoreCollections.feedPosts)
+        var byId: [String: FeedPostItem] = [:]
+
+        func collect(_ snapshot: QuerySnapshot?) {
+            guard let snapshot else { return }
+            for doc in snapshot.documents {
+                guard var item = try? doc.data(as: FeedPostItem.self) else { continue }
+                if item.id.isEmpty { item.id = doc.documentID }
+                guard item.status.uppercased() != User.statusDeleted else { continue }
+                byId[item.id] = item
             }
         }
+
+        // 1. Fetch posts belonging to any business the user owns or can edit (Manager/Editor).
+        for start in stride(from: 0, to: editableBusinessIds.count, by: 10) {
+            let chunk = Array(editableBusinessIds[start..<min(start + 10, editableBusinessIds.count)])
+            let snap = try? await db.whereField("authorBusinessId", in: chunk).getDocuments()
+            collect(snap)
+        }
+
+        // 2. Also include posts directly authored by this user (e.g., if business membership changed).
+        let ownSnap = try? await db.whereField("authorOwnerId", isEqualTo: user.uid).getDocuments()
+        collect(ownSnap)
+
+        myPosts = byId.values.sorted { $0.timestamp > $1.timestamp }
         #endif
     }
 

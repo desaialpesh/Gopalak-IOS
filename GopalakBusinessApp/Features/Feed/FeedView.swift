@@ -15,6 +15,7 @@ struct FeedView: View {
     @State private var viewedPostIds: Set<String> = []
     @State private var selectedFilter: FeedFilter = .all
     @State private var isLoading = false
+    @State private var editableBusinessIds: Set<String> = []
 
     private enum FeedFilter: String, CaseIterable, Identifiable {
         case all, offer, stock, announcement, timings
@@ -63,7 +64,7 @@ struct FeedView: View {
 
     private func isOwnPost(_ post: FeedPostItem) -> Bool {
         if case .authenticated(let user) = sessionStore.sessionState {
-            return !post.authorOwnerId.isEmpty && post.authorOwnerId == user.uid
+            return post.isAuthorizedAuthor(uid: user.uid, editableBusinessIds: editableBusinessIds)
         }
         return false
     }
@@ -322,14 +323,34 @@ struct FeedView: View {
                 Text(L10n.Moderation.reportSubmittedMessage(languageManager))
             }
             .refreshable {
+                await loadEditableBusinesses()
                 await loadPosts()
             }
             .task {
+                await loadEditableBusinesses()
                 if posts.isEmpty {
                     await loadPosts()
                 }
             }
         }
+    }
+
+    private func loadEditableBusinesses() async {
+        guard case .authenticated(let user) = sessionStore.sessionState else {
+            editableBusinessIds = []
+            return
+        }
+        let businesses = await FirebaseBusinessRepository().fetchBusinessesForUser(
+            ownerId: user.uid,
+            userEmail: user.email,
+            userPhone: user.mobileNumber
+        )
+        editableBusinessIds = Set(
+            businesses
+                .filter { $0.canEdit(uid: user.uid, email: user.email, phone: user.mobileNumber) }
+                .map(\.id)
+                .filter { !$0.isEmpty }
+        )
     }
 
     private var filterChipsBar: some View {

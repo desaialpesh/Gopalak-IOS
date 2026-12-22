@@ -24,6 +24,14 @@ struct FeedPostItem: Codable, Identifiable, Sendable {
         RichTextHelper.plainText(from: htmlContent)
     }
 
+    /// Returns `true` if `uid` created the post OR has edit access to `authorBusinessId`.
+    func isAuthorizedAuthor(uid: String, editableBusinessIds: Set<String>) -> Bool {
+        if !authorBusinessId.isEmpty && editableBusinessIds.contains(authorBusinessId) {
+            return true
+        }
+        return !uid.isEmpty && !authorOwnerId.isEmpty && authorOwnerId == uid
+    }
+
     var primaryImageURL: URL? {
         if let firstId = imageIds.first, !firstId.isEmpty {
             return ImageUrlProvider.postImageURL(businessId: authorBusinessId, postId: id, imageId: firstId)

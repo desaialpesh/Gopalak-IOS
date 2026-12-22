@@ -17,11 +17,13 @@ struct CreatePostView: View {
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var selectedImage: UIImage? = nil
     @State private var ownerBusiness: Business? = nil
+    @State private var eligibleBusinesses: [Business] = []
     @State private var hasCheckedBusiness = false
     @State private var isPublishing = false
     @State private var errorMessage: String? = nil
 
     var existingPost: FeedPostItem? = nil
+    var initialBusinessId: String? = nil
     let onPublished: () -> Void
 
     private let imageUploadService = ImageUploadService()
@@ -32,6 +34,32 @@ struct CreatePostView: View {
             ScrollView {
                 AppCard {
                     VStack(alignment: .leading, spacing: 12) {
+                        if existingPost == nil, eligibleBusinesses.count > 1 {
+                            Menu {
+                                ForEach(eligibleBusinesses) { biz in
+                                    Button(biz.name) {
+                                        ownerBusiness = biz
+                                    }
+                                }
+                            } label: {
+                                HStack {
+                                    Image(systemName: "storefront.fill")
+                                        .foregroundStyle(AppColors.brandPrimary)
+                                    Text(ownerBusiness?.name ?? "")
+                                        .font(AppTypography.fieldLabel)
+                                        .foregroundStyle(AppColors.textPrimary)
+                                    Spacer()
+                                    Image(systemName: "chevron.up.chevron.down")
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(AppColors.textMuted)
+                                }
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 10)
+                                .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.inputBackground))
+                                .overlay(RoundedRectangle(cornerRadius: 10).stroke(AppColors.inputBorder, lineWidth: 1))
+                            }
+                        }
+
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 8) {
                                 categoryChip("offer", title: L10n.Feed.catOffer(languageManager))
@@ -170,16 +198,30 @@ struct CreatePostView: View {
             userEmail: user.email,
             userPhone: user.mobileNumber
         )
-        ownerBusiness = businesses.first {
-            $0.status.caseInsensitiveCompare(Business.statusApproved) == .orderedSame
-                && $0.canEdit(uid: user.uid, email: user.email, phone: user.mobileNumber)
+        let eligible = businesses
+            .filter {
+                $0.status.caseInsensitiveCompare(Business.statusApproved) == .orderedSame
+                    && $0.canEdit(uid: user.uid, email: user.email, phone: user.mobileNumber)
+            }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        eligibleBusinesses = eligible
+
+        if let existing = existingPost {
+            ownerBusiness = eligible.first(where: { $0.id == existing.authorBusinessId })
+                ?? businesses.first(where: { $0.id == existing.authorBusinessId })
+        } else if let initialBusinessId,
+                  let preferred = eligible.first(where: { $0.id == initialBusinessId }) {
+            ownerBusiness = preferred
+        } else {
+            ownerBusiness = eligible.first
         }
     }
 
     private func publish() async {
         errorMessage = nil
         guard case .authenticated(let user) = sessionStore.sessionState else { return }
-        guard let ownerBusiness else {
+        let targetBusinessId = existingPost?.authorBusinessId ?? ownerBusiness?.id ?? ""
+        guard !targetBusinessId.isEmpty else {
             errorMessage = L10n.Owner.registerBusiness(languageManager)
             return
         }
@@ -206,7 +248,8 @@ struct CreatePostView: View {
                 uploadedIds = try await imageUploadService.uploadImages(
                     [selectedImage],
                     type: "POST",
-                    ownerId: user.uid,
+                    ownerId: "",
+                    businessId: targetBusinessId,
                     postId: postId
                 )
             } catch {
@@ -216,27 +259,41 @@ struct CreatePostView: View {
         }
 
         let now = Int64(Date().timeIntervalSince1970 * 1000)
-        var payload: [String: Any] = [
-            "postId": postId,
-            "authorOwnerId": user.uid,
-            "authorBusinessId": ownerBusiness.id,
-            "authorBusinessName": ownerBusiness.name,
-            "productTitle": trimmedTitle,
-            "htmlContent": content.trimmingCharacters(in: .whitespacesAndNewlines),
-            "imageIds": uploadedIds,
-            "postCategory": postCategory,
-            "whatsappOrderEnabled": waEnabled,
-            "status": existingPost?.status ?? "ACTIVE"
-        ]
-        if existingPost == nil {
-            payload["likesCount"] = 0
-            payload["commentsCount"] = 0
-            payload["sharesCount"] = 0
-            payload["viewsCount"] = 1
-            payload["timestamp"] = now
-        }
         do {
-            try await docRef.setData(payload, merge: true)
+            if let existing = existingPost {
+                let patch: [String: Any] = [
+                    "productTitle": trimmedTitle,
+                    "htmlContent": content.trimmingCharacters(in: .whitespacesAndNewlines),
+                    "imageIds": uploadedIds,
+                    "postCategory": postCategory,
+                    "whatsappOrderEnabled": waEnabled,
+                    "status": existing.status.isEmpty ? "ACTIVE" : existing.status
+                ]
+                try await docRef.updateData(patch)
+            } else {
+                guard let ownerBusiness else {
+                    errorMessage = L10n.Owner.registerBusiness(languageManager)
+                    return
+                }
+                let payload: [String: Any] = [
+                    "postId": postId,
+                    "authorOwnerId": user.uid,
+                    "authorBusinessId": ownerBusiness.id,
+                    "authorBusinessName": ownerBusiness.name,
+                    "productTitle": trimmedTitle,
+                    "htmlContent": content.trimmingCharacters(in: .whitespacesAndNewlines),
+                    "imageIds": uploadedIds,
+                    "postCategory": postCategory,
+                    "whatsappOrderEnabled": waEnabled,
+                    "status": "ACTIVE",
+                    "likesCount": 0,
+                    "commentsCount": 0,
+                    "sharesCount": 0,
+                    "viewsCount": 1,
+                    "timestamp": now
+                ]
+                try await docRef.setData(payload)
+            }
             onPublished()
             dismiss()
         } catch {
