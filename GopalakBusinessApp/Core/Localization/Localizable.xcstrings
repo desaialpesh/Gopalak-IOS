@@ -1,14 +1,50 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {},
-    "Cover" : {},
-    "Edit" : {},
-    "FEATURED" : {},
-    "Hide password" : {},
-    "Open Settings" : {},
-    "Preview" : {},
-    "Show password" : {},
+    "" : {
+
+    },
+    "–" : {
+
+    },
+    "%@ – %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld / %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "%lld / 10" : {
+
+    },
+    "%lld★" : {
+
+    },
+    "|" : {
+
+    },
+    "💬 +91 %@" : {
+
+    },
+    "📞 +91 %@" : {
+
+    },
     "action_cancel" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7599,6 +7635,9 @@
         }
       }
     },
+    "Cover" : {
+
+    },
     "create_post_intent_announcement" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8864,6 +8903,9 @@
         }
       }
     },
+    "Edit" : {
+
+    },
     "empty_support_tickets" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9462,6 +9504,9 @@
         }
       }
     },
+    "FEATURED" : {
+
+    },
     "feed_author_badge" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10059,6 +10104,9 @@
           }
         }
       }
+    },
+    "Hide password" : {
+
     },
     "hint_add_specialty_tag" : {
       "extractionState" : "manual",
@@ -12452,6 +12500,9 @@
         }
       }
     },
+    "Open Settings" : {
+
+    },
     "owner_add_photos" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -12704,6 +12755,9 @@
           }
         }
       }
+    },
+    "Preview" : {
+
     },
     "privacy_actions_title" : {
       "extractionState" : "stale",
@@ -14406,6 +14460,9 @@
           }
         }
       }
+    },
+    "Show password" : {
+
     },
     "status_active_verified" : {
       "extractionState" : "stale",
@@ -19558,9 +19615,7 @@
           }
         }
       }
-    },
-    "|" : {},
-    "–" : {}
+    }
   },
   "version" : "1.0"
 }
